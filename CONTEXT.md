@@ -36,6 +36,13 @@ en artikel.
   epokens kort ut (27, 30 och 18 spelbara, en omgång kräver 11).
   Reglerna är ren JavaScript som `search.js` och körs av `node scripts/test_game.js`.
   `App.jsx` växlar mellan tidslinje och spel med `useState`, utan URL.
+- `scripts/prerender.js` körs sist i `npm run build:gh` och skriver en ren
+  HTML-sida per händelse till `dist/h/{id}/index.html` samt `dist/sitemap.xml`,
+  eftersom appen ritar all text med JavaScript och sökmotorer och
+  länkförhandsvisningar annars bara ser en tom sida. Sidan har titel, lång
+  text, bild med kredit, källor, egna `og:`-taggar och en länk till
+  händelsens direktlänk i tidslinjen. Ingen React och inget paket; sidans
+  CSP står i skriptet. `node scripts/test_prerender.js` prövar mallen.
 - `scripts/download-images.py` hämtar och konverterar bilder samt skriver
   `image` och `imageCredit` i `events.json`, och skapar 128 px miniatyrer i
   `public/images/thumbs/` (`save_thumb()`). Kort och spel visar miniatyren via
@@ -221,14 +228,16 @@ kontexten och behöver inte grunderna förklarade.
 Driftsättning är två separata steg, och `git push` är inte ett av dem:
 
 1. `git push` till `main` sparar källkoden. Det driftsätter ingenting.
-2. `npm run deploy` bygger med `--mode gh` och pushar `dist/` till grenen
-   `gh-pages`, som är den GitHub Pages faktiskt serverar.
+2. `npm run deploy` bygger med `--mode gh`, skriver händelsesidorna
+   (`scripts/prerender.js`) och pushar `dist/` till grenen `gh-pages`, som är
+   den GitHub Pages faktiskt serverar.
 
-`npm test` kör fem kontroller: `node scripts/test_search.js` för sökningen,
+`npm test` kör sex kontroller: `node scripts/test_search.js` för sökningen,
 `node scripts/test_game.js` för spelets regler, `node scripts/test_schema.js`
-för schemat, `node scripts/test_link.js` för direktlänkarna och
+för schemat, `node scripts/test_link.js` för direktlänkarna,
+`node scripts/test_prerender.js` för händelsesidorna och
 `python scripts/test_helpers.py` för datafilen och skripten. Inget
-testramverk är installerat, och behövs inte för fem filer med `assert`.
+testramverk är installerat, och behövs inte för sex filer med `assert`.
 
 `npm run check:links` (`scripts/check_links.py`) provar alla länkar och
 bildkällor i `events.json` mot nätet och står därför utanför `npm test`. Den

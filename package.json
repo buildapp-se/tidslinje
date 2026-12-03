@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node scripts/test_search.js && node scripts/test_game.js && node scripts/test_schema.js && node scripts/test_link.js && python scripts/test_helpers.py",
+    "test": "node scripts/test_search.js && node scripts/test_game.js && node scripts/test_schema.js && node scripts/test_link.js && node scripts/test_prerender.js && python scripts/test_helpers.py",
     "check:links": "python scripts/check_links.py",
     "build": "vite build",
-    "build:gh": "vite build --mode gh",
+    "build:gh": "vite build --mode gh && node scripts/prerender.js",
     "preview": "vite preview",
     "predeploy": "npm run build:gh",
     "deploy": "gh-pages -d dist"

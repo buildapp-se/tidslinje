@@ -29,7 +29,11 @@ en artikel.
   Kortet dras med Pointer Events (mus och touch, inget bibliotek) eller läggs
   via tryckplatser, som också bär tangentbord och skärmläsare. Efter varje kort
   visas facit: vid fel både var kortet lades och var det hörde hemma (`last.index`
-  och `last.right` från `place()`).
+  och `last.right` från `place()`). Facit har en knapp "Läs mer" som öppnar
+  samma `Modal` som tidslinjen, och slutskärmen listar de fel lagda korten
+  (`missed` från `place()`), vart och ett en väg in i rutan. Före första
+  kortet och efter omgången går det att välja en epok; då delas bara den
+  epokens kort ut (27, 30 och 18 spelbara, en omgång kräver 11).
   Reglerna är ren JavaScript som `search.js` och körs av `node scripts/test_game.js`.
   `App.jsx` växlar mellan tidslinje och spel med `useState`, utan URL.
 - `scripts/download-images.py` hämtar och konverterar bilder samt skriver
@@ -100,7 +104,7 @@ graph LR
 
 ## Epoker
 
-Namnges och definieras i `Timeline.jsx` i konstanten `EPOCHS`.
+Namnges och definieras i `src/epochs.js` i konstanten `EPOCHS`, som tidslinjen och spelet delar.
 
 | Slug | Titel | År |
 |---|---|---|

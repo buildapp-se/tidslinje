@@ -30,10 +30,12 @@ export function fits(timeline, card, index) {
   return (!before || before.year <= card.year) && (!after || card.year <= after.year)
 }
 
-// Ett kort ligger öppet från början, resten dras ett i taget.
+// Ett kort ligger öppet från början, resten dras ett i taget. `events` kan
+// vara en enda epok: varje epok har fler spelbara kort än en omgång kräver
+// (kontrolleras i test_game.js).
 export function newGame(events, random = Math.random) {
   const [first, ...deck] = shuffle(playable(events), random).slice(0, ROUNDS + 1)
-  return { timeline: [first], deck, score: 0, results: [], last: null }
+  return { timeline: [first], deck, score: 0, results: [], missed: [], last: null }
 }
 
 // Första platsen där kortet passar. Det finns alltid en, eftersom tidslinjen
@@ -45,7 +47,8 @@ export function rightIndex(timeline, card) {
 
 // Som i Hitster: rätt lagt kort stannar i tidslinjen, fel lagt kort läggs åt
 // sidan. `last` bär facit till återkopplingen: `index` är var kortet lades,
-// `right` var det hörde hemma (samma plats när det var rätt).
+// `right` var det hörde hemma (samma plats när det var rätt). `missed` samlar
+// de fel lagda korten i den ordning de kom, till slutskärmens lista.
 export function place(game, index) {
   const [card, ...deck] = game.deck
   const ok = fits(game.timeline, card, index)
@@ -54,7 +57,8 @@ export function place(game, index) {
     : game.timeline
   const right = ok ? index : rightIndex(game.timeline, card)
   const results = [...(game.results ?? []), ok]
-  return { timeline, deck, score: game.score + (ok ? 1 : 0), results, last: { card, ok, index, right } }
+  const missed = ok ? (game.missed ?? []) : [...(game.missed ?? []), card]
+  return { timeline, deck, score: game.score + (ok ? 1 : 0), results, missed, last: { card, ok, index, right } }
 }
 
 // Etiketten säger var kortet hamnar, i klartext. Den är både knappens synliga

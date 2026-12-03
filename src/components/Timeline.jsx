@@ -2,27 +2,10 @@ import { useEffect, useState } from 'react'
 import events from '../data/events.json'
 import { filterEvents, ALL_COUNTRIES } from '../search'
 import { eventFromHash } from '../link'
+import { EPOCHS } from '../epochs'
 import EpochGroup from './EpochGroup'
 import Modal from './Modal'
 
-// Epoker definierade här, lätt att uppdatera titlar och år
-const EPOCHS = [
-  {
-    id: 'informera-och-agitera',
-    title: 'Informera och agitera',
-    years: '1846–1931',
-  },
-  {
-    id: 'folkhemmet-och-valfardsstaten',
-    title: 'Folkhemmet och välfärdsstaten',
-    years: '1932–1983',
-  },
-  {
-    id: 'forvaltande',
-    title: 'Förvaltande',
-    years: '1985–2026',
-  },
-]
 
 // Värdena måste matcha `country` i events.json, inte etiketten.
 const COUNTRIES = [

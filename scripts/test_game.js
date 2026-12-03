@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { ROUNDS, playable, shuffle, fits, newGame, place, rightIndex, slotLabel, verdict } from '../src/game.js'
+import { EPOCHS } from '../src/epochs.js'
 
 const events = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/data/events.json', import.meta.url)), 'utf-8'),
@@ -50,6 +51,26 @@ assert.equal(wrong.timeline.length, 1, 'fel lagt kort ska inte hamna i tidslinje
 assert.equal(wrong.deck.length, 0)
 assert.equal(wrong.last.right, 1, 'facit ska peka på platsen efter 1900')
 assert.deepEqual(wrong.results, [false])
+
+// Fel lagda kort sparas till slutskärmen, i ordning; rätt lagda gör det inte.
+assert.deepEqual(wrong.missed, [card(1950)])
+assert.deepEqual(game.missed, [], 'en omgång med allt rätt har inga missade kort')
+const two = place({ ...wrong, deck: [card(1960), card(1800)] }, 1)
+assert.equal(two.last.ok, true)
+assert.deepEqual(two.missed, [card(1950)])
+assert.deepEqual(place(two, 2).missed, [card(1950), card(1800)])
+assert.deepEqual(newGame(events).missed, [])
+
+// Epokval: varje händelse hör till en känd epok, och varje epok räcker ensam
+// till en omgång där alla kort kommer ur den epoken.
+assert.ok(events.every((e) => EPOCHS.some((epoch) => epoch.id === e.epoch)))
+for (const epoch of EPOCHS) {
+  const own = events.filter((e) => e.epoch === epoch.id)
+  assert.ok(playable(own).length > ROUNDS, `${epoch.title} har för få spelbara kort`)
+  const round = newGame(own)
+  assert.equal(round.deck.length, ROUNDS)
+  assert.ok([...round.timeline, ...round.deck].every((e) => e.epoch === epoch.id))
+}
 
 // Facit hamnar alltid på en plats där kortet passar, även vid samma år.
 for (const y of [1850, 1900, 1925, 1950, 2000]) assert.ok(fits(line, card(y), rightIndex(line, card(y))))

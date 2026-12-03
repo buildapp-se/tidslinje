@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import events from '../data/events.json'
 import { ROUNDS, newGame, place, slotLabel, verdict } from '../game'
+import { EPOCHS } from '../epochs'
 import { thumbSrc } from '../shared'
+import Modal from './Modal'
 
 // Så långt måste fingret röra sig innan ett tryck blir ett drag.
 const DRAG_THRESHOLD = 6
@@ -89,6 +91,9 @@ function HandCard({ event, titleRef, className = '' }) {
 export default function Game() {
   const [game, setGame] = useState(() => newGame(events))
   const [revealing, setRevealing] = useState(false)
+  // Vald epok ('' är alla) och händelsen som läses i rutan, om någon.
+  const [epoch, setEpoch] = useState('')
+  const [reading, setReading] = useState(null)
   // drag: var kortet hålls (x, y), greppunkten i kortet och vilken plats som är vald.
   const [drag, setDrag] = useState(null)
   const press = useRef(null)
@@ -101,7 +106,7 @@ export default function Game() {
   // Sant när spelaren har gjort något. Fokus flyttas bara då, inte vid start.
   const touched = useRef(false)
 
-  const { timeline, deck, score, results, last } = game
+  const { timeline, deck, score, results, missed, last } = game
   const current = revealing ? null : deck[0]
   const finished = !revealing && deck.length === 0
   const played = results.length
@@ -204,11 +209,15 @@ export default function Game() {
   // på resultatet, annars hamnade fokus på body när knappen försvann. Inte vid
   // start, då ska sidan inte hoppa.
   useEffect(() => {
+    // Inte när epoken byts med tangentbordet: då ska fokus stå kvar i listan.
+    if (document.activeElement?.tagName === 'SELECT') return
     if (!revealing && touched.current) (handTitle.current ?? result.current)?.focus({ preventScroll: true })
   }, [revealing, game])
 
-  function restart() {
-    setGame(newGame(events))
+  // Ny omgång med korten ur vald epok, eller ur alla.
+  function restart(from = epoch) {
+    setEpoch(from)
+    setGame(newGame(from ? events.filter((e) => e.epoch === from) : events))
     setRevealing(false)
   }
 
@@ -268,6 +277,27 @@ export default function Game() {
       <p className="mt-1 mb-4 text-center text-sm text-ink/70 sm:mt-2 sm:mb-6">
         Dra kortet till rätt år i tidslinjen, eller tryck på en plats.
       </p>
+
+      {/* Epokvalet finns före första kortet och efter omgången, inte mitt i:
+          ett byte delar ut nya kort, och ska inte kunna nolla en påbörjad omgång. */}
+      {(finished || played === 0) && (
+        <label className="mb-4 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/70">
+          Spela med
+          <select
+            name="epok"
+            value={epoch}
+            onChange={(e) => restart(e.target.value)}
+            className="min-h-[44px] max-w-full rounded-lg border border-ink/15 bg-white px-2 text-sm text-ink focus:border-accent focus:outline-hidden focus:ring-1 focus:ring-accent"
+          >
+            <option value="">Alla epoker</option>
+            {EPOCHS.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.title} ({e.years})
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
 
       {/* Klistrad bara när skärmen rymmer den. Vid förstorad text (36em följer
           webbläsarens textstorlek) blev panelen högre än skärmen och dolde
@@ -343,6 +373,13 @@ export default function Game() {
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
               <Pips results={results} onColor />
               <button
+                type="button"
+                onClick={() => setReading(last.card)}
+                className="min-h-[44px] flex-none text-sm font-semibold text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Läs mer
+              </button>
+              <button
                 ref={nextButton}
                 type="button"
                 onClick={() => setRevealing(false)}
@@ -363,9 +400,29 @@ export default function Game() {
             <div className="mt-3 flex justify-center">
               <Pips results={results} />
             </div>
+            {/* Ett fel svar blir en väg in: varje missat kort öppnar händelsens ruta. */}
+            {missed.length > 0 && (
+              <div className="mt-4 text-left">
+                <h3 className="text-sm font-semibold text-gray-900">Korten du missade</h3>
+                <ul className="mt-1">
+                  {missed.map((event) => (
+                    <li key={event.id}>
+                      <button
+                        type="button"
+                        onClick={() => setReading(event)}
+                        className="flex min-h-[44px] w-full items-center gap-3 text-left text-sm text-gray-900 hover:text-accent [overflow-wrap:anywhere]"
+                      >
+                        <span className="w-10 flex-none font-bold text-accent tabular-nums">{event.year}</span>
+                        <span className="flex-1 underline underline-offset-2">{event.title}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <button
               type="button"
-              onClick={restart}
+              onClick={() => restart()}
               className="mt-4 min-h-[44px] rounded-full bg-accent px-6 text-sm font-semibold text-white hover:bg-accent/90"
             >
               Spela igen
@@ -405,6 +462,8 @@ export default function Game() {
           <HandCard event={deck[0]} className="shadow-2xl" />
         </div>
       )}
+
+      {reading && <Modal event={reading} onClose={() => setReading(null)} />}
     </section>
   )
 }

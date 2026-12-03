@@ -54,4 +54,19 @@ for ev in events:
     # En bild utan credit får inte publiceras — licenserna kräver namngivning.
     assert not (ev.get("image") and not credit), f"bild utan credit: {ev['id']}"
 
+# Länkkontrollen (check_links.py) körs för hand eftersom den kräver nät. Här
+# prövas bara det som avgör vad den säger: en spärr mot skript (403) är inte en
+# död länk (404), och varje länk och bildkälla i datafilen kommer med.
+spec = importlib.util.spec_from_file_location("cl", Path(__file__).parent / "check_links.py")
+cl = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cl)
+assert [cl.verdict(s) for s in (200, 301, 404, 410)] == [cl.OK, cl.OK, cl.DEAD, cl.DEAD]
+assert [cl.verdict(s) for s in (401, 403, 429)] == [cl.BLOCKED] * 3
+assert [cl.verdict(s) for s in (None, 400, 500, 503)] == [cl.UNSURE] * 4
+assert cl.ascii_url("https://sv.wikipedia.org/wiki/Seskarö-upproret?a=1#b") == "https://sv.wikipedia.org/wiki/Seskar%C3%B6-upproret?a=1#b"
+assert cl.ascii_url("https://x.se/a%C3%B6_(b)") == "https://x.se/a%C3%B6_(b)"
+found = cl.targets(events)
+assert len(found) == sum(len(ev["links"]) for ev in events) + sum(1 for ev in events if ev.get("imageCredit"))
+assert cl.targets([{"id": "a", "links": [{"type": "wiki", "url": "u"}], "imageCredit": {"source": "s"}}]) ==     [("a", "wiki", "u"), ("a", "bildkälla", "s")]
+
 print(f"alla kontroller OK ({len(events)} händelser)")

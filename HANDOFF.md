@@ -4,7 +4,7 @@ status: active
 currentGoal: Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 59 med bild, alla med källa
 nextAction: Ja eller nej till batchen 2026-09-08 står kvar. Sedan bild till de tolv händelser som står spärrade i NO_AUTO_IMAGE som nya
 blockers: []
-reviewedAt: 2026-12-02
+reviewedAt: 2026-12-03
 ---
 **2026-11-17:** uppdateringsrundan: `npm update` inom intervallen (vite 8.3.8, plugin-react 6.3, tailwind 4.3.5), pushat till main, sajten omdeployad. `npm audit` 9 high före och efter: alla är picomatch <=4.0.7 (ingen fixad version finns) bakom vite och gh-pages, se BACKLOG. Inga majors utestående.
 
@@ -12,11 +12,47 @@ reviewedAt: 2026-12-02
 
 # Handoff: tidslinje
 
-## 2026-12-03: godkända förslag, grenen `ja/2026-12-03` (worktree `C:\dev\_wt	idslinje-1203b`)
+## 2026-12-03: godkända förslag, grenen `ja/2026-12-03` (worktree `C:\dev\_wt\tidslinje-1203b`)
 
-Pågår. Bygger de fem förslag Patrik godkände 2026-12-02: schema för
-`events.json`, länkkontroll, direktlänk till händelse, läs mer och epokval i
-spelet, HTML-sida per händelse.
+Klar. De fem förslag Patrik godkände 2026-12-02 är byggda, en commit per
+förslag (`a246698` till `9464c8c`), pushade till `main` och driftsatta med
+`npm run deploy`. Verifierat live på buildapp.se/tidslinje med Playwright
+(Chromium, 390 och 1440 px); skripten ligger utanför repot.
+
+- **Schema för `events.json`** (14f461b57b7222e3): `src/data/events.schema.json`,
+  utpekat av `.vscode/settings.json` (undantaget ur `.gitignore`). Datafilen
+  är en lista och kan inte bära `$schema` själv. `scripts/test_schema.js`
+  prövar att datafilen går igenom och att 14 olika fel fälls.
+  **Inte provat i VS Code**, bara att schemat säger rätt sak.
+- **Länkkontroll** (99ac3b70108db561): `npm run check:links`, utanför
+  `npm test`. Körd 2026-12-03: 190 adresser, 189 ok, 0 döda, 1 osäker
+  (gutenberg.org 503, samma som 2026-11-24).
+- **Direktlänk** (9cd95b7c168cf9c5): `#id` öppnar händelsens ruta, "Kopiera
+  länk" i rutan, bakåtknappen stänger rutan. Beslutet i CONTEXT är omskrivet
+  med en enskild händelse som undantag. Korten har nu `id`.
+- **Spelet** (dcdf9c4faaf3fbb4): "Läs mer" i facit, "Korten du missade" på
+  slutskärmen, epokval före och efter omgången. `EPOCHS` flyttad till
+  `src/epochs.js`.
+- **Sida per händelse** (7d578e2e460a2d21): `scripts/prerender.js` sist i
+  `build:gh` skriver `dist/h/{id}/index.html` och `dist/sitemap.xml`.
+
+**Val tagna åt Patrik.** (1) Schemats `id` är strängare än "ASCII": bara a-z,
+siffror och bindestreck, vilket alla 77 följer och vilket gör id:t säkert i en
+adress. (2) Länkar får vara `http`, eftersom en redan är det (fhp.nu).
+(3) Epokvalet är en vanlig listruta ("Spela med"), inte knappar: fyra knappar
+tog tre rader på en telefon. Den syns inte mitt i en omgång, så ett byte kan
+inte nolla en påbörjad omgång. (4) "Kopiera länk" kopierar `#id`-adressen
+till tidslinjen, inte den nya HTML-sidan `/h/{id}/`; det är HTML-sidan som
+ger rätt rubrik och bild i en chatt. (5) Händelsesidorna har eget enkelt
+utseende i sajtens färger, som 404-sidan, och visar hela bilden obeskuren.
+(6) Rutan i spelet lägger inget steg i historiken: bakåtknappen i spelet
+lämnar fortfarande sajten (öppen punkt i BACKLOG).
+
+**Kvar åt Patrik.** Google hittar inte `sitemap.xml` av sig själv: den måste
+skickas in i Search Console eller stå som en `Sitemap:`-rad i
+`buildapp.se/robots.txt` (annat repo). Delningsbilden är händelsens
+`.webp`; hur den visas i en chatt är inte provat. Riktig telefon är inte
+provad (bakåtknapp och kopiering).
 
 ## 2026-12-02: funktionspass, grenen `feat/2026-12-02` (worktree `C:\dev\_wt\tidslinje-1202a`)
 

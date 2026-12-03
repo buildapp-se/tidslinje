@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Händelser i Arbetarrörelsens tidslinje",
+  "description": "Beskriver src/data/events.json. Fälten förklaras i CONTEXT.md under Datamodell.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "year", "title", "epoch", "country", "size", "short", "long", "tags", "persons", "links"],
+    "additionalProperties": false,
+    "dependencies": { "image": ["imageCredit"] },
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Bara a-z, siffror och bindestreck. Bildfilen döps efter id:t och id:t står i händelsens adress, så å, ä och ö är inte tillåtna."
+      },
+      "year": { "type": "integer" },
+      "title": { "type": "string", "minLength": 1 },
+      "epoch": { "enum": ["informera-och-agitera", "folkhemmet-och-valfardsstaten", "forvaltande"] },
+      "country": { "enum": ["sverige", "världen"] },
+      "size": { "enum": ["large", "medium", "small"] },
+      "short": { "type": "string", "minLength": 1, "description": "Visas på kortet." },
+      "long": { "type": "string", "minLength": 1, "description": "Visas i rutan som öppnas." },
+      "tags": { "type": "array", "items": { "type": "string" } },
+      "persons": { "type": "array", "items": { "type": "string" } },
+      "links": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["type", "url"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "enum": ["podcast", "video", "wiki"] },
+            "url": { "type": "string", "pattern": "^https?://" }
+          }
+        }
+      },
+      "image": {
+        "type": "string",
+        "minLength": 1,
+        "description": "images/{id}.webp, eller en extern adress som börjar med http. Kräver imageCredit."
+      },
+      "imageCredit": {
+        "type": "object",
+        "required": ["by", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "caption": { "type": "string", "description": "Vad bilden föreställer, på svenska. Får vara tom." },
+          "by": { "type": "string", "minLength": 1, "description": "Upphovsman och licens." },
+          "source": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    }
+  }
+}

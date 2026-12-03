@@ -1,0 +1,5 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["/src/data/events.json"], "url": "./src/data/events.schema.json" }
+  ]
+}

@@ -12,6 +12,12 @@ reviewedAt: 2026-12-02
 
 # Handoff: tidslinje
 
+## 2026-12-03: godkända förslag, grenen `ja/2026-12-03` (worktree `C:\dev\_wt	idslinje-1203b`)
+
+Pågår. Bygger de fem förslag Patrik godkände 2026-12-02: schema för
+`events.json`, länkkontroll, direktlänk till händelse, läs mer och epokval i
+spelet, HTML-sida per händelse.
+
 ## 2026-12-02: funktionspass, grenen `feat/2026-12-02` (worktree `C:\dev\_wt\tidslinje-1202a`)
 
 Klar, ingen produktkod ändrad. Elwyn-dash `docs/proposals.json` har elva

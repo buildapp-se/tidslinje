@@ -22,7 +22,9 @@ AGENTS.md
 # Lokala verktygsfiler (repowise-MCP med maskinsokvag, editor, ripgrep). Hor inte till projektet.
 .ignore
 .mcp.json
-.vscode/
+.vscode/*
+# Undantag: pekar ut schemat for events.json, sa att VS Code varnar medan man skriver.
+!.vscode/settings.json
 
 # Stryker: rapporter och sandlåda från mutationstestet, regenererbara.
 reports/

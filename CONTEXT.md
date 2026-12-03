@@ -76,7 +76,7 @@ graph LR
 - Frontend: React 19, Vite, Tailwind 4
 - Kod: JavaScript (JSX), Python för bildskriptet
 - Data: `src/data/events.json`, ingen backend
-- Tester: `npm test` (node-skript med assert och `scripts/test_helpers.py`), inget testramverk
+- Tester: `npm test` (node-skript med assert och `scripts/test_helpers.py`), inget testramverk; `npm run check:links` för länkarna, kräver nät
 - Deploy: `npm run deploy` bygger och pushar `dist/` till grenen `gh-pages`; `git push` driftsätter inget
 - Hosting: GitHub Pages, buildapp.se/tidslinje
 
@@ -111,6 +111,9 @@ Namnges och definieras i `Timeline.jsx` i konstanten `EPOCHS`.
 ## Datamodell
 
 Datafilen är `src/data/events.json` och redigeras för hand i en texteditor.
+`src/data/events.schema.json` beskriver fälten nedan, och
+`.vscode/settings.json` pekar VS Code på det, så att fel stryks under medan
+man skriver. `scripts/test_schema.js` prövar schemat mot datafilen.
 
 ```json
 {
@@ -200,6 +203,12 @@ kontexten och behöver inte grunderna förklarade.
 - Sökläget lever bara i komponentens `useState`. Ingen URL-parameter och ingen
   `localStorage`: en delad länk ska visa hela tidslinjen, inte någon annans
   filtrering.
+- Undantaget är en enskild händelse (sedan 2026-12-03): `#id` sist i adressen
+  öppnar händelsens ruta ovanpå hela tidslinjen, och rutan har en knapp som
+  kopierar den adressen. Att öppna en ruta lägger ett steg i webbläsarens
+  historik, så bakåtknappen stänger rutan i stället för att lämna sajten.
+  Reglerna ligger i `src/link.js` (`node scripts/test_link.js`), `Timeline`
+  äger historiken. Sökning, filter och spelet står fortfarande utanför adressen.
 - Projektet är både ett lärprojekt och en riktig publicering. Begriplighet
   prioriteras över snabbhet.
 
@@ -211,10 +220,16 @@ Driftsättning är två separata steg, och `git push` är inte ett av dem:
 2. `npm run deploy` bygger med `--mode gh` och pushar `dist/` till grenen
    `gh-pages`, som är den GitHub Pages faktiskt serverar.
 
-`npm test` kör tre kontroller: `node scripts/test_search.js` för sökningen,
-`node scripts/test_game.js` för spelets regler och
-`python scripts/test_helpers.py` för datafilen och nedladdningsskriptet. Inget
-testramverk är installerat, och behövs inte för tre filer med `assert`.
+`npm test` kör fem kontroller: `node scripts/test_search.js` för sökningen,
+`node scripts/test_game.js` för spelets regler, `node scripts/test_schema.js`
+för schemat, `node scripts/test_link.js` för direktlänkarna och
+`python scripts/test_helpers.py` för datafilen och skripten. Inget
+testramverk är installerat, och behövs inte för fem filer med `assert`.
+
+`npm run check:links` (`scripts/check_links.py`) provar alla länkar och
+bildkällor i `events.json` mot nätet och står därför utanför `npm test`. Den
+skiljer på död (404), spärrad för skript (403, öppna i webbläsare) och osäker
+(5xx, prova igen), och avslutar med fel bara när något är dött.
 
 Sajten ligger på `buildapp.se/tidslinje/`. Ingen backend, inga hemligheter, inga
 migreringar. Arbetslistan står i `BACKLOG.md` och läget i `HANDOFF.md`.

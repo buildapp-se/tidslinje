@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import events from '../data/events.json'
 import { filterEvents, ALL_COUNTRIES } from '../search'
+import { eventFromHash } from '../link'
 import EpochGroup from './EpochGroup'
 import Modal from './Modal'
 
@@ -38,13 +39,44 @@ const CHIP_ON = 'bg-accent text-white border-accent forced-colors:forced-color-a
 const CHIP_OFF = 'bg-white text-ink/70 border-ink/15 hover:border-accent/50'
 
 export default function Timeline() {
-  const [open, setOpen] = useState(null)
+  // Den öppna händelsen står som `#id` i adressen, så att den går att länka
+  // till. Sökning och filter gör det inte: de stannar i useState nedan.
+  const [open, setOpen] = useState(() => eventFromHash(events, location.hash))
   const [query, setQuery] = useState('')
   const [country, setCountry] = useState(ALL_COUNTRIES)
 
   const sorted = [...events].sort((a, b) => a.year - b.year)
   const visible = filterEvents(sorted, { query, country })
   const filtering = query.trim() !== '' || country !== ALL_COUNTRIES
+
+  // Bakåt och framåt i webbläsaren (och en hash som skrivs in för hand) ger
+  // popstate: adressen avgör då vilken ruta som är öppen.
+  useEffect(() => {
+    const sync = () => setOpen(eventFromHash(events, location.hash))
+    addEventListener('popstate', sync)
+    return () => removeEventListener('popstate', sync)
+  }, [])
+
+  // Kom besökaren in via en direktlänk: rulla till kortet bakom rutan, så att
+  // tidslinjen står på rätt ställe när rutan stängs.
+  useEffect(() => {
+    if (open) document.getElementById(open.id)?.scrollIntoView({ block: 'center' })
+  }, [])
+
+  // Att öppna lägger ett steg i historiken, så att bakåtknappen stänger rutan
+  // i stället för att lämna sajten.
+  const openEvent = (event) => {
+    history.pushState({ modal: true }, '', `#${event.id}`)
+    setOpen(event)
+  }
+
+  // Stäng: backa över steget vi lade dit. Kom besökaren in via en direktlänk
+  // finns inget steg att backa över; då tas bara hashen bort ur adressen.
+  const close = () => {
+    setOpen(null)
+    if (history.state?.modal) history.back()
+    else history.replaceState(null, '', location.pathname + location.search)
+  }
 
   const clear = () => {
     setQuery('')
@@ -93,7 +125,7 @@ export default function Timeline() {
           epoch={epoch}
           events={visible.filter((e) => e.epoch === epoch.id)}
           query={query}
-          onOpen={setOpen}
+          onOpen={openEvent}
         />
       ))}
 
@@ -110,7 +142,7 @@ export default function Timeline() {
         </div>
       )}
 
-      {open && <Modal event={open} onClose={() => setOpen(null)} />}
+      {open && <Modal event={open} onClose={close} />}
     </>
   )
 }

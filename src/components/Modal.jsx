@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { imgSrc, linkIcon, LINK_LABEL } from '../shared'
+import { eventUrl } from '../link'
 
 // Det som går att nå med Tab inne i dialogen.
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -42,6 +43,18 @@ export default function Modal({ event, onClose }) {
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus()
     }
   }, [])
+
+  // Kvitto på kopieringen, visas i knappen tills rutan stängs.
+  const [copied, setCopied] = useState('')
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(eventUrl(location.href, event.id))
+      setCopied('Länken är kopierad')
+    } catch {
+      // Urklipp kräver https och kan nekas av webbläsaren.
+      setCopied('Kunde inte kopiera länken')
+    }
+  }
 
   const imgUrl = imgSrc(event.image)
   const credit = event.imageCredit
@@ -111,23 +124,29 @@ export default function Modal({ event, onClose }) {
           {/* Lång beskrivning */}
           <p className="text-gray-700 leading-relaxed text-sm">{event.long}</p>
 
-          {/* Länkikoner */}
-          {event.links && event.links.length > 0 && (
-            <div className="flex flex-wrap gap-x-4 mt-6 pt-2 border-t border-gray-100">
-              {event.links.map((link, i) => (
-                <a
-                  key={i}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 min-h-[44px] text-sm text-gray-600 hover:text-accent transition-colors"
-                >
-                  {linkIcon(link.type, 'w-[18px] h-[18px]')}
-                  <span>{LINK_LABEL[link.type] || link.type}</span>
-                </a>
-              ))}
-            </div>
-          )}
+          {/* Länkikoner, och sist en knapp som kopierar adressen till just den
+              här händelsen. */}
+          <div className="flex flex-wrap gap-x-4 mt-6 pt-2 border-t border-gray-100">
+            {event.links?.map((link, i) => (
+              <a
+                key={i}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 min-h-[44px] text-sm text-gray-600 hover:text-accent transition-colors"
+              >
+                {linkIcon(link.type, 'w-[18px] h-[18px]')}
+                <span>{LINK_LABEL[link.type] || link.type}</span>
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={copyLink}
+              className="ml-auto min-h-[44px] text-sm text-gray-600 underline underline-offset-2 hover:text-accent transition-colors"
+            >
+              <span aria-live="polite">{copied || 'Kopiera länk'}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

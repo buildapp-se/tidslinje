@@ -27,6 +27,7 @@ export default function EventCard({ event, query = '', onOpen }) {
 
   return (
     <button
+      id={event.id}
       onClick={() => onOpen(event)}
       className={`
         text-left w-full bg-white rounded-lg border border-gray-100 [overflow-wrap:anywhere]

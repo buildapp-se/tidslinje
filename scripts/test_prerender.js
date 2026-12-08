@@ -18,6 +18,8 @@ for (const e of events) {
   assert.ok(html.includes(`<meta name="description" content="${esc(e.short)}">`), e.id)
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}h/${e.id}/">`), e.id)
   assert.ok(html.includes(`href="/tidslinje/#${e.id}"`), e.id)
+  // Sidan mäts av Cloudflares beacon, så integritetspolicyn ska gå att nå.
+  assert.ok(html.includes('<a href="/tidslinje/integritet.html">Integritetspolicy</a>'), e.id)
   for (const link of e.links) assert.ok(html.includes(`href="${esc(link.url)}"`), `${e.id}: ${link.url}`)
   if (e.image) {
     assert.ok(html.includes(`<meta property="og:image" content="${SITE}${e.image}">`), e.id)
@@ -27,7 +29,7 @@ for (const e of events) {
     assert.ok(!html.includes('<img'), e.id)
   }
   // Inget ur datafilen får bli egen HTML: enda taggarna är mallens.
-  assert.ok(!/<(?!\/?(?:!doctype|html|head|meta|title|link|style|body|main|nav|a|article|figure|img|figcaption|div|p|h1|h2|ul|li)\b)/i.test(html), e.id)
+  assert.ok(!/<(?!\/?(?:!doctype|html|head|meta|title|link|style|body|main|nav|footer|a|article|figure|img|figcaption|div|p|h1|h2|ul|li)\b)/i.test(html), e.id)
 }
 
 // Text ur datafilen kodas, även i attribut.

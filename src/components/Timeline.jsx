@@ -75,6 +75,11 @@ export default function Timeline() {
           name="sok"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          // Träffarna visas medan man skriver, så Enter (telefonens "Sök") har
+          // inget att skicka: den fäller ner tangentbordet, som annars täckte
+          // halva skärmen med träffarna under sig.
+          enterKeyHint="search"
+          onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
           placeholder="Sök på ord, årtal eller ämne"
           aria-label="Sök i tidslinjen"
           className="w-full min-h-[44px] rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/70 focus:border-accent focus:outline-hidden focus:ring-1 focus:ring-accent sm:max-w-xs"

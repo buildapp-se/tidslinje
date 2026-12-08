@@ -16,7 +16,11 @@ export default function Modal({ event, onClose }) {
   useEffect(() => {
     // Fokus tillbaka till kortet som öppnade dialogen när den stängs, annars
     // hamnar tangentbordsanvändaren högst upp på sidan (WCAG 2.4.3).
-    const opener = document.activeElement
+    // Kom besökaren in via en direktlänk har inget kort fokus (det är body);
+    // då är händelsens eget kort i tidslinjen det naturliga stället att landa.
+    const opener = document.activeElement === document.body
+      ? document.getElementById(event.id)
+      : document.activeElement
     const handler = (e) => {
       if (e.key === 'Escape') { onCloseRef.current(); return }
       if (e.key !== 'Tab' || !panelRef.current) return

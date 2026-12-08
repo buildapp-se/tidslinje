@@ -125,7 +125,9 @@ export default function Timeline() {
         </div>
       )}
 
-      {open && <Modal event={open} onClose={close} />}
+      {/* key: byts händelsen medan rutan är öppen (hashen ändrad för hand) blir
+          det en ny ruta, så att kvittot "Länken är kopierad" inte följer med. */}
+      {open && <Modal key={open.id} event={open} onClose={close} />}
     </>
   )
 }

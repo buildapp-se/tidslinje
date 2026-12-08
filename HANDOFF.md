@@ -4,13 +4,23 @@ status: active
 currentGoal: Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 59 med bild, alla med källa
 nextAction: Ja eller nej till batchen 2026-09-08 står kvar. Sedan bild till de tolv händelser som står spärrade i NO_AUTO_IMAGE som nya
 blockers: []
-reviewedAt: 2026-12-03
+reviewedAt: 2026-12-08
 ---
 **2026-11-17:** uppdateringsrundan: `npm update` inom intervallen (vite 8.3.8, plugin-react 6.3, tailwind 4.3.5), pushat till main, sajten omdeployad. `npm audit` 9 high före och efter: alla är picomatch <=4.0.7 (ingen fixad version finns) bakom vite och gh-pages, se BACKLOG. Inga majors utestående.
 
 **2026-11-02:** kontaktadressen är nu `kontakt@buildapp.se` (förut `kontakt@orgutveckling.se`). Integritetstexten version 1.2.
 
 # Handoff: tidslinje
+
+## 2026-12-08: nattpass, grenen `natt2/2026-12-08` (worktree `C:\dev\_wt\tidslinje-1208m`)
+
+Inga agentpunkter i BACKLOG, så appen gicks igenom headless (Chromium och
+WebKit, 390 och 1440 px). Tre fynd rättade, en commit var, detaljer i BACKLOG
+under Nattpass 2026-12-08: integritetslänk på händelsesidorna och 404-sidan
+(beaconen mäter där), kopieringskvittot följde med till en ny händelse, och
+fokus hamnade på `body` när en ruta från direktlänk stängdes. `npm test` och
+`npm run build:gh` gröna; verdiktskripten (utanför repot) föll mot live före
+och går igenom lokalt efter.
 
 ## 2026-12-03: godkända förslag, grenen `ja/2026-12-03` (worktree `C:\dev\_wt\tidslinje-1203b`)
 

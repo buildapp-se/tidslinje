@@ -95,12 +95,13 @@ export default function Timeline() {
         </div>
       </div>
 
-      {/* Antalet visas bara när det säger något, alltså när något är bortfiltrerat */}
-      {filtering && (
-        <p className="mb-8 text-sm text-ink/70" role="status">
-          {visible.length} av {events.length} händelser
-        </p>
-      )}
+      {/* Antalet visas bara när det säger något, alltså när något är bortfiltrerat.
+          Regionen finns alltid och bara texten byts: en status-region som läggs
+          in med texten redan i sig läses ofta inte upp, så första träffantalet
+          gick förlorat för skärmläsare. */}
+      <p className={filtering ? 'mb-8 text-sm text-ink/70' : undefined} role="status">
+        {filtering && `${visible.length} av ${events.length} händelser`}
+      </p>
 
       {EPOCHS.map((epoch) => (
         <EpochGroup

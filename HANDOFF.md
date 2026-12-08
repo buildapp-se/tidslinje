@@ -12,6 +12,15 @@ reviewedAt: 2026-12-08
 
 # Handoff: tidslinje
 
+## 2026-12-08: nattpass, andra varvet, grenen `natt5/2026-12-08` (worktree `C:\dev\_wt\tidslinje-1208q`)
+
+Fortfarande inga agentpunkter i BACKLOG. Headless genomgång (Chromium och
+WebKit, 390 och 1440 px, alla rutor och alla händelsesidor) gav två fynd i
+sökfältet, en commit var, detaljer under "Nattpass 2026-12-08, andra varvet" i
+BACKLOG: träffräknarens status-region finns nu före första sökningen, och Enter
+i sökfältet fäller ner telefonens tangentbord. `npm test` och `npm run build:gh`
+gröna; kontrollskriptet (utanför repot) föll före och går igenom efter.
+
 ## 2026-12-08: nattpass, grenen `natt2/2026-12-08` (worktree `C:\dev\_wt\tidslinje-1208m`)
 
 Inga agentpunkter i BACKLOG, så appen gicks igenom headless (Chromium och

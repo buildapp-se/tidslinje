@@ -12,6 +12,16 @@ reviewedAt: 2026-12-09
 
 # Handoff: tidslinje
 
+## 2026-12-09: nattpass natt13, grenen `natt13/2026-12-09` (worktree `C:dev_wt	idslinje-1209g`)
+
+Tomma lägen och fellägen, inga agentpunkter i BACKLOG. Två rättningar, en
+commit var, detaljer under "Nattpass 2026-12-09, natt13" i BACKLOG: platshållaren
+ber om omladdning efter 8 s om appens JavaScript aldrig kommer fram (förut
+"Laddar tidslinjen …" för evigt), och bilder som inte laddas när nätet gått
+döljs i kort, spel och ruta i stället för trasiga ramar. Verdiktskriptet
+(utanför repot, Chromium och WebKit vid 390 och 1440 px) föll före och går
+igenom efter. `npm test` och `npm run build:gh` gröna.
+
 ## 2026-12-09: nattpass natt10, grenen `natt10/2026-12-09` (worktree `C:\dev\_wt\tidslinje-1209d`)
 
 Klar. Två rättningar, en commit var, detaljer i BACKLOG (WebKit-punkten under

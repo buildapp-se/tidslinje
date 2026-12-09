@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import events from '../data/events.json'
 import { filterEvents, ALL_COUNTRIES } from '../search'
 import { eventFromHash } from '../link'
@@ -34,8 +34,24 @@ export default function Timeline() {
 
   // Bakåt och framåt i webbläsaren (och en hash som skrivs in för hand) ger
   // popstate: adressen avgör då vilken ruta som är öppen.
+  // Medan stängningens history.back() är på väg står en ny öppning i kö
+  // (`queued`): back() är asynkront, och en pushState före dess popstate blev
+  // själv bortbackad, så den nya rutan stängdes direkt (WebKit, 2026-12-09).
+  const backing = useRef(false)
+  const queued = useRef(null)
   useEffect(() => {
-    const sync = () => setOpen(eventFromHash(events, location.hash))
+    const sync = () => {
+      if (backing.current) {
+        backing.current = false
+        const next = queued.current
+        queued.current = null
+        if (next) {
+          history.pushState({ modal: true }, '', `#${next.id}`)
+          return
+        }
+      }
+      setOpen(eventFromHash(events, location.hash))
+    }
     addEventListener('popstate', sync)
     return () => removeEventListener('popstate', sync)
   }, [])
@@ -49,7 +65,8 @@ export default function Timeline() {
   // Att öppna lägger ett steg i historiken, så att bakåtknappen stänger rutan
   // i stället för att lämna sajten.
   const openEvent = (event) => {
-    history.pushState({ modal: true }, '', `#${event.id}`)
+    if (backing.current) queued.current = event
+    else history.pushState({ modal: true }, '', `#${event.id}`)
     setOpen(event)
   }
 
@@ -57,8 +74,12 @@ export default function Timeline() {
   // finns inget steg att backa över; då tas bara hashen bort ur adressen.
   const close = () => {
     setOpen(null)
-    if (history.state?.modal) history.back()
-    else history.replaceState(null, '', location.pathname + location.search)
+    queued.current = null
+    if (backing.current) return
+    if (history.state?.modal) {
+      backing.current = true
+      history.back()
+    } else history.replaceState(null, '', location.pathname + location.search)
   }
 
   const clear = () => {

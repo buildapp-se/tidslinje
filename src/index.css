@@ -65,3 +65,12 @@
     cursor: pointer;
   }
 }
+
+/* Andra raden i platshållaren i index.html: syns först om appen dröjer. */
+.load-slow {
+  visibility: hidden;
+  animation: load-slow 0s 8s forwards;
+}
+@keyframes load-slow {
+  to { visibility: visible; }
+}

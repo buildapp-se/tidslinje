@@ -396,7 +396,7 @@ export default function Game() {
             <p className="text-4xl font-bold text-accent tabular-nums">
               {score}/{ROUNDS}
             </p>
-            <p className="mt-1 font-semibold text-gray-900">{verdict(score)}</p>
+            <p className="mt-1 font-semibold text-gray-900 [overflow-wrap:anywhere]">{verdict(score)}</p>
             <div className="mt-3 flex justify-center">
               <Pips results={results} />
             </div>

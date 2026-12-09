@@ -7,7 +7,7 @@ export default function EpochGroup({ epoch, events, query, onOpen }) {
     <section className="mb-20">
       {/* Epokrubrik */}
       <div className="text-center mb-12">
-        <h2 className="text-2xl font-bold text-accent">{epoch.title}</h2>
+        <h2 className="text-2xl font-bold text-accent [overflow-wrap:anywhere]">{epoch.title}</h2>
         <p className="text-gray-600 text-sm mt-1 tracking-widest uppercase">
           {epoch.years}
         </p>

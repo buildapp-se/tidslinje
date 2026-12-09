@@ -73,9 +73,11 @@ export default function Modal({ event, onClose }) {
     >
       <div
         ref={panelRef}
-        className="bg-white max-w-xl w-full rounded-xl shadow-2xl max-h-[85vh] overflow-y-auto"
+        className="bg-white max-w-xl w-full rounded-xl shadow-2xl max-h-[85vh] overflow-y-auto [overflow-wrap:anywhere]"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Långa sammansatta ord bryts: vid förstorad text på en
+            smal telefon sköt de annars texten och stängknappen utanför rutan. */}
         {/* Stor bild högst upp, visas bara om bild finns.
             Bildtexten är inte pynt: bilderna är hämtade från Wikimedia
             Commons och licenserna kräver att upphovsmannen namnges. Flera av
@@ -107,7 +109,7 @@ export default function Modal({ event, onClose }) {
         <div className="p-6">
           {/* Huvud: år + titel + stängknapp */}
           <div className="flex justify-between items-start mb-5">
-            <div>
+            <div className="min-w-0">
               <span className="text-accent font-bold text-sm tracking-wide">
                 {event.year}
               </span>

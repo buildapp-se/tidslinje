@@ -19,8 +19,8 @@
     <link rel="icon" type="image/svg+xml" href="/tidslinje/favicon.svg" />
     <link rel="preload" href="/tidslinje/fonts/logo-fraunces.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/tidslinje/fonts/logo-archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="/tidslinje/assets/index-C5o125K5.js"></script>
-    <link rel="stylesheet" crossorigin href="/tidslinje/assets/index-BkyTKqUr.css">
+    <script type="module" crossorigin src="/tidslinje/assets/index-B27kbROE.js"></script>
+    <link rel="stylesheet" crossorigin href="/tidslinje/assets/index-DM6ys4BW.css">
   </head>
   <body>
     <!-- Syns tills appen ritat (React byter ut innehållet i #root). På ett
@@ -28,6 +28,11 @@
     <div id="root">
       <div class="min-h-screen bg-cream px-4 py-24 text-center text-sm text-ink/70">
         <p>Laddar tidslinjen …</p>
+        <!-- Kom appen aldrig fram (nätet borta, eller en sparad sida som pekar på
+             filer en ny version tagit bort) stod texten ovan kvar för evigt.
+             Raden visas efter 8 s av CSS (.load-slow i index.css): ett
+             inline-skript stoppas av sidans CSP. Saknas CSS:en syns den direkt. -->
+        <p class="load-slow mt-2">Tar det lång tid? Kontrollera anslutningen och ladda om sidan.</p>
         <noscript><p>Tidslinjen behöver JavaScript för att visas.</p></noscript>
       </div>
     </div>

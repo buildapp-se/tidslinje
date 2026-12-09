@@ -124,7 +124,7 @@ export default function Timeline() {
           <button
             type="button"
             onClick={clear}
-            className="mt-3 text-sm text-accent underline hover:no-underline"
+            className="mt-3 min-h-[44px] px-2 text-sm text-accent underline hover:no-underline"
           >
             Rensa sökning och filter
           </button>

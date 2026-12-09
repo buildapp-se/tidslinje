@@ -12,7 +12,7 @@ reviewedAt: 2026-12-09
 
 # Handoff: tidslinje
 
-## 2026-12-09: nattpass natt10, grenen `natt10/2026-12-09` (worktree `C:\dev\_wt	idslinje-1209d`)
+## 2026-12-09: nattpass natt10, grenen `natt10/2026-12-09` (worktree `C:\dev\_wt\tidslinje-1209d`)
 
 Klar. Två rättningar, en commit var, detaljer i BACKLOG (WebKit-punkten under
 Nattpass 2026-12-09 och avsnittet Nattpass 2026-12-09, natt10): en ruta som
@@ -22,6 +22,7 @@ samma uppgift), och `index.html` visar "Laddar tidslinjen …" i stället för e
 vit sida på långsamt nät. Firefox vid 360 och 390 px, tangentbordets
 fokusmarkering och Slow 3G genomgångna. `npm test` och `npm run build:gh`
 gröna, kontrollskripten (utanför repot) föll före och går igenom efter.
+Pushat till `main` och driftsatt med `npm run deploy`.
 
 ## 2026-12-09: nattpass, grenen `natt7/2026-12-09` (worktree `C:\dev\_wt\tidslinje-1209a`)
 

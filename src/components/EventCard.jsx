@@ -1,4 +1,4 @@
-import { thumbSrc, linkIcon, LINK_LABEL } from '../shared'
+import { thumbSrc, linkIcon, LINK_LABEL, hideBroken } from '../shared'
 import { matchHint } from '../search'
 
 // Tailwind-klasser per kortstorlek
@@ -63,6 +63,7 @@ export default function EventCard({ event, query = '', onOpen }) {
             title={event.imageCredit && [event.imageCredit.caption, event.imageCredit.by].filter(Boolean).join('. ')}
             className="w-16 h-16 object-cover rounded-sm flex-none"
             loading="lazy"
+            onError={hideBroken}
           />
         )}
       </span>

@@ -28,3 +28,10 @@ export function linkIcon(type, className) {
 }
 
 export const LINK_LABEL = { podcast: 'Podcast', video: 'Video', wiki: 'Läs mer' }
+
+// onError på kortens och spelets miniatyrer: en bild som inte kan laddas (till
+// exempel när nätet gått under besöket) döljs, i stället för en tom ram med
+// webbläsarens trasiga-bild-ikon. Tailwinds preflight ger `[hidden]` display none.
+export function hideBroken(e) {
+  e.currentTarget.hidden = true
+}

@@ -61,6 +61,10 @@ export default function Modal({ event, onClose }) {
   }
 
   const imgUrl = imgSrc(event.image)
+  // En bild som inte kan laddas (nätet borta under besöket) tar figuren med
+  // sig: annars en 208 px tom yta med trasig-bild-ikon och en bildtext till en
+  // bild som inte syns. Modal har key={event.id}, så läget nollas per händelse.
+  const [imgFailed, setImgFailed] = useState(false)
   const credit = event.imageCredit
 
   return (
@@ -83,11 +87,12 @@ export default function Modal({ event, onClose }) {
             Commons och licenserna kräver att upphovsmannen namnges. Flera av
             bilderna är dessutom tidstypiska illustrationer snarare än foton
             av själva händelsen, och då behöver läsaren veta vad hen ser. */}
-        {imgUrl && (
+        {imgUrl && !imgFailed && (
           <figure className="m-0">
             <img
               src={imgUrl}
               alt={credit?.caption || event.title}
+              onError={() => setImgFailed(true)}
               className="w-full h-52 object-cover rounded-t-xl"
             />
             {credit && (

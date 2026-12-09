@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import events from '../data/events.json'
 import { ROUNDS, newGame, place, slotLabel, verdict } from '../game'
 import { EPOCHS } from '../epochs'
-import { thumbSrc } from '../shared'
+import { thumbSrc, hideBroken } from '../shared'
 import Modal from './Modal'
 
 // Så långt måste fingret röra sig innan ett tryck blir ett drag.
@@ -46,7 +46,7 @@ function Card({ event, year, tone = 'plain', className = '' }) {
         {year}
       </span>
       <span className="min-w-[min(8rem,100%)] flex-1 text-sm leading-snug text-gray-900 hyphens-auto [overflow-wrap:anywhere]">{event.title}</span>
-      {thumb && <img src={thumb} width="40" height="40" alt="" className="h-10 w-10 flex-none rounded-md object-cover" loading="lazy" />}
+      {thumb && <img src={thumb} width="40" height="40" alt="" className="h-10 w-10 flex-none rounded-md object-cover" loading="lazy" onError={hideBroken} />}
     </div>
   )
 }
@@ -81,6 +81,7 @@ function HandCard({ event, titleRef, className = '' }) {
           height="64"
           alt=""
           draggable="false"
+          onError={hideBroken}
           className="h-12 w-12 flex-none rounded-lg object-cover sm:h-16 sm:w-16"
         />
       )}

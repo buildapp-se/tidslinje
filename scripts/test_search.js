@@ -105,6 +105,17 @@ assert.ok(ids(filterEvents(events, { query: 'LO' })).includes('1898-lo'))
 assert.ok(filterEvents(events, { query: 'LO' }).length < 20, '"LO" ska inte ge hälften av tidslinjen')
 assert.equal(matchHint(fake({ long: 'En lockout. LO svarade.' }), 'lo', 'Ab Cd'), 'LO svarade.')
 
+// Skiljetecken runt sökorden räknas inte, men en sökning med bara skiljetecken
+// visar inte allt.
+for (const [typed, plain] of [['LO, SAF', 'LO SAF'], ['"strejk"', 'strejk'], ['Storstrejken 1909!', 'storstrejken 1909'], ['strejk - 1909', 'strejk 1909']]) {
+  assert.ok(filterEvents(events, { query: plain }).length > 0, plain)
+  assert.deepEqual(ids(filterEvents(events, { query: typed })), ids(filterEvents(events, { query: plain })), typed)
+}
+assert.equal(filterEvents(events, { query: '(((' }).length, 0)
+assert.equal(hits('Höjningen blev 12,5 procent.', '12,5'), 1)
+assert.equal(hits('Höjningen blev 125 procent.', '12,5'), 0)
+assert.equal(matchHint(fake({ long: 'En lockout. LO svarade.' }), 'LO,', 'Ab Cd'), 'LO svarade.')
+
 // "t.ex." mitt i en mening är ingen meningsgräns. Förut visade MBL-kortet på
 // "outsourcing" bara svansen "driftsinskränkningar, outsourcing eller ...".
 assert.equal(

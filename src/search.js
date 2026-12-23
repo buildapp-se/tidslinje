@@ -10,6 +10,15 @@ function normalize(text) {
   return String(text).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
 }
 
+// Sökorden. Skiljetecken runt ett ord räknas inte: "LO, SAF" och "strejk!" gav
+// förut inga träffar. Inne i ordet står de kvar ("12,5"), och en sökning med
+// bara skiljetecken söks som den är, annars visade den allt.
+function termsOf(query) {
+  const raw = normalize(query).split(/\s+/).filter(Boolean)
+  const words = raw.map((t) => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(Boolean)
+  return words.length > 0 ? words : raw
+}
+
 // Ett sökord mot en normaliserad text. Korta bokstavsord är nästan alltid
 // förkortningar, och som delsträng träffar de allt: "lo" gav 43 av 77 (lockout,
 // lön, blockad), "ad" 69. Därför: ett eller två bokstäver måste vara ett helt ord
@@ -30,7 +39,7 @@ function has(text, term) {
 // normaliseringen ändrar teckenpositioner (å blir a plus ring), så ett index i
 // den normaliserade texten pekar inte säkert rätt i originalet.
 export function matchHint(event, query, shown) {
-  const terms = normalize(query).split(/\s+/).filter(Boolean)
+  const terms = termsOf(query)
   const visible = normalize(shown)
   const missing = terms.filter((term) => !has(visible, term))
   if (missing.length === 0) return null
@@ -58,7 +67,7 @@ export const ALL_COUNTRIES = 'alla'
 // Flera ord smalnar av träffmängden i stället för att vidga den: "strejk 1909"
 // ska ge storstrejken, inte allt som rör strejker plus allt från 1909.
 export function filterEvents(events, { query = '', country = ALL_COUNTRIES } = {}) {
-  const terms = normalize(query).split(/\s+/).filter(Boolean)
+  const terms = termsOf(query)
 
   return events.filter((event) => {
     if (country !== ALL_COUNTRIES && event.country !== country) return false

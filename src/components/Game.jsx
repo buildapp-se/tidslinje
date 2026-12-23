@@ -136,7 +136,8 @@ export default function Game() {
   }
 
   function onPointerDown(e) {
-    if (e.button !== 0) return
+    // Bara första fingret: ett andra som nuddade kortet och lyftes släppte det annars.
+    if (e.button !== 0 || !e.isPrimary) return
     const r = e.currentTarget.getBoundingClientRect()
     press.current = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, w: r.width }
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -144,18 +145,20 @@ export default function Game() {
 
   function onPointerMove(e) {
     const p = press.current
-    if (!p) return
+    if (!p || !e.isPrimary) return
     if (!drag && Math.hypot(e.clientX - p.x, e.clientY - p.y) < DRAG_THRESHOLD) return
     setDrag({ ...p, x: e.clientX, y: e.clientY, slot: slotAt(e.clientX, e.clientY) })
   }
 
-  function onPointerUp() {
+  function onPointerUp(e) {
+    if (!e.isPrimary) return
     press.current = null
     if (drag?.slot != null) commit(drag.slot)
     setDrag(null)
   }
 
-  function onPointerCancel() {
+  function onPointerCancel(e) {
+    if (!e.isPrimary) return
     press.current = null
     setDrag(null)
   }

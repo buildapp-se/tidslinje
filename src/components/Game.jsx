@@ -398,6 +398,8 @@ export default function Game() {
                 ref={nextButton}
                 type="button"
                 onClick={() => setRevealing(false)}
+                // Hålls Enter nere på en plats upprepas tangenten här, och svaret hann inte synas.
+                onKeyDown={(e) => { if (e.repeat) e.preventDefault() }}
                 className="min-h-[44px] flex-none whitespace-nowrap rounded-full bg-white px-4 text-sm font-semibold text-gray-900 shadow-sm hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {deck.length ? 'Nästa kort →' : 'Se resultatet →'}

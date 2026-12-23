@@ -315,6 +315,75 @@ MANUAL = {
         "file": "Metallstrejken.jpg",
         "caption": "Demonstration i Göteborg den 8 april 1945 under banderollen För seger i metallstrejken",
     },
+    # ── Handplockade 2026-12-23 till de nyaste händelserna ──
+    # Museibilderna är sökta genom K-samsök (kulturarvsdata.se), som har licens
+    # och länk till objektets sida. Där inget fritt foto av händelsen finns
+    # visas en person som hade en roll i den, och bildtexten säger fotoåret.
+    "1913-pensionsforsakring": {
+        "url": "https://ems.dimu.org/image/019EE8iH5v2kF?dimension=1200x1200",
+        "by": "Johan Emanuel Thorin, Östergötlands museum, Public domain",
+        "source": "https://digitaltmuseum.se/021016432222",
+        "caption": "De boende på Källsäters fattighus i Vist socken i Östergötland, omkring 1910",
+    },
+    "1944-tco": {
+        "url": "https://ems.dimu.org/image/032sAYBViXQc?dimension=1200x1200",
+        "by": "Arne Andersson, Bohusläns museum, Public domain",
+        "source": "https://digitaltmuseum.se/011014309954",
+        "caption": "Publiken på ett TCO-möte på Grand Hotell den 8 november 1947, tre år efter bildandet",
+    },
+    "1955-sjukforsakring": {
+        "url": "https://ems.dimu.org/image/022ykVMwE6hE?dimension=1200x1200",
+        "by": "Walter Olson, Kalmar läns museum, Public domain",
+        "source": "https://digitaltmuseum.se/021017098079",
+        "caption": "Tjänstemän bakom disken på Kalmar läns erkända sjukkassa 1949, sex år före reformen",
+    },
+    # Lagen gällde aktiebolag och SJ var ett affärsverk, så bildtexten lovar
+    # bara företagsnämnden, inte en bolagsstyrelse.
+    "1973-styrelserepresentation": {
+        "url": "https://ems.dimu.org/image/0231yTCkZ9Jf?dimension=1200x1200",
+        "by": "Okänd fotograf, Järnvägsmuseet, CC BY-SA 3.0",
+        "source": "https://digitaltmuseum.se/021018077017",
+        "caption": "Företagsnämnden vid Statens järnvägar sammanträder den 12 juni 1973",
+    },
+    "1974-foraldraforsakring": {
+        "url": "https://ems.dimu.org/image/022wYWA2n5rQ?dimension=1200x1200",
+        "by": "Örebro Kuriren, Örebro läns museum, Public domain",
+        "source": "https://digitaltmuseum.se/021016181251",
+        "caption": "Pappa med barnvagn i Örebro i augusti 1968, sex år före föräldraförsäkringen",
+    },
+    # Datumstämpeln i negativets hörn beskärs bort.
+    "1976-mbl": {
+        "url": "https://lindesberg.kulturhotell.se/files/original/3e57f580a3b5d0ced720f254cd4c5879.tif",
+        "by": "Okänd fotograf, Lindesbergs kommun, CC BY 4.0",
+        "source": "https://lindesberg.kulturhotell.se/objects/c173-74989/",
+        "caption": "MBL-förhandling på gruvkontoret i Stråssa gruva i Västmanland, oktober 1980",
+        "crop": (0.0, 0.08, 0.905, 0.97),
+    },
+    "1995-eu": {
+        "file": "Carlsson 2009.jpg",
+        "caption": "Ingvar Carlsson, statsminister när Sverige gick med i EU, här 2009",
+        "crop": (0.2, 0.0, 1.0, 0.6),
+    },
+    "1997-industriavtalet": {
+        "file": "Göran Johnsson January 2014.jpg",
+        "caption": "Göran Johnsson, Metalls ordförande när Industriavtalet slöts, här 2014",
+        "crop": (0.0, 0.0, 1.0, 0.7),
+    },
+    "2003-kommunalstrejken": {
+        "file": "Ylva Thörn 2015 002.jpg",
+        "caption": "Ylva Thörn, Kommunals ordförande under strejken, här 2015",
+        "crop": (0.18, 0.0, 1.0, 0.64),
+    },
+    "2009-diskrimineringslagen": {
+        "file": "Nyamko Sabuni, svensk likestillingsminister (1).jpg",
+        "caption": "Nyamko Sabuni, jämställdhetsminister när lagen kom till, i maj 2008",
+        "crop": (0.0, 0.0, 1.0, 0.53),
+    },
+    "2022-nya-las": {
+        "file": "Eva Nordmark in 2019.jpg",
+        "caption": "Eva Nordmark, arbetsmarknadsminister när nya LAS beslutades, här 2019",
+        "crop": (0.0, 0.0, 1.0, 0.63),
+    },
 }
 
 # ── Händelser som ska lämnas utan bild ────────────────────────────────────
@@ -326,25 +395,16 @@ NO_AUTO_IMAGE = {
     # Genomsökt igen 2026-09-08 (Commons, Digitalt museum, Stockholmskällan,
     # Arbetarrörelsens arkiv på Flickr). Det som fanns var CC BY-NC eller fel tid.
     "1968-komvux":   "Uppsala-Bild har periodfoton av vuxenutbildning, alla CC BY-NC-ND; Commons har bara moderna skolhus",
-    "1976-mbl":      "ingen fri bild av Ingemund Bengtsson från 1974-76; en andra Palmebild bredvid LAS 1974 vore upprepning",
     "1978-timbro":   "inget foto av Sture Eskilsson finns fritt, Commons Timbro-kategori är debattbilder från 2014",
     "1983-jamlikt":  "abstrakt händelse, varje bild vore godtycklig",
     "1994-2dagar":   "inget fritt foto från krisåren 1992-94 (Bildt, Carlsson, Dennis); Riksbankshuset är redan använt på 1985",
     "2000-medling":  "enda Commons-bilden av Drottninggatan 89 domineras av SBAB:s och Boolis logotyper",
-    # Lades till 2026-09-08, åtta av tretton fick bild 2026-10-06. De här fem
-    # är sökta på Commons och Digitalt museum 2026-10-06 utan fri träff och
-    # står kvar spärrade: utan spärr hämtar automatiken artikelns sidbild, och
-    # det var så en länskarta och ett daghem i Afghanistan hamnade här förut.
-    **{eid: "ingen fri och relevant bild hittad, sökt 2026-10-06" for eid in (
-        "1944-tco", "1971-saco-konflikten", "1974-foraldraforsakring",
-        "1997-industriavtalet", "2022-nya-las",
-    )},
-    # Nya händelser 2026-10-06, samma spärr tills bilden är vald för hand.
-    **{eid: "ny händelse, bild inte handplockad ännu" for eid in (
-        "1913-pensionsforsakring", "1955-sjukforsakring",
-        "1973-styrelserepresentation", "1979-jamstalldhetslagen", "1995-eu",
-        "2003-kommunalstrejken", "2009-diskrimineringslagen",
-    )},
+    # Sökta 2026-12-23 i K-samsök (museerna), Commons, Stockholmskällan och
+    # Arbetarrörelsens arkiv på Flickr. Utan spärren hämtar automatiken
+    # artikelns sidbild, och det var så en länskarta och ett daghem i
+    # Afghanistan hamnade här förut.
+    "1971-saco-konflikten":   "inget fritt foto av strejken eller lockouten",
+    "1979-jamstalldhetslagen": "inget fritt foto av Inga-Britt Törnell eller lagens tillkomst",
 }
 
 # ── Alternativa engelska Wikipedia-artiklar för events med svag sv-wiki ───
@@ -659,12 +719,13 @@ def resolve_image(ev):
 
     # 1. Manuell Commons-fil. En bild som ska beskäras hämtas i högre upplösning,
     # annars blir utsnittet uppskalat och suddigt.
+    # 1920 är en av Wikimedias färdiga bredder; 2400 gav originalfilen, som stryps (429).
     if eid in MANUAL:
         if "url" in MANUAL[eid]:
             print(f"    MANUAL (extern källa): {MANUAL[eid]['source']}")
             return MANUAL[eid]["url"], MANUAL[eid]["caption"]
         print(f"    MANUAL: {MANUAL[eid]['file']}")
-        width = 2400 if MANUAL[eid].get("crop") else 800
+        width = 1920 if MANUAL[eid].get("crop") else 800
         return commons_url(MANUAL[eid]["file"], width), MANUAL[eid]["caption"]
 
     # 2+3. sv.wikipedia, pageimage, sedan artikelns egna bilder

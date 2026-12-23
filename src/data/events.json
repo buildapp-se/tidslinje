@@ -477,7 +477,13 @@
         "type": "wiki",
         "url": "https://sv.wikipedia.org/wiki/Sveriges_historia_1905%E2%80%931914"
       }
-    ]
+    ],
+    "image": "images/1913-pensionsforsakring.webp",
+    "imageCredit": {
+      "caption": "De boende på Källsäters fattighus i Vist socken i Östergötland, omkring 1910",
+      "by": "Johan Emanuel Thorin, Östergötlands museum, Public domain",
+      "source": "https://digitaltmuseum.se/021016432222"
+    }
   },
   {
     "id": "1914-ww1",
@@ -1079,7 +1085,13 @@
         "type": "wiki",
         "url": "https://tam-arkiv.se/tcos-historia/"
       }
-    ]
+    ],
+    "image": "images/1944-tco.webp",
+    "imageCredit": {
+      "caption": "Publiken på ett TCO-möte på Grand Hotell den 8 november 1947, tre år efter bildandet",
+      "by": "Arne Andersson, Bohusläns museum, Public domain",
+      "source": "https://digitaltmuseum.se/011014309954"
+    }
   },
   {
     "id": "1945-statare",
@@ -1199,7 +1211,13 @@
         "type": "podcast",
         "url": "https://shows.acast.com/vi-bygger-landet/episodes/67926ba6850b1ddbd3104142"
       }
-    ]
+    ],
+    "image": "images/1955-sjukforsakring.webp",
+    "imageCredit": {
+      "caption": "Tjänstemän bakom disken på Kalmar läns erkända sjukkassa 1949, sex år före reformen",
+      "by": "Walter Olson, Kalmar läns museum, Public domain",
+      "source": "https://digitaltmuseum.se/021017098079"
+    }
   },
   {
     "id": "1959-atp",
@@ -1477,7 +1495,13 @@
         "type": "wiki",
         "url": "https://sv.wikipedia.org/wiki/Arbetsr%C3%A4tt_i_Sverige"
       }
-    ]
+    ],
+    "image": "images/1973-styrelserepresentation.webp",
+    "imageCredit": {
+      "caption": "Företagsnämnden vid Statens järnvägar sammanträder den 12 juni 1973",
+      "by": "Okänd fotograf, Järnvägsmuseet, CC BY-SA 3.0",
+      "source": "https://digitaltmuseum.se/021018077017"
+    }
   },
   {
     "id": "1974-las-fml",
@@ -1531,7 +1555,13 @@
         "type": "wiki",
         "url": "https://www.forsakringskassan.se/privatperson/foraldraforsakringen-50-ar"
       }
-    ]
+    ],
+    "image": "images/1974-foraldraforsakring.webp",
+    "imageCredit": {
+      "caption": "Pappa med barnvagn i Örebro i augusti 1968, sex år före föräldraförsäkringen",
+      "by": "Örebro Kuriren, Örebro läns museum, Public domain",
+      "source": "https://digitaltmuseum.se/021016181251"
+    }
   },
   {
     "id": "1976-mbl",
@@ -1557,7 +1587,13 @@
         "type": "podcast",
         "url": "https://fackyoupodcast.podbean.com/e/060-nationens-viktigaste-tillgang-proposition-197576105-mbl-medbestammandelagen/"
       }
-    ]
+    ],
+    "image": "images/1976-mbl.webp",
+    "imageCredit": {
+      "caption": "MBL-förhandling på gruvkontoret i Stråssa gruva i Västmanland, oktober 1980",
+      "by": "Okänd fotograf, Lindesbergs kommun, CC BY 4.0",
+      "source": "https://lindesberg.kulturhotell.se/objects/c173-74989/"
+    }
   },
   {
     "id": "1977-arbetsmiljolagen",
@@ -1922,7 +1958,13 @@
         "type": "podcast",
         "url": "https://www.sverigesradio.se/artikel/6016900"
       }
-    ]
+    ],
+    "image": "images/1995-eu.webp",
+    "imageCredit": {
+      "caption": "Ingvar Carlsson, statsminister när Sverige gick med i EU, här 2009",
+      "by": "Holger.Ellgaard, CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carlsson_2009.jpg"
+    }
   },
   {
     "id": "1997-industriavtalet",
@@ -1944,7 +1986,13 @@
         "type": "wiki",
         "url": "https://sv.wikipedia.org/wiki/Industriavtalet"
       }
-    ]
+    ],
+    "image": "images/1997-industriavtalet.webp",
+    "imageCredit": {
+      "caption": "Göran Johnsson, Metalls ordförande när Industriavtalet slöts, här 2014",
+      "by": "Frankie Fouganthin, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6ran_Johnsson_January_2014.jpg"
+    }
   },
   {
     "id": "2000-medling",
@@ -1992,7 +2040,13 @@
         "type": "podcast",
         "url": "https://shows.acast.com/vi-bygger-landet/episodes/6554d5eff0fa320012c06435"
       }
-    ]
+    ],
+    "image": "images/2003-kommunalstrejken.webp",
+    "imageCredit": {
+      "caption": "Ylva Thörn, Kommunals ordförande under strejken, här 2015",
+      "by": "Hanna Blixt, CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ylva_Th%C3%B6rn_2015_002.jpg"
+    }
   },
   {
     "id": "2007-lex-laval",
@@ -2101,7 +2155,13 @@
         "type": "wiki",
         "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/diskrimineringslag-2008567_sfs-2008-567/"
       }
-    ]
+    ],
+    "image": "images/2009-diskrimineringslagen.webp",
+    "imageCredit": {
+      "caption": "Nyamko Sabuni, jämställdhetsminister när lagen kom till, i maj 2008",
+      "by": "Silje Bergum Kinsten, CC BY 2.5 dk",
+      "source": "https://commons.wikimedia.org/wiki/File:Nyamko_Sabuni%2C_svensk_likestillingsminister_%281%29.jpg"
+    }
   },
   {
     "id": "2015-huvudentreprenad",
@@ -2211,7 +2271,13 @@
         "type": "wiki",
         "url": "https://da.se/2022/09/det-nya-huvudavtalet-sa-funkar-det/"
       }
-    ]
+    ],
+    "image": "images/2022-nya-las.webp",
+    "imageCredit": {
+      "caption": "Eva Nordmark, arbetsmarknadsminister när nya LAS beslutades, här 2019",
+      "by": "Frankie Fouganthin, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eva_Nordmark_in_2019.jpg"
+    }
   },
   {
     "id": "2023-tesla",

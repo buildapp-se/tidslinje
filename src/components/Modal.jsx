@@ -12,6 +12,9 @@ export default function Modal({ event, onClose }) {
   // ref körs effekten nedan bara en gång per öppning, så fokus inte flyttas om.
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
+  // Började trycket på den mörka ytan? Ett klick räknas dit även när man markerar
+  // text i rutan och släpper utanför, och då ska rutan stå kvar.
+  const pressedOutside = useRef(false)
 
   useEffect(() => {
     // Fokus tillbaka till kortet som öppnade dialogen när den stängs, annars
@@ -70,7 +73,9 @@ export default function Modal({ event, onClose }) {
   return (
     <div
       className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4"
-      onClick={onClose}
+      onPointerDown={(e) => { pressedOutside.current = e.target === e.currentTarget }}
+      // detail: andra klicket i ett dubbelklick på ett kort hamnar här och stängde rutan direkt.
+      onClick={(e) => { if (pressedOutside.current && e.detail < 2) onClose() }}
       role="dialog"
       aria-modal="true"
       aria-label={event.title}

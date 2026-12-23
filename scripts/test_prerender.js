@@ -23,6 +23,8 @@ for (const e of events) {
   for (const link of e.links) assert.ok(html.includes(`href="${esc(link.url)}"`), `${e.id}: ${link.url}`)
   if (e.image) {
     assert.ok(html.includes(`<meta property="og:image" content="${SITE}${e.image}">`), e.id)
+    // Utan mått hoppar texten ner när bilden laddats.
+    assert.match(html, /<img [^>]* width="[1-9]\d+" height="[1-9]\d+">/, e.id)
     assert.ok(html.includes(`<a href="${esc(e.imageCredit.source)}">${esc(e.imageCredit.by)}</a>`), `${e.id}: bild utan kredit`)
   } else {
     assert.ok(html.includes(`<meta property="og:image" content="${SITE}og.png">`), e.id)

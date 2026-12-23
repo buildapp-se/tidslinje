@@ -20,6 +20,17 @@ const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 export const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ESC[c])
 
 const absolute = (image) => (image.startsWith('http') ? image : SITE + image)
+
+// Bredd och höjd ur filhuvudet, så att webbläsaren reserverar bildens plats och
+// texten inte hoppar när den laddats. En extern bild har ingen fil att läsa.
+// shortcut: läser bara förlustkomprimerad WebP (VP8), det enda download-images.py skriver.
+export function sizeAttrs(image) {
+  if (image.startsWith('http')) return ''
+  const file = readFileSync(new URL(`../public/${image}`, import.meta.url))
+  if (file.toString('latin1', 12, 16) !== 'VP8 ') throw new Error(`${image}: inte förlustkomprimerad WebP`)
+  return ` width="${file.readUInt16LE(26) & 0x3fff}" height="${file.readUInt16LE(28) & 0x3fff}"`
+}
+
 export const pageUrl = (event) => `${SITE}h/${event.id}/`
 
 export function page(event) {
@@ -68,7 +79,7 @@ footer{margin-top:1.5rem;font-size:.875rem}
   <nav><a href="/tidslinje/">Arbetarrörelsens tidslinje</a></nav>
   <article>${image ? `
     <figure>
-      <img src="${esc(image)}" alt="${esc(credit?.caption || event.title)}">${credit ? `
+      <img src="${esc(image)}" alt="${esc(credit?.caption || event.title)}"${sizeAttrs(event.image)}>${credit ? `
       <figcaption>${credit.caption ? `${esc(credit.caption)}. ` : ''}<a href="${esc(credit.source)}">${esc(credit.by)}</a></figcaption>` : ''}
     </figure>` : ''}
     <div class="text">

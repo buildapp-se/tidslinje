@@ -12,6 +12,13 @@ reviewedAt: 2026-12-23
 
 # Handoff: tidslinje
 
+## 2026-12-23: kvotbatch omgång 2, grenen `kvot2/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223c`)
+
+Detaljer under "Kvotbatch 2026-12-23, omgång 2" i BACKLOG. Förslagen i listan
+var redan byggda. Händelsesidornas text hoppar inte längre när bilden laddas,
+vite och plugin-react är uppdaterade, och granskningsraderna i CONTEXT är
+mätta på nytt utom Search Console, som väntar på Patriks inloggning.
+
 ## 2026-12-23: kvotbatch, grenen `kvot/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223a`)
 
 Detaljer under "Kvotbatch 2026-12-23" i BACKLOG. Elva händelser fick bild (70 av

@@ -250,12 +250,12 @@ migreringar. Arbetslistan står i `BACKLOG.md` och läget i `HANDOFF.md`.
 ## Audits
 Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; conventions in elwyn-dash `docs/security.md`.
 
-- OWASP Top 10: 2026-10-30, warn, code review (Mistral Large, medium and high checked by Claude), no live probe; 0 high, 1 medium: no CSP in repo, zone CSP lacks script-src (shared zone rule)
-- Headers: 2026-09-16, pass, 6 of 6 on buildapp.se via a host-scoped Transform Rule on the zone, measured after the change
+- OWASP Top 10: 2026-12-23, pass, targeted code review by Claude: no HTML injection sinks, storage, cookies or fetches; external links in the app use noopener; event page text is escaped (tested); the medium from 2026-10-30 is closed, a meta CSP with script-src is live on app, event pages, integritet.html and 404
+- Headers: 2026-12-23, pass, 6 of 6 on buildapp.se/tidslinje; the CSP header itself has no script-src (shared zone rule), the meta CSP on every page does
 - Search Console: 2026-09-15, warn, unknown to Google, now in submitted buildapp.se sitemap
-- TLS: 2026-09-16, pass, SSL Labs A+ on buildapp.se, TLS 1.2 minimum and HSTS since today
-- Lighthouse: 2026-09-16, pass, a11y 100 after the contrast fix, best practices 100, SEO 100 (mobile, no perf)
-- Markup: 2026-09-16, pass, W3C 0 errors, 15 warnings, 0 broken links
+- TLS: 2026-12-23, pass, SSL Labs A+ on all 4 endpoints of buildapp.se, TLS 1.3 negotiated, HSTS 180 days
+- Lighthouse: 2026-12-23, warn, live median of 3 mobile runs: timeline 97/100/100/100, integritet.html 100 on all, event page h/1898-lo 82/100/100/100 from layout shift; fixed the same day, see BACKLOG
+- Markup: 2026-12-23, pass, html-validate 0 findings and 0 broken links on timeline, integritet.html and h/1898-lo
 - UX: 2026-11-24, pass, 6 of 6 script checks pass with --interact on timeline and integritet.html after the fix (integritet.html logo link was 31 px), screenshot review of timeline, search, empty state, modal and a whole game round at 390 and 1440 px: no findings (2026-09-16: pass, 5 of 6)
 - npm audit: 2026-11-24, pass, 0 in production, 0 in the dev chain (2026-10-27: pass, 0; 2026-11-17 had 9 high in picomatch, advisory no longer matches)
 - Secrets: 2026-09-24, pass, gitleaks 0 findings in 43 commits
@@ -266,9 +266,11 @@ Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; con
 - Actions (automated): 2026-10-06, n/a, no GitHub Actions workflows; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a/tidslinje.json
 - Markup (automated): 2026-10-27, pass, 1 targets; 0 failed, 0 blocked; evidence C:/dev/aifabriken/.runs/audits/2026-10-27-markup-w/tidslinje.json
 - Speed: 2026-11-25, pass, live Playwright at 390 px with 4x CPU and Slow 4G: timeline first load 782 KB to 177 KB, LCP 1520 ms to 1316 ms (text, not an image), CLS 0; at 1440 px 1611 KB to 216 KB, LCP 328 to 348 ms; later the same day Google Fonts self-hosted (integritet.html FCP 1164 to 704 ms locally, 720 ms live; logo font ready 5234 to 1041 ms locally, same throttling); open: hashed assets cached only 4 h (GitHub Pages)
-- WCAG 2.2 AA (automated): 2026-10-06, blocked, 1 targets; 0 failed, 1 blocked; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a2/tidslinje.json
+- WCAG 2.2 AA (automated): 2026-12-23, needs-review, axe 4.14.0 0 violations on local build (timeline, modal, game, integritet.html, two event pages, 404; 393 and 1280 px); contrasts axe could not judge computed by hand, lowest 5,24:1; manual WCAG review not redone
 - OG image: 2026-10-25, pass, 1200x630 PNG, https://buildapp.se/tidslinje/og.png
 - Database: 2026-10-25, none, static site
 - ZAP baseline: 2026-10-27, n/a, static site on GitHub Pages with no server, cookies or forms; headers, TLS and markup are covered by their own columns, so a passive ZAP scan would repeat them
 - Dependabot: 2026-10-29, pass, 0 open alerts
 - Mutation: 2026-11-24, pass, Stryker 92,62 % (90,68 %) on src/search.js and src/game.js (slotLabel and verdict moved in from Game.jsx and tested), 11 surviving mutants reviewed, all equivalent; download-images.py is Python and not covered by Stryker
+- internet.nl: 2026-12-23, warn, web 73 % on buildapp.se: no DNSSEC, HSTS under one year, old ciphers allowed, no CAA; zone settings shared by the whole domain
+- Git history: 2026-12-23, warn, public repo, `git log --all -p` searched: no personnummer, phone numbers or household names found; the owner's private email is author on 65 older commits (105 newer use noreply), removing it needs a history rewrite, not done

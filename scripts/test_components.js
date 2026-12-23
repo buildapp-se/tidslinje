@@ -63,6 +63,10 @@ try {
   slot.props.onClick({ detail: 0 })
   slot.props.onClick({ detail: 1 })
   assert.equal(placed, 2, 'tangentbord (detail 0) och ett klick lägger kortet')
+  let stopped = 0
+  const panel = game.find((n) => n.props.onClickCapture).props
+  for (const detail of [0, 1, 2]) panel.onClickCapture({ detail, stopPropagation: () => stopped++ })
+  assert.equal(stopped, 1, 'bara andra klicket i ett dubbelklick stoppas i panelen, så svaret hinner synas')
   const hand = game.find((n) => 'data-hand' in n.props)
   const grab = (isPrimary, pointerId) => {
     let captured = false

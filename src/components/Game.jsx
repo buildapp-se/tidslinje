@@ -320,8 +320,10 @@ export default function Game() {
 
       {/* Klistrad bara när skärmen rymmer den. Vid förstorad text (36em följer
           webbläsarens textstorlek) blev panelen högre än skärmen och dolde
-          platserna den pekar på. */}
-      <div ref={panel} className="top-2 z-20 mb-4 [@media(min-height:36em)]:sticky">
+          platserna den pekar på.
+          detail: andra klicket i ett dubbelklick kan träffa en knapp som just hamnat
+          under pekaren. En plats hoppade då över svaret, "Se resultatet" öppnade ett kort. */}
+      <div ref={panel} onClickCapture={(e) => { if (e.detail > 1) e.stopPropagation() }} className="top-2 z-20 mb-4 [@media(min-height:36em)]:sticky">
         {/* Återkopplingen ligger i en status-region så att skärmläsare får facit
             utan att fokus flyttas. */}
         <div role="status" className="sr-only">
@@ -415,8 +417,7 @@ export default function Game() {
         )}
 
         {finished && (
-          // detail: andra klicket i ett dubbelklick på "Se resultatet" öppnade ett missat kort.
-          <div ref={result} tabIndex={-1} onClickCapture={(e) => { if (e.detail > 1) e.stopPropagation() }} className="rounded-2xl bg-white p-6 text-center shadow-lg ring-1 ring-black/5 outline-none motion-safe:animate-pop">
+          <div ref={result} tabIndex={-1} className="rounded-2xl bg-white p-6 text-center shadow-lg ring-1 ring-black/5 outline-none motion-safe:animate-pop">
             <p className="text-4xl font-bold text-accent tabular-nums">
               {score}/{ROUNDS}
             </p>

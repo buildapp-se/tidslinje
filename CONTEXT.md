@@ -233,12 +233,14 @@ Driftsättning är två separata steg, och `git push` är inte ett av dem:
    (`scripts/prerender.js`) och pushar `dist/` till grenen `gh-pages`, som är
    den GitHub Pages faktiskt serverar.
 
-`npm test` kör sex kontroller: `node scripts/test_search.js` för sökningen,
+`npm test` kör sju kontroller: `node scripts/test_search.js` för sökningen,
 `node scripts/test_game.js` för spelets regler, `node scripts/test_schema.js`
 för schemat, `node scripts/test_link.js` för direktlänkarna,
-`node scripts/test_prerender.js` för händelsesidorna och
+`node scripts/test_prerender.js` för händelsesidorna,
+`node scripts/test_components.js` för rutan, kortet, spelets tryck och
+tidslinjens historik (JSX läst via Vite, ingen webbläsare) och
 `python scripts/test_helpers.py` för datafilen och skripten. Inget
-testramverk är installerat, och behövs inte för sex filer med `assert`.
+testramverk är installerat, och behövs inte för sju filer med `assert`.
 
 `npm run check:links` (`scripts/check_links.py`) provar alla länkar och
 bildkällor i `events.json` mot nätet och står därför utanför `npm test`. Den

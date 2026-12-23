@@ -12,6 +12,15 @@ reviewedAt: 2026-12-23
 
 # Handoff: tidslinje
 
+## 2026-12-23: kvotbatch omgång 4, grenen `kvot4/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223i`)
+
+Klar. Sajten använd som en besökare; fem fel i ruta, sökning och spel rättade,
+de tre obekräftade sakuppgifterna belagda och omskrivna, och ett komponenttest
+(`scripts/test_components.js`) tillagt. Detaljer under "Kvotbatch 2026-12-23,
+omgång 4" i BACKLOG. Öppet åt Patrik: årtalet på `1962-forskola` och epokens
+slutår 2026. Diffen är granskad av samma agent som skrev den: verktyget för en
+separat granskare fanns inte i sessionen.
+
 ## 2026-12-23: kvotbatch omgång 3, grenen `kvot3/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223f`)
 
 Hela projektet läst, sju rättningar med en commit var, detaljer under

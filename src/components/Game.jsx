@@ -186,12 +186,22 @@ export default function Game() {
     return () => cancelAnimationFrame(frame)
   }, [dragging])
 
+  // På låga skärmar (iPhone SE, telefon på tvären, förstorad text) är panelen
+  // inte klistrad, och då låg svaret och nästa kort ovanför skärmen efter ett
+  // tryck längre ner i tidslinjen. Rulla upp till panelen i så fall.
+  function showLoosePanel() {
+    if (getComputedStyle(panel.current).position === 'sticky') return false
+    panel.current.scrollIntoView({ block: 'start' })
+    return true
+  }
+
   // Efter ett fel: se till att både felet och facit syns under panelen, även
   // i en lång tidslinje. Får de inte plats båda två vinner facit.
   // Tangentbord: nästa-knappen får fokus, så Enter går vidare.
   useEffect(() => {
     if (!revealing) return
     nextButton.current?.focus({ preventScroll: true })
+    if (showLoosePanel()) return
     const marks = [...(list.current?.querySelectorAll('[data-mark]') ?? [])].map((el) => el.getBoundingClientRect())
     if (!marks.length) return
     const view = (panel.current?.getBoundingClientRect().bottom ?? 0) + 8
@@ -212,7 +222,9 @@ export default function Game() {
   useEffect(() => {
     // Inte när epoken byts med tangentbordet: då ska fokus stå kvar i listan.
     if (document.activeElement?.tagName === 'SELECT') return
-    if (!revealing && touched.current) (handTitle.current ?? result.current)?.focus({ preventScroll: true })
+    if (revealing || !touched.current) return
+    ;(handTitle.current ?? result.current)?.focus({ preventScroll: true })
+    showLoosePanel()
   }, [revealing, game])
 
   // Ny omgång med korten ur vald epok, eller ur alla.

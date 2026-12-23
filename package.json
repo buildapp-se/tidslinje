@@ -9,7 +9,8 @@
     "build": "vite build",
     "build:gh": "vite build --mode gh && node scripts/prerender.js",
     "preview": "vite preview",
-    "predeploy": "npm run build:gh",
+    "check:fresh": "git fetch -q origin main && git merge-base --is-ancestor FETCH_HEAD HEAD || (echo Stopp, inget utlagt: origin/main har nyare commits eller svarade inte. Prova git pull. && exit 1)",
+    "predeploy": "npm run check:fresh && npm test && npm run build:gh",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {

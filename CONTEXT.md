@@ -229,7 +229,8 @@ kontexten och behöver inte grunderna förklarade.
 Driftsättning är två separata steg, och `git push` är inte ett av dem:
 
 1. `git push` till `main` sparar källkoden. Det driftsätter ingenting.
-2. `npm run deploy` bygger med `--mode gh`, skriver händelsesidorna
+2. `npm run deploy` stannar om `origin/main` har commits som saknas lokalt
+   (`check:fresh`) eller om `npm test` faller. Sedan bygger det med `--mode gh`, skriver händelsesidorna
    (`scripts/prerender.js`) och pushar `dist/` till grenen `gh-pages`, som är
    den GitHub Pages faktiskt serverar.
 

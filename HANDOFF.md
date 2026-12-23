@@ -12,6 +12,15 @@ reviewedAt: 2026-12-23
 
 # Handoff: tidslinje
 
+## 2026-12-23: round 6, fault injection, grenen `kvot6/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223aa`)
+
+Klar. Bildskriptet skriver inte längre över ändringar i `events.json` som görs
+medan det kör, `npm run deploy` stannar i en gammal kopia och när testerna
+faller, miniatyrerna kommer tillbaka när nätet gör det, och två mindre fel i
+spelet är rättade. Detaljer under "Kvotbatch 2026-12-23, omgång 6" i BACKLOG.
+Öppet åt Patrik: om en påbörjad spelomgång ska finnas kvar efter ett besök i
+tidslinjen. Huvudkopian `C:/dev/tidslinje` behöver `git pull`.
+
 ## 2026-12-23: round 5 review, grenen `kvot5/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223q`)
 
 Klar. Oberoende granskning av dagens 26 commits mot gårdagens bygge. Två fel som

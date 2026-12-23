@@ -54,6 +54,23 @@ for ev in events:
     # En bild utan credit får inte publiceras — licenserna kräver namngivning.
     assert not (ev.get("image") and not credit), f"bild utan credit: {ev['id']}"
 
+# En avbruten körning lämnar bildfiler på disk utan kredit i events.json. Nästa
+# körning ska hämta krediten, inte publicera bilden utan upphovsman.
+import contextlib, io, tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    dl.EVENTS, dl.IMAGES_DIR, dl.THUMBS_DIR = tmp / "events.json", tmp, tmp / "thumbs"
+    fetched, blocked = "1928-kollektivavtalslagen", "1968-komvux"
+    for eid in (fetched, blocked):
+        dl.Image.new("RGB", (10, 10)).save(tmp / f"{eid}.webp", "WEBP")
+    dl.EVENTS.write_text(json.dumps([{"id": fetched}, {"id": blocked}]), "utf-8")
+    dl.save_webp = lambda *a, **k: True      # inget nät i testet
+    with contextlib.redirect_stdout(io.StringIO()):
+        dl.main()
+    first, second = json.loads(dl.EVENTS.read_text("utf-8"))
+    assert first["image"] and first["imageCredit"]["by"], "bild utan kredit efter avbruten körning"
+    assert "image" not in second, "spärrad händelse fick en bild ur en kvarlämnad fil"
+
 # Länkkontrollen (check_links.py) körs för hand eftersom den kräver nät. Här
 # prövas bara det som avgör vad den säger: en spärr mot skript (403) är inte en
 # död länk (404), och varje länk och bildkälla i datafilen kommer med.

@@ -775,10 +775,10 @@ def main():
         eid = ev["id"]
         out = IMAGES_DIR / f"{eid}.webp"
 
-        # Redan klar
-        if out.exists():
-            if "image" not in ev:
-                ev["image"] = f"images/{eid}.webp"
+        # Redan klar. En fil utan kredit är inte klar: events.json skrivs först när
+        # hela körningen gått igenom, så en avbruten körning lämnar sådana filer.
+        # Förut publicerades de utan upphovsman; nu hämtas de om med kredit.
+        if out.exists() and ev.get("image") and ev.get("imageCredit"):
             save_thumb(out)
             print(f"{eid}  ->  redan klar")
             skip += 1
@@ -806,7 +806,7 @@ def main():
             # Licensen kräver namngivning. Kan vi inte belägga upphovsmannen
             # publicerar vi inte bilden, filen flyttas undan för manuell koll.
             print("    INGEN CREDIT, bilden används inte")
-            out.rename(out.with_suffix(".webp.orphan"))
+            out.replace(out.with_suffix(".webp.orphan"))
             fail += 1
             continue
 

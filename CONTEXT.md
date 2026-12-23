@@ -210,7 +210,8 @@ kontexten och behöver inte grunderna förklarade.
   av träffmängden i stället för att vidga den. Korta bokstavsord är förkortningar:
   ett eller två tecken måste vara ett helt ord (`LO`, `AD`, `EU`), tre tecken en
   ordbörjan (`LAS`, och `str` medan man skriver). Fyra och fler, och siffror,
-  matchar var som helst, så `strejk` hittar `storstrejken`.
+  matchar var som helst, så `strejk` hittar `storstrejken`. Skiljetecken runt ett
+  sökord räknas inte (`LO, SAF`), men inne i ordet gör de det (`12,5`).
 - Sökläget lever bara i komponentens `useState`. Ingen URL-parameter och ingen
   `localStorage`: en delad länk ska visa hela tidslinjen, inte någon annans
   filtrering.
@@ -250,14 +251,14 @@ migreringar. Arbetslistan står i `BACKLOG.md` och läget i `HANDOFF.md`.
 ## Audits
 Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; conventions in elwyn-dash `docs/security.md`.
 
-- OWASP Top 10: 2026-12-23, pass, targeted code review by Claude: no HTML injection sinks, storage, cookies or fetches; external links in the app use noopener; event page text is escaped (tested); the medium from 2026-10-30 is closed, a meta CSP with script-src is live on app, event pages, integritet.html and 404
+- OWASP Top 10: 2026-12-23, pass, every source file read in full by Claude (round 3): no HTML injection sinks, eval, storage, cookies, fetches or postMessage; hash and search input only compared, never rendered as HTML; event page text escaped (tested); external links opened in new tabs use noopener; no secrets in the tree; npm audit 0; meta CSP with script-src on app, event pages, integritet.html and 404. Access control, authentication and SSRF do not apply (static site, no accounts, no backend)
 - Headers: 2026-12-23, pass, 6 of 6 on buildapp.se/tidslinje; the CSP header itself has no script-src (shared zone rule), the meta CSP on every page does
 - Search Console: 2026-09-15, warn, unknown to Google, now in submitted buildapp.se sitemap
 - TLS: 2026-12-23, pass, SSL Labs A+ on all 4 endpoints of buildapp.se, TLS 1.3 negotiated, HSTS 180 days
 - Lighthouse: 2026-12-23, pass, live after deploy, median of 3 mobile runs: timeline 97/100/100/100, integritet.html and event page h/1898-lo 100 on all (event page was 82 on performance before the layout shift fix)
 - Markup: 2026-12-23, pass, html-validate 0 findings and 0 broken links on timeline, integritet.html and h/1898-lo
 - UX: 2026-11-24, pass, 6 of 6 script checks pass with --interact on timeline and integritet.html after the fix (integritet.html logo link was 31 px), screenshot review of timeline, search, empty state, modal and a whole game round at 390 and 1440 px: no findings (2026-09-16: pass, 5 of 6)
-- npm audit: 2026-11-24, pass, 0 in production, 0 in the dev chain (2026-10-27: pass, 0; 2026-11-17 had 9 high in picomatch, advisory no longer matches)
+- npm audit: 2026-12-23, pass, 0 (2026-11-24, pass, 0 in production, 0 in the dev chain (2026-10-27: pass, 0; 2026-11-17 had 9 high in picomatch, advisory no longer matches))
 - Secrets: 2026-09-24, pass, gitleaks 0 findings in 43 commits
 - Actions: 2026-09-24, n/a, no GitHub Actions workflows
 - WCAG 2.2 AA: 2026-11-25, pass, axe 4.14.0 0 violations live on buildapp.se/tidslinje (timeline, game, modal, integritet.html, 404; 390 and 1440 px), before and after the speed pass (2026-11-04: pass, axe 4.14.0 0 violations on local build (timeline, modal, game, integritet.html; 390 and 1280 px), keyboard pass of the modal done; not run against live

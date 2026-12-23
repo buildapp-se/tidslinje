@@ -12,6 +12,16 @@ reviewedAt: 2026-12-23
 
 # Handoff: tidslinje
 
+## 2026-12-23: kvotbatch omgång 3, grenen `kvot3/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223f`)
+
+Hela projektet läst, sju rättningar med en commit var, detaljer under
+"Kvotbatch 2026-12-23, omgång 3" i BACKLOG: spelets svar syns på låga skärmar,
+sökningen tål skiljetecken, fem sakfel i händelserna, bildskriptet tappar inte
+krediten efter ett avbrott och `Uppdatera mera.ps1` stannar när pull misslyckas.
+Tre uppgifter i händelserna och epokens slutår 2026 står öppna. Diffen är
+granskad av samma agent som skrev den: verktyget för en separat granskare fanns
+inte i sessionen.
+
 ## 2026-12-23: kvotbatch omgång 2, grenen `kvot2/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223c`)
 
 Detaljer under "Kvotbatch 2026-12-23, omgång 2" i BACKLOG. Förslagen i listan

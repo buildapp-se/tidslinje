@@ -2,6 +2,8 @@ cd "C:\dev\tidslinje"
 
 # 1. Hämta senaste
 git pull origin main
+# Utan stopp här lades äldre kod eller konfliktmarkeringar ut på sajten.
+if ($LASTEXITCODE -ne 0) { Write-Host "git pull misslyckades, inget är ändrat eller utlagt."; exit 1 }
 
 # 2. Läs version
 if (Test-Path "version.txt") {
@@ -49,6 +51,7 @@ $newVersion | Out-File -Encoding ascii version.txt
 git add .
 git commit -m "v$newVersion - $comment"
 git push
+if ($LASTEXITCODE -ne 0) { Write-Host "git push misslyckades, inget är utlagt."; exit 1 }
 
 # 9. Status
 git status

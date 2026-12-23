@@ -289,7 +289,7 @@ Inga agentpunkter. Playwright (Chromium och WebKit, 390 och 1440 px) mot `vite p
 
 De fem godkända förslagen i arbetslistan var redan byggda 2026-12-03; commit står nu vid varje id ovan.
 
-- [x] `[P2]` (rättad 2026-12-23, `d79635e`: `width` och `height` på bilden, lästa ur filhuvudet av `sizeAttrs()` i `scripts/prerender.js`, kontroll i `test_prerender.js`) På händelsesidorna `/h/{id}/` hoppade texten ner när bilden laddats. Alla 77 sidor med bilden fördröjd 250 ms: live före 70 sidor med layoutskift över 0,1 eller annat fel vid 393 px (värst 0,53) och 66 vid 1280 px (värst 0,24), lokalt efter 0 sidor och skift 0 i båda. Lighthouse prestanda på `h/1889-sap` 74 live före, 96 lokalt efter.
+- [x] `[P2]` (rättad 2026-12-23, `d79635e`: `width` och `height` på bilden, lästa ur filhuvudet av `sizeAttrs()` i `scripts/prerender.js`, kontroll i `test_prerender.js`) På händelsesidorna `/h/{id}/` hoppade texten ner när bilden laddats. Alla 77 sidor med bilden fördröjd 250 ms: live före 70 sidor med layoutskift över 0,1 eller annat fel vid 393 px (värst 0,53) och 66 vid 1280 px (värst 0,24), lokalt efter 0 sidor och skift 0 i båda. Lighthouse prestanda på `h/1889-sap` 74 live före, 96 lokalt efter. Live efter deploy: 0 sidor med skift i två hela omgångar per bredd (en första omgång vid 1280 px hade ett enstaka laddningsfel på en sida, inte återkommet, orsak inte fångad), `h/1898-lo` 82 till 100.
 - [x] Beroenden: vite 8.4.5 och plugin-react 6.4.0, `npm audit` 0.
 - [x] `npm run check:links`: 201 adresser, 201 ok.
 - [ ] `[P3]` internet.nl ger buildapp.se 73 %: DNSSEC saknas, HSTS är 180 dagar (de kräver ett år), äldre chiffer tillåts och CAA saknas. Allt är zoninställningar i Cloudflare för hela buildapp.se, inget i repot. Patriks.

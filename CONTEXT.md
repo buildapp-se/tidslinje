@@ -254,7 +254,7 @@ Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; con
 - Headers: 2026-12-23, pass, 6 of 6 on buildapp.se/tidslinje; the CSP header itself has no script-src (shared zone rule), the meta CSP on every page does
 - Search Console: 2026-09-15, warn, unknown to Google, now in submitted buildapp.se sitemap
 - TLS: 2026-12-23, pass, SSL Labs A+ on all 4 endpoints of buildapp.se, TLS 1.3 negotiated, HSTS 180 days
-- Lighthouse: 2026-12-23, warn, live median of 3 mobile runs: timeline 97/100/100/100, integritet.html 100 on all, event page h/1898-lo 82/100/100/100 from layout shift; fixed the same day, see BACKLOG
+- Lighthouse: 2026-12-23, pass, live after deploy, median of 3 mobile runs: timeline 97/100/100/100, integritet.html and event page h/1898-lo 100 on all (event page was 82 on performance before the layout shift fix)
 - Markup: 2026-12-23, pass, html-validate 0 findings and 0 broken links on timeline, integritet.html and h/1898-lo
 - UX: 2026-11-24, pass, 6 of 6 script checks pass with --interact on timeline and integritet.html after the fix (integritet.html logo link was 31 px), screenshot review of timeline, search, empty state, modal and a whole game round at 390 and 1440 px: no findings (2026-09-16: pass, 5 of 6)
 - npm audit: 2026-11-24, pass, 0 in production, 0 in the dev chain (2026-10-27: pass, 0; 2026-11-17 had 9 high in picomatch, advisory no longer matches)

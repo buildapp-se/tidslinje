@@ -1282,12 +1282,12 @@
   {
     "id": "1962-forskola",
     "year": 1962,
-    "title": "Förskolan byggs kraftigt ut",
+    "title": "Barnomsorgen börjar byggas ut",
     "epoch": "folkhemmet-och-valfardsstaten",
     "country": "sverige",
     "size": "medium",
-    "short": "Dagisutbyggnaden tar fart och begreppet förskola lanseras.",
-    "long": "En kraftig utbyggnad av barnomsorg inleds och begreppet förskola lanseras. En tillgänglig barnomsorgssektor var en förutsättning för att möjliggöra kvinnors inträde på arbetsmarknaden i stor skala. Utbyggnaden är ett av de viktigaste inslagen i välfärdsstatens expansion under 1960-talet.",
+    "short": "Platserna i daghem och familjedaghem tredubblas under 1960-talet.",
+    "long": "Under 1960-talet börjar barnomsorgen byggas ut på allvar: platserna i daghem och familjedaghem ökar från 20 000 till 60 000. En tillgänglig barnomsorgssektor var en förutsättning för att möjliggöra kvinnors inträde på arbetsmarknaden i stor skala. 1968 tillsätts Barnstugeutredningen, som 1972 föreslår att daghem och lekskola får det gemensamma namnet förskola.",
     "tags": [
       "utbildning",
       "jämställdhet",
@@ -1298,6 +1298,10 @@
       {
         "type": "wiki",
         "url": "https://sv.wikipedia.org/wiki/F%C3%B6rskola"
+      },
+      {
+        "type": "wiki",
+        "url": "https://www.regeringen.se/contentassets/0d8ff8342dcd4a6585cf1bf2faac89ad/forskolan-i-politiken---om-intentioner-och-beslut-bakom-den-svenska-forskolans-framvaxt-u015_007.pdf"
       }
     ],
     "image": "images/1962-forskola.webp",
@@ -1425,7 +1429,7 @@
     "country": "sverige",
     "size": "large",
     "short": "Arbetstidslagen fastslår 40 timmars arbetsvecka.",
-    "long": "Arbetstidslagen fastslår 40 timmars arbetsvecka som norm. Det är kulmen på en lång kamp för kortare arbetstid och markerar en viktig milstolpe i regleringen av arbetslivet.",
+    "long": "Den nya arbetstidslagen träder i kraft den 1 januari 1971 och fastslår 40 timmars arbetsvecka som norm. Sänkningen från 42,5 timmar sker i två steg: 41 timmar och 15 minuter 1971 och 1972, och 40 timmar från 1973. Det är kulmen på en lång kamp för kortare arbetstid och markerar en viktig milstolpe i regleringen av arbetslivet.",
     "tags": [
       "lag",
       "arbetstid"
@@ -1439,6 +1443,10 @@
       {
         "type": "podcast",
         "url": "https://podcasters.spotify.com/pod/show/dagensarbeteverket/episodes/Vad-hnder-med-40-timmarsveckan-e2jmcdd"
+      },
+      {
+        "type": "wiki",
+        "url": "https://data.riksdagen.se/dokument/FT305.html"
       }
     ],
     "image": "images/1971-arbetstid.webp",
@@ -1602,8 +1610,8 @@
     "epoch": "folkhemmet-och-valfardsstaten",
     "country": "sverige",
     "size": "large",
-    "short": "Arbetsmiljölagen ger skyddsombud rätt att stoppa farligt arbete och breddar ansvaret till hela arbetsmiljön.",
-    "long": "Arbetsmiljölagen (SFS 1977:1160) utfärdas den 19 december 1977 och träder i kraft den 1 juli 1978, då den ersätter 1949 års arbetarskyddslag. Arbetsgivaren blir ansvarig för att förebygga ohälsa och olycksfall, och lagen omfattar inte bara maskiner och kemikalier utan också arbetsorganisation, arbetsbelastning och psykisk hälsa. Skyddsombudet får rätt att stoppa arbete som innebär omedelbar och allvarlig fara för liv eller hälsa, i väntan på Arbetsmiljöverkets beslut. Lagen är fortfarande grunden för det lokala arbetsmiljöarbetet.",
+    "short": "Arbetsmiljölagen breddar arbetsgivarens ansvar till hela arbetsmiljön och tar över skyddsombudens rätt att stoppa farligt arbete.",
+    "long": "Arbetsmiljölagen (SFS 1977:1160) utfärdas den 19 december 1977 och träder i kraft den 1 juli 1978, då den ersätter 1949 års arbetarskyddslag. Arbetsgivaren blir ansvarig för att förebygga ohälsa och olycksfall, och lagen omfattar inte bara maskiner och kemikalier utan också arbetsorganisation, arbetsbelastning och psykisk hälsa. Skyddsombudets rätt att stoppa arbete som innebär omedelbar och allvarlig fara för liv eller hälsa, i väntan på Yrkesinspektionens beslut, har funnits sedan 1974 och förs över till den nya lagen. Lagen är fortfarande grunden för det lokala arbetsmiljöarbetet.",
     "tags": [
       "lag",
       "arbetsmiljö"
@@ -1617,6 +1625,10 @@
       {
         "type": "wiki",
         "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arbetsmiljolag-19771160_sfs-1977-1160/"
+      },
+      {
+        "type": "wiki",
+        "url": "https://data.riksdagen.se/dokument/FW03130.html"
       }
     ],
     "image": "images/1977-arbetsmiljolagen.webp",

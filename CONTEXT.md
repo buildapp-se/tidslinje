@@ -60,7 +60,7 @@ graph LR
     BUILD[vite build --mode gh]
   end
 
-  SRC[Wikimedia Commons och DigitaltMuseum]
+  SRC[Wikimedia Commons och svenska museer]
 
   subgraph WEB["buildapp.se/tidslinje"]
     APP[React-app]

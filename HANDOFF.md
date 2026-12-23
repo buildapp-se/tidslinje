@@ -1,16 +1,32 @@
 ---
 schemaVersion: 1
 status: active
-currentGoal: Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 59 med bild, alla med källa
-nextAction: Ja eller nej till batchen 2026-09-08 står kvar. Sedan bild till de tolv händelser som står spärrade i NO_AUTO_IMAGE som nya
+currentGoal: Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 70 med bild, alla med källa
+nextAction: Ja eller nej till batchen 2026-09-08 står kvar. Titta på de elva bilderna från 2026-12-23, var och en går att backa i MANUAL
 blockers: []
-reviewedAt: 2026-12-09
+reviewedAt: 2026-12-23
 ---
 **2026-11-17:** uppdateringsrundan: `npm update` inom intervallen (vite 8.3.8, plugin-react 6.3, tailwind 4.3.5), pushat till main, sajten omdeployad. `npm audit` 9 high före och efter: alla är picomatch <=4.0.7 (ingen fixad version finns) bakom vite och gh-pages, se BACKLOG. Inga majors utestående.
 
 **2026-11-02:** kontaktadressen är nu `kontakt@buildapp.se` (förut `kontakt@orgutveckling.se`). Integritetstexten version 1.2.
 
 # Handoff: tidslinje
+
+## 2026-12-23: kvotbatch, grenen `kvot/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223a`)
+
+Detaljer under "Kvotbatch 2026-12-23" i BACKLOG. Elva händelser fick bild (70 av
+77), rutans bild är högre på bred skärm så att huvuden inte skärs av, sajten har
+en `apple-touch-icon`, och `buildapp.se/robots.txt` pekar ut händelsesidornas
+sitemap (repot buildapp-se.github.io, `0bfd65f`).
+
+**Val tagna åt Patrik:** fem bilder visar en person med en roll i händelsen,
+fotad ett annat år, som Reinfeldt och Littorin redan gör. SJ:s företagsnämnd
+står på 1973 fast lagen gällde aktiebolag; bildtexten säger vad det är.
+
+**Sök museibilder så här:** K-samsöks öppna API (`kulturarvsdata.se/ksamsok/api`,
+`method=search`, `recordSchema=presentation`) ger licens, fotograf och bildlänk
+för de flesta museer. Digitalt museums eget API med nyckeln `demo` omdirigerar
+numera till dokumentationen och sajten svarar 403 för skript.
 
 ## 2026-12-09: nattpass natt13, grenen `natt13/2026-12-09` (worktree `C:dev_wt	idslinje-1209g`)
 

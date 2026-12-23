@@ -45,9 +45,9 @@
       `1929-arbetsdomstolen` (porten till Ryningska palatset, AD:s säte).
       Hittade 2026-09-08 på Commons och Digitalt museum, licens kontrollerad på
       källsidan. Skriptet tar nu även bilder utanför Commons (`url` i `MANUAL`).
-- [ ] Sex händelser saknar fortfarande bild, skäl i `NO_AUTO_IMAGE`:
-      `1968-komvux` (allt periodmaterial är CC BY-NC-ND), `1976-mbl` (ingen fri
-      bild av Ingemund Bengtsson 1974-76), `1978-timbro` (inget foto av Sture
+- [ ] Fem händelser saknar fortfarande bild, skäl i `NO_AUTO_IMAGE`
+      (`1976-mbl` fick en 2026-12-23, se Kvotbatch 2026-12-23):
+      `1968-komvux` (allt periodmaterial är CC BY-NC-ND), `1978-timbro` (inget foto av Sture
       Eskilsson), `1983-jamlikt`, `1994-2dagar` (inget fritt krisfoto 1992-94),
       `2000-medling` (enda bilden av adressen är SBAB-reklam). Genomsökt:
       Commons, Digitalt museum, Stockholmskällan, Arbetarrörelsens arkiv på
@@ -105,8 +105,9 @@
       diskrimineringslagen. 77 händelser. Metallstrejkens slutdatum skiljer sig
       mellan källorna (juni, 2 juli, 9 juli), därför "fem månader". Driftsatt
       2026-10-07.
-- [ ] Bild till sju av de åtta händelserna från 2026-10-06 (alla utom
-      metallstrejken). De står i `NO_AUTO_IMAGE` tills någon valt bild för hand.
+- [x] Bild till sju av de åtta händelserna från 2026-10-06 (alla utom
+      metallstrejken). Sex fick bild 2026-12-23; `1979-jamstalldhetslagen` är
+      sökt utan fri träff och står kvar i `NO_AUTO_IMAGE` med skälet.
 - [x] Poddavsnitt till de åtta händelserna från 2026-10-06 (sökt 2026-11-24:
       alla avsnittstitlar i RSS-flödena för Vi bygger landet och Historiepodden,
       plus webbsökning på Sveriges Radio). Tre träffar, beskrivningen läst och
@@ -125,8 +126,8 @@
       `1936-forhandlingsratt` (kontor i Uppsala 1934), `1938-semesterlagen`
       (cykelsemester, 1930-talet), `1977-arbetsmiljolagen` (varvsarbetare med
       skyddsombud, Finnboda 1972). Driftsatt 2026-10-07.
-- [ ] Fem av de nya händelserna saknar fortfarande bild och står kvar i
-      `NO_AUTO_IMAGE`: `1944-tco`, `1971-saco-konflikten`,
+- [x] (2026-12-23: fyra fick bild, `1971-saco-konflikten` är sökt utan fri
+      träff och står kvar med skälet.) Fem av de nya händelserna saknade bild: `1944-tco`, `1971-saco-konflikten`,
       `1974-foraldraforsakring`, `1997-industriavtalet`, `2022-nya-las`. Sökta
       på Commons och Digitalt museum 2026-10-06 utan fri träff. Inte sökt:
       Stockholmskällan, TAM-Arkiv, Arbetarrörelsens arkiv på Flickr.
@@ -235,7 +236,7 @@ Förslagen Patrik godkände 2026-12-02 (elwyn-dash `docs/proposals.json`), id in
 - [x] (9cd95b7c168cf9c5) Direktlänk till en händelse: `#id` i adressen öppnar rutan, rutan har "Kopiera länk", och att öppna en ruta lägger ett steg i historiken. Live: klick ger `#1898-lo`, bakåt stänger rutan och stannar på sajten med fokus på kortet, framåt öppnar igen, Escape tar bort hashen utan extra steg i historiken, direktlänken `#1976-mbl` öppnar rätt ruta med kortet i bild bakom, urklippet får hela adressen, okänd hash visar tidslinjen, sökning ändrar inte adressen. Regler i `src/link.js`, kontroll i `scripts/test_link.js`.
 - [x] (dcdf9c4faaf3fbb4) Spelet: "Läs mer" i facit öppnar händelsens ruta, slutskärmen listar "Korten du missade" (`missed` från `place()`), och en listruta väljer epok före och efter omgången. Live, tre hela omgångar per bredd (Förvaltande, alla, Folkhemmet): alla kort ur vald epok, listan lika lång som antalet fel, poängen stämmer, "Spela igen" behåller epoken, fokus tillbaka på "Läs mer" efter Escape. Kontroller i `scripts/test_game.js` (27, 30 och 18 spelbara kort per epok).
 - [x] (7d578e2e460a2d21) Egen HTML-sida per händelse: `scripts/prerender.js` sist i `build:gh` skriver `dist/h/{id}/index.html` (titel, lång text, bild med kredit, källor, `og:`-taggar, länk till direktlänken) och `dist/sitemap.xml` (78 adresser). Live: alla 77 sidor svarar 200 med rätt rubrik, 0 trasiga bilder, ingen vågrät rullning, länkarna 44 px, "Se händelsen i tidslinjen" öppnar rätt ruta, `sitemap.xml` 200. Mallen prövas i `scripts/test_prerender.js`.
-- [ ] `[P3]` `https://buildapp.se/tidslinje/sitemap.xml` är inte känd av Google: `buildapp.se/robots.txt` pekar bara på `buildapp.se/sitemap.xml`, som inte listar händelsesidorna. Skicka in den i Search Console eller lägg en `Sitemap:`-rad i robots.txt (repot för buildapp.se). Patriks: kontoinställning respektive annat repo.
+- [x] `[P3]` (löst 2026-12-23: `Sitemap:`-raden ligger i `robots.txt` i repot buildapp-se.github.io, `0bfd65f`, live. Att Google läst kartan är inte kontrollerat.) `https://buildapp.se/tidslinje/sitemap.xml` är inte känd av Google: `buildapp.se/robots.txt` pekar bara på `buildapp.se/sitemap.xml`, som inte listar händelsesidorna. Skicka in den i Search Console eller lägg en `Sitemap:`-rad i robots.txt (repot för buildapp.se). Patriks: kontoinställning respektive annat repo.
 
 ## Nattpass 2026-12-08
 
@@ -275,3 +276,11 @@ Inga agentpunkter. Playwright (Chromium och WebKit, 390 och 1440 px) mot `vite p
 - [x] `[P2]` (rättad 2026-12-09, `684a6b6`: andra raden "Tar det lång tid? Kontrollera anslutningen och ladda om sidan." i platshållaren i `index.html`, synlig efter 8 s via `.load-slow` i `src/index.css`; ett inline-skript stoppas av CSP:n. Saknas även CSS:en syns raden direkt) Kom appens JavaScript aldrig fram (nätet borta, eller en cachad `index.html` som pekar på hashade filer en ny deploy tagit bort) stod "Laddar tidslinjen …" kvar för evigt. Uppmätt: före efter 10 s bara laddningstexten, efter syns uppmaningen, och den syns inte efter 2 s eller i den laddade appen.
 - [x] `[P3]` (rättad 2026-12-09, `74162a6`: `hideBroken()` i `src/shared.jsx` på kortens och spelets miniatyrer, rutans figur tas bort med `onError`) Gick nätet under besöket visade korten tomma ramar med trasig-bild-ikon (10 till 15 per motor och bredd vid rullning till slutet), spelet 1 till 2, och rutan en 208 px tom yta med bildens alt-text och en bildtext till en bild som inte syns. Efter: 0 trasiga bilder synliga, rutan börjar med årtal och rubrik; med nät är alla bilder kvar.
 - [x] Utan fynd: skräp i hashen visar tidslinjen utan fel, 20 000 tecken och `((([` i sökfältet ger "0 av 77 händelser" utan sidfel och utan vågrät rullning; "Kopiera länk" har redan ett felbesked när urklippet nekas. Appen lagrar inget och hämtar inga data över nätet, så första besök med tom lagring och misslyckade datahämtningar finns inte som lägen.
+## Kvotbatch 2026-12-23
+
+- [x] Bild till elva händelser, 70 av 77 har nu bild. Var och en öppnad och tittad på, licensen läst på källsidan eller i museets post i K-samsök: `1913-pensionsforsakring` (fattighuset i Källsäter omkring 1910), `1944-tco` (TCO-möte 1947), `1955-sjukforsakring` (Kalmar läns sjukkassa 1949), `1973-styrelserepresentation` (SJ:s företagsnämnd juni 1973), `1974-foraldraforsakring` (pappa med barnvagn, Örebro 1968), `1976-mbl` (MBL-förhandling i Stråssa gruva oktober 1980), samt personer med en roll i händelsen: `1995-eu` (Ingvar Carlsson), `1997-industriavtalet` (Göran Johnsson), `2003-kommunalstrejken` (Ylva Thörn), `2009-diskrimineringslagen` (Nyamko Sabuni), `2022-nya-las` (Eva Nordmark). Bildtexten säger fotoåret. Alla 70 bilder laddar i rutan vid 393 och 1280 px.
+- [x] Sökt utan fri träff för `1971-saco-konflikten` och `1979-jamstalldhetslagen`: K-samsök, Commons, Stockholmskällan (0 träffar) och Arbetarrörelsens arkiv på Flickr (0 träffar på 1971 och strejk). TAM-Arkivs egna sajt har ingen sökbar bilddatabas som hittades; en fråga till arkivet är nästa väg.
+- [x] `[P2]` På bred skärm var rutans bild 576x208 px och skar av huvudet på porträtten (Palme på `1974-las-fml` syntes bara från hakan och ner). Nu högst 320 px eller 40 % av skärmhöjden (`Modal.jsx`), samma utsnitt som på telefonen, som är oförändrad (361x208).
+- [x] `[P3]` Sajten saknade `apple-touch-icon` (404), så en iPhone fick ingen riktig ikon på hemskärmen. Nu `public/apple-touch-icon.png`, 180x180, ritad ur `favicon.svg`, länkad från appen, integritetssidan och händelsesidorna. Inte provad på en riktig iPhone.
+- [x] `download-images.py` hämtade beskurna bilder i 2400 px, vilket nu ger Commons originalfil och 429. Nu 1920 px, en av Wikimedias färdiga bredder.
+- [x] `[P2]` `npm run check:links` 2026-12-23: två källänkar var döda (404). `1944-tco` pekar nu på Internet Archives kopia av TAM-Arkivs sida, `1974-foraldraforsakring` på Försäkringskassans historik (Korta analyser 2024:2).

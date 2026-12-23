@@ -31,6 +31,15 @@ try {
   assert.equal(press(outside, 1), 1, 'ett klick utanför stänger rutan')
   assert.equal(press({}, 1), 0, 'text som markeras i rutan och släpps utanför stänger inte')
   assert.equal(press(outside, 2), 0, 'andra klicket i ett dubbelklick på kortet stänger inte')
+
+  // Kortet: vid sökning visas hela texten, annars kunde ordet som gav träffen
+  // ligga på en bortkapad rad. Utan sökning hålls korten nere vid två rader.
+  const { default: EventCard } = await vite.ssrLoadModule('/src/components/EventCard.jsx')
+  const card = (event, query) => renderToStaticMarkup(createElement(EventCard, { event, query }))
+  for (const event of events) {
+    assert.ok(!card(event, 'lagen').includes('line-clamp'), `${event.id}: kapad text vid sökning`)
+    assert.equal(card(event, ' ').includes('line-clamp-2'), event.size !== 'small', event.id)
+  }
 } finally {
   await vite.close()
 }

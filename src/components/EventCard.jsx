@@ -68,16 +68,17 @@ export default function EventCard({ event, query = '', onOpen }) {
         )}
       </span>
 
-      {/* Kort beskrivning, visas ej på small-kort */}
+      {/* Kort beskrivning, visas ej på small-kort. Hel vid sökning: kapad till två
+          rader kunde den dölja just det ord som gav träffen. */}
       {showShort && (
-        <span className="text-gray-500 text-xs mt-1 line-clamp-2 leading-relaxed">
+        <span className={`text-gray-500 text-xs mt-1 leading-relaxed ${query.trim() ? 'block' : 'line-clamp-2'}`}>
           {event.short}
         </span>
       )}
 
       {/* Sökträff som inte syns i texten ovan: meningen ur den långa texten, eller taggen */}
       {hint && (
-        <span className="text-accent text-xs mt-1 italic line-clamp-2 leading-relaxed">
+        <span className="block text-accent text-xs mt-1 italic leading-relaxed">
           {hint}
         </span>
       )}

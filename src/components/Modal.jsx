@@ -95,14 +95,15 @@ export default function Modal({ event, onClose }) {
             Commons och licenserna kräver att upphovsmannen namnges. Flera av
             bilderna är dessutom tidstypiska illustrationer snarare än foton
             av själva händelsen, och då behöver läsaren veta vad hen ser.
-            Högre på bred skärm: 208 px på 576 px bredd skar av huvudet på porträtten. */}
+            Högre på bred skärm: 208 px på 576 px bredd skar av huvudet på porträtten.
+            Aldrig lägre än så, även på en telefon på tvären. */}
         {imgUrl && !imgFailed && (
           <figure className="m-0">
             <img
               src={imgUrl}
               alt={credit?.caption || event.title}
               onError={() => setImgFailed(true)}
-              className="w-full h-52 sm:h-[min(20rem,40vh)] object-cover rounded-t-xl"
+              className="w-full h-52 sm:h-[clamp(13rem,40vh,20rem)] object-cover rounded-t-xl"
             />
             {credit && (
               <figcaption className="px-6 pt-2 text-[0.6875rem] text-gray-600 leading-snug">

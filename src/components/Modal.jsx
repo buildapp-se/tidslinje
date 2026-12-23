@@ -42,11 +42,14 @@ export default function Modal({ event, onClose }) {
     }
     document.addEventListener('keydown', handler)
     closeRef.current?.focus()
-    const prevOverflow = document.body.style.overflow
+    // Rullningslisten försvinner med overflow: hidden. Dess bredd blir marginal,
+    // annars hoppar sidan i sidled (Windows, 15 px bred list).
+    const { overflow, paddingRight } = document.body.style
+    document.body.style.paddingRight = `${innerWidth - document.documentElement.clientWidth}px`
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', handler)
-      document.body.style.overflow = prevOverflow
+      Object.assign(document.body.style, { overflow, paddingRight })
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus()
     }
   }, [])

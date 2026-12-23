@@ -40,6 +40,76 @@ try {
     assert.ok(!card(event, 'lagen').includes('line-clamp'), `${event.id}: kapad text vid sökning`)
     assert.equal(card(event, ' ').includes('line-clamp-2'), event.size !== 'small', event.id)
   }
+
+  // Elementen i ett ritat träd, utan att gå in i underkomponenterna.
+  const walk = (node) => [node].flat(Infinity).flatMap((n) => (n?.props ? [n, ...walk(n.props.children)] : []))
+  const render = (Component) => {
+    let tree
+    renderToStaticMarkup(createElement(() => {
+      tree = Component({})
+      return null
+    }))
+    return walk(tree)
+  }
+
+  // Spelet: varje lagt kort vibrerar, så det går att räkna läggen.
+  const { default: Game } = await vite.ssrLoadModule('/src/components/Game.jsx')
+  let placed = 0
+  navigator.vibrate = () => placed++
+  const game = render(Game)
+  const slot = game.find((n) => n.type === 'button')
+  slot.props.onClick({ detail: 2 })
+  assert.equal(placed, 0, 'andra klicket i ett dubbelklick på "Nästa kort" lägger inget kort')
+  slot.props.onClick({ detail: 0 })
+  slot.props.onClick({ detail: 1 })
+  assert.equal(placed, 2, 'tangentbord (detail 0) och ett klick lägger kortet')
+  const hand = game.find((n) => 'data-hand' in n.props)
+  const grab = (isPrimary) => {
+    let captured = false
+    const currentTarget = { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1 }), setPointerCapture: () => (captured = true) }
+    hand.props.onPointerDown({ button: 0, isPrimary, clientX: 0, clientY: 0, pointerId: 1, currentTarget })
+    return captured
+  }
+  assert.equal(grab(true), true, 'första fingret tar kortet')
+  assert.equal(grab(false), false, 'ett andra finger tar inte över kortet')
+
+  // Tidslinjen: vad som händer med adressen och historiken när rutan öppnas och
+  // stängs. Fel här skickar besökaren från sajten eller öppnar fel händelse.
+  let calls = []
+  globalThis.location = { hash: '', pathname: '/tidslinje/', search: '' }
+  globalThis.history = {
+    state: null,
+    pushState(state, _, url) { this.state = state; calls.push(`push ${url}`) },
+    replaceState(state, _, url) { this.state = state; calls.push(`replace ${url}`) },
+    back() { calls.push('back') },
+  }
+  const { default: Timeline } = await vite.ssrLoadModule('/src/components/Timeline.jsx')
+  const opener = (tree) => tree.find((n) => n.props.onOpen).props.onOpen
+  const plain = render(Timeline)
+  assert.ok(!plain.some((n) => n.type === Modal), 'ingen hash, ingen ruta')
+  opener(plain)(events[0])
+  assert.deepEqual(calls, [`push #${events[0].id}`], 'att öppna lägger ett steg i historiken')
+
+  // Inne via en direktlänk: rätt ruta, och inget steg att backa över.
+  calls = []
+  location.hash = `#${events[3].id}`
+  history.state = null
+  const direct = render(Timeline)
+  const modal = direct.find((n) => n.type === Modal)
+  assert.equal(modal.props.event.id, events[3].id)
+  modal.props.onClose()
+  assert.deepEqual(calls, ['replace /tidslinje/'], 'en direktlänk får inte backa ut från sajten')
+
+  // Öppnad från ett kort: stängning backar, en gång, och en ruta som öppnas
+  // innan bakåtsteget kommit fram får vänta.
+  calls = []
+  history.state = { modal: true }
+  const fromCard = render(Timeline)
+  const close = fromCard.find((n) => n.type === Modal).props.onClose
+  close()
+  close()
+  opener(fromCard)(events[5])
+  assert.deepEqual(calls, ['back'])
 } finally {
   await vite.close()
 }

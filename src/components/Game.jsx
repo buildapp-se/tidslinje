@@ -414,7 +414,8 @@ export default function Game() {
         )}
 
         {finished && (
-          <div ref={result} tabIndex={-1} className="rounded-2xl bg-white p-6 text-center shadow-lg ring-1 ring-black/5 outline-none motion-safe:animate-pop">
+          // detail: andra klicket i ett dubbelklick på "Se resultatet" öppnade ett missat kort.
+          <div ref={result} tabIndex={-1} onClickCapture={(e) => { if (e.detail > 1) e.stopPropagation() }} className="rounded-2xl bg-white p-6 text-center shadow-lg ring-1 ring-black/5 outline-none motion-safe:animate-pop">
             <p className="text-4xl font-bold text-accent tabular-nums">
               {score}/{ROUNDS}
             </p>

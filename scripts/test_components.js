@@ -64,14 +64,18 @@ try {
   slot.props.onClick({ detail: 1 })
   assert.equal(placed, 2, 'tangentbord (detail 0) och ett klick lägger kortet')
   const hand = game.find((n) => 'data-hand' in n.props)
-  const grab = (isPrimary) => {
+  const grab = (isPrimary, pointerId) => {
     let captured = false
     const currentTarget = { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1 }), setPointerCapture: () => (captured = true) }
-    hand.props.onPointerDown({ button: 0, isPrimary, clientX: 0, clientY: 0, pointerId: 1, currentTarget })
+    hand.props.onPointerDown({ button: 0, isPrimary, clientX: 0, clientY: 0, pointerId, currentTarget })
     return captured
   }
-  assert.equal(grab(true), true, 'första fingret tar kortet')
-  assert.equal(grab(false), false, 'ett andra finger tar inte över kortet')
+  assert.equal(grab(true, 1), true, 'första fingret tar kortet')
+  assert.equal(grab(false, 2), false, 'ett andra finger tar inte över kortet')
+  hand.props.onPointerUp({ pointerId: 2 })
+  assert.equal(grab(false, 2), false, 'ett andra finger som lyfts släpper inte kortet')
+  hand.props.onPointerUp({ pointerId: 1 })
+  assert.equal(grab(false, 2), true, 'kortet går att ta medan en tumme vilar på skärmen')
 
   // Tidslinjen: vad som händer med adressen och historiken när rutan öppnas och
   // stängs. Fel här skickar besökaren från sajten eller öppnar fel händelse.

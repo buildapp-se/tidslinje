@@ -12,6 +12,14 @@ reviewedAt: 2026-12-23
 
 # Handoff: tidslinje
 
+## 2026-12-23: round 5 review, grenen `kvot5/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223q`)
+
+Klar. Oberoende granskning av dagens 26 commits mot gårdagens bygge. Två fel som
+dagens ändringar orsakade är rättade (kortet gick inte att dra med en tumme på
+skärmen, rutans bild blev lägre på låga breda skärmar) och ett äldre
+dubbelklicksfel i spelet. Inget återställt. Detaljer under "Kvotbatch
+2026-12-23, omgång 5" i BACKLOG.
+
 ## 2026-12-23: kvotbatch omgång 4, grenen `kvot4/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223i`)
 
 Klar. Sajten använd som en besökare; fem fel i ruta, sökning och spel rättade,

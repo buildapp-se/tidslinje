@@ -251,7 +251,9 @@ export default function Game() {
         <li key={`slot-${i}`}>
           <button
             type="button"
-            onClick={() => commit(i)}
+            // detail: andra klicket i ett dubbelklick på "Nästa kort" kan träffa en plats
+            // som just hamnat under pekaren, och kortet lades då utan att spelaren valt.
+            onClick={(e) => { if (e.detail < 2) commit(i) }}
             className="group flex min-h-[44px] w-full items-center gap-2 rounded-xl text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-accent"
           >
             <span className="h-px flex-1 border-t border-dashed border-accent/40 group-hover:border-accent" />

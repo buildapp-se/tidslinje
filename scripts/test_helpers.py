@@ -64,12 +64,85 @@ with tempfile.TemporaryDirectory() as tmp:
     for eid in (fetched, blocked):
         dl.Image.new("RGB", (10, 10)).save(tmp / f"{eid}.webp", "WEBP")
     dl.EVENTS.write_text(json.dumps([{"id": fetched}, {"id": blocked}]), "utf-8")
-    dl.save_webp = lambda *a, **k: True      # inget nät i testet
+    real_save_webp, dl.save_webp = dl.save_webp, lambda *a, **k: True      # inget nät i testet
     with contextlib.redirect_stdout(io.StringIO()):
         dl.main()
     first, second = json.loads(dl.EVENTS.read_text("utf-8"))
     assert first["image"] and first["imageCredit"]["by"], "bild utan kredit efter avbruten körning"
     assert "image" not in second, "spärrad händelse fick en bild ur en kvarlämnad fil"
+
+# Fel mitt i en körning. Nätet är utbytt: `on_get` svarar i stället för requests.
+class Reply:
+    status_code, headers = 200, {}
+    def __init__(self, content=b"", data=None):
+        self.content, self.data = content, data
+    def json(self):
+        if self.data is None:
+            raise ValueError("felsida, inte JSON")
+        return self.data
+
+png = io.BytesIO()
+dl.Image.new("RGB", (10, 10)).save(png, "PNG")
+
+def run(events, on_get):
+    """Kör main() i en egen mapp och ger tillbaka events.json efteråt."""
+    with tempfile.TemporaryDirectory() as tmp:
+        dl.EVENTS, dl.IMAGES_DIR, dl.THUMBS_DIR = Path(tmp) / "events.json", Path(tmp), Path(tmp) / "thumbs"
+        dl.EVENTS.write_text(json.dumps(events), "utf-8")
+        dl.requests.get, dl.time.sleep = on_get, lambda s: None
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                dl.main()
+            except KeyboardInterrupt:
+                pass
+        return json.loads(dl.EVENTS.read_text("utf-8"))
+
+dl.save_webp = real_save_webp
+first, second = "1928-kollektivavtalslagen", "1936-forhandlingsratt"
+
+# En rättelse i events.json medan skriptet väntar på nätet står kvar.
+def edited_meanwhile(url, **k):
+    now = json.loads(dl.EVENTS.read_text("utf-8"))
+    now[0]["long"] = "rättad för hand"
+    dl.EVENTS.write_text(json.dumps(now), "utf-8")
+    return Reply(png.getvalue())
+after = run([{"id": first, "long": "gammal"}], edited_meanwhile)[0]
+assert after["long"] == "rättad för hand", "skriptet skrev över en ändring gjord under körningen"
+assert after["image"] and after["imageCredit"]["by"]
+
+# Avbryts körningen på andra bilden är den första redan sparad med kredit.
+replies = [Reply(png.getvalue())]
+def killed(url, **k):
+    if not replies:
+        raise KeyboardInterrupt
+    return replies.pop()
+after = run([{"id": first}, {"id": second}], killed)
+assert after[0].get("imageCredit"), "en avbruten körning tappade krediten på färdiga bilder"
+assert "image" not in after[1]
+
+# En extern bild är vald för hand och byts inte.
+external = {"id": first, "image": "https://exempel.se/b.jpg", "imageCredit": {"by": "A, CC0", "source": "https://exempel.se"}}
+assert run([external], lambda url, **k: Reply(png.getvalue())) == [external], "en handvald extern bild byttes ut"
+
+# Felsida med status 200, felsvar i JSON, och ett svar utan licens: ingen kredit, ingen krasch.
+half = {"query": {"pages": {"1": {"imageinfo": [{}]}}}}
+for reply in (Reply(b"<html>"), Reply(data={"error": {}}), Reply(data=half)):
+    dl.requests.get = lambda url, **k: reply
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert dl.commons_credit("https://x.se/a.jpg") is None, "kredit utan belagd licens"
+
+# Går skrivningen sönder halvvägs är den gamla filen hel.
+with tempfile.TemporaryDirectory() as tmp:
+    old = Path(tmp) / "a.webp"
+    old.write_text("hel")
+    def half_written(path):
+        path.write_text("ha")
+        raise OSError("disken är full")
+    try:
+        dl.write_whole(old, half_written)
+    except OSError:
+        pass
+    assert old.read_text() == "hel"
 
 # Länkkontrollen (check_links.py) körs för hand eftersom den kräver nät. Här
 # prövas bara det som avgör vad den säger: en spärr mot skript (403) är inte en

@@ -449,13 +449,13 @@ def commons_url(filename, width=800):
     riktiga mediaadressen upp via API:et istället, och nedladdningen sker
     direkt mot mediaservern som är CDN-cachad."""
     fn = filename.replace(" ", "_")
-    r = api_get(
+    pages = api_get(
         "https://commons.wikimedia.org/w/api.php",
         {"action": "query", "titles": f"File:{fn}", "prop": "imageinfo",
          "iiprop": "url", "iiurlwidth": width, "format": "json"},
     )
-    if r is not None:
-        for page in r.json().get("query", {}).get("pages", {}).values():
+    if pages is not None:
+        for page in pages:
             info = page.get("imageinfo")
             if info:
                 # thumburl är nedskalad redan hos Wikimedia; originalet kan vara
@@ -475,7 +475,9 @@ def is_probably_icon(filename):
     return any(p in lower for p in SKIP_PATTERNS)
 
 def api_get(url, params, retries=5):
-    """GET med enkel backoff mot 429/5xx, MediaWiki-API:et är flaggigt
+    """Sidorna ur ett MediaWiki-svar, eller None när inget gick att få.
+
+    GET med enkel backoff mot 429/5xx, MediaWiki-API:et är flaggigt
     under skurar av förfrågningar, men brukar svara normalt efter en paus.
 
     Backoffen börjar på 5s och dubblas: en hel körning tar runt en minut i
@@ -490,7 +492,13 @@ def api_get(url, params, retries=5):
             print(f"    nätverksfel: {e}")
             return None
         if r.status_code == 200:
-            return r
+            # En felsida eller {"error": ...} kommer också med 200. Förut kraschade
+            # hela körningen på den.
+            try:
+                return list(r.json()["query"]["pages"].values())
+            except (ValueError, KeyError, TypeError, AttributeError):
+                print("    API:et svarade med något annat än sidor")
+                return None
         if r.status_code in (429, 500, 502, 503) and attempt < retries - 1:
             print(f"    HTTP {r.status_code}, väntar {wait}s och försöker igen")
             time.sleep(wait)
@@ -502,31 +510,29 @@ def api_get(url, params, retries=5):
 
 def wiki_pageimage(lang, article):
     """Wikipedias egen auto-valda 'sidbild', om den finns."""
-    r = api_get(
+    pages = api_get(
         f"https://{lang}.wikipedia.org/w/api.php",
         {"action": "query", "titles": article, "redirects": 1,
          "prop": "pageimages", "pithumbsize": 800, "format": "json"},
     )
-    if r is None:
+    if pages is None:
         return None
-    pages = r.json()["query"]["pages"]
-    for page in pages.values():
+    for page in pages:
         if "thumbnail" in page:
             return page["thumbnail"]["source"]
     return None
 
 def wiki_article_images(lang, article, limit=10):
     """Bilder som faktiskt förekommer i artikeln, i nämnd ordning."""
-    r = api_get(
+    pages = api_get(
         f"https://{lang}.wikipedia.org/w/api.php",
         {"action": "query", "titles": article, "redirects": 1,
          "prop": "images", "imlimit": 50, "format": "json"},
     )
-    if r is None:
+    if pages is None:
         return []
-    pages = r.json()["query"]["pages"]
     names = []
-    for page in pages.values():
+    for page in pages:
         for img in page.get("images", []):
             name = img["title"].split(":", 1)[-1]
             if not is_probably_icon(name):
@@ -539,15 +545,14 @@ def best_photo_url(filenames):
     if not filenames:
         return None
     titles = "|".join(f"File:{f}" for f in filenames)
-    r = api_get(
+    pages = api_get(
         "https://commons.wikimedia.org/w/api.php",
         {"action": "query", "titles": titles,
          "prop": "imageinfo", "iiprop": "url|size|mime", "format": "json"},
     )
-    if r is not None:
-        pages = r.json()["query"]["pages"]
+    if pages is not None:
         by_name = {}
-        for page in pages.values():
+        for page in pages:
             info = page.get("imageinfo")
             if info:
                 key = page["title"].split(":", 1)[-1].replace(" ", "_")
@@ -580,22 +585,26 @@ def commons_credit(img_url, caption=None):
     sajten mot licensen, så en bild utan credit läggs hellre inte till alls.
     """
     filename = commons_filename(img_url)
-    r = api_get(
+    pages = api_get(
         "https://commons.wikimedia.org/w/api.php",
         {"action": "query", "titles": f"File:{filename}", "prop": "imageinfo",
          "iiprop": "extmetadata",
          "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription",
          "format": "json"},
     )
-    if r is None:
+    if pages is None:
         return None
-    for page in r.json().get("query", {}).get("pages", {}).values():
+    for page in pages:
         info = page.get("imageinfo")
         if not info:
             continue
         meta = info[0].get("extmetadata", {})
         artist = tidy_artist(html_to_text(meta.get("Artist", {}).get("value", "")))
         license_ = html_to_text(meta.get("LicenseShortName", {}).get("value", ""))
+        # Ett halvt svar saknar extmetadata. Då blev krediten "Okänd upphovsman"
+        # utan licens, och bilden publicerades på den.
+        if not license_:
+            return None
 
         # Commons-beskrivningen skrivs nästan alltid på engelska och sajten är
         # på svenska, så den sparas inte, den skrivs bara ut som stöd när en
@@ -657,6 +666,25 @@ def sv_article(wiki_url):
         return urllib.parse.unquote(wiki_url.split("/wiki/")[-1])
     return None
 
+def write_whole(path, write):
+    """Skriver bredvid och byter namn, så att en avbruten körning lämnar den gamla
+    filen hel. En halv miniatyr räknades annars som klar för alltid."""
+    tmp = path.with_name(path.name + ".tmp")
+    write(tmp)
+    os.replace(tmp, path)
+
+def save_event(eid, **fields):
+    """Skriver fälten på en enda händelse. Filen läses om först: en körning tar
+    minuter, och det som ändrats för hand under tiden skrevs förut över."""
+    events = json.loads(EVENTS.read_text("utf-8"))
+    for ev in events:
+        if ev["id"] == eid:
+            ev.update(fields)
+            text = json.dumps(events, indent=2, ensure_ascii=False)
+            write_whole(EVENTS, lambda tmp: tmp.write_text(text, "utf-8"))
+            return True
+    return False
+
 def save_webp(img_url, out_path, max_w=800, crop=None):
     try:
         wait = 5
@@ -693,7 +721,7 @@ def save_webp(img_url, out_path, max_w=800, crop=None):
             img = img.resize(
                 (max_w, int(img.height * max_w / img.width)), Image.LANCZOS
             )
-        img.save(out_path, "WEBP", quality=82)
+        write_whole(out_path, lambda tmp: img.save(tmp, "WEBP", quality=82))
         kb = os.path.getsize(out_path) // 1024
         print(f"    OK  {img.width}x{img.height}px  {kb} KB  ->  {out_path.name}")
         return True
@@ -762,7 +790,8 @@ def save_thumb(src, size=128):
     if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
         return
     with Image.open(src) as img:
-        ImageOps.fit(img.convert("RGB"), (size, size), Image.LANCZOS).save(out, "WEBP", quality=80)
+        thumb = ImageOps.fit(img.convert("RGB"), (size, size), Image.LANCZOS)
+    write_whole(out, lambda tmp: thumb.save(tmp, "WEBP", quality=80))
 
 
 def main():
@@ -775,9 +804,16 @@ def main():
         eid = ev["id"]
         out = IMAGES_DIR / f"{eid}.webp"
 
-        # Redan klar. En fil utan kredit är inte klar: events.json skrivs först när
-        # hela körningen gått igenom, så en avbruten körning lämnar sådana filer.
-        # Förut publicerades de utan upphovsman; nu hämtas de om med kredit.
+        # En extern adress är vald för hand och har ingen fil här. Förut byttes den
+        # och dess kredit mot en bild som skriptet hittade själv.
+        if (ev.get("image") or "").startswith("http"):
+            print(f"{eid}  ->  extern bild, rörs inte")
+            skip += 1
+            continue
+
+        # Redan klar. En fil utan kredit är inte klar: krediten skrivs sist, så en
+        # körning som avbryts dessförinnan lämnar en sådan fil. Den hämtas
+        # om med kredit, annars publicerades den utan upphovsman.
         if out.exists() and ev.get("image") and ev.get("imageCredit"):
             save_thumb(out)
             print(f"{eid}  ->  redan klar")
@@ -811,20 +847,18 @@ def main():
             continue
 
         save_thumb(out)
-        ev["image"] = f"images/{eid}.webp"
-        ev["imageCredit"] = credit
+        if not save_event(eid, image=f"images/{eid}.webp", imageCredit=credit):
+            print("    händelsen finns inte längre i events.json")
+            fail += 1
+            continue
         print(f"    credit: {credit['by']}")
         ok += 1
         time.sleep(0.5)   # Commons svarar med 429 om man skurar för hårt
-
-    with open(EVENTS, "w", encoding="utf-8") as f:
-        json.dump(events, f, indent=2, ensure_ascii=False)
 
     print(f"\n{'='*52}")
     print(f"  {ok} nya bilder sparade")
     print(f"  {skip} hoppades över (fanns redan)")
     print(f"  {fail} misslyckades / saknar bild")
-    print(f"  events.json uppdaterad")
 
 
 if __name__ == "__main__":

@@ -29,3 +29,6 @@ AGENTS.md
 # Stryker: rapporter och sandlåda från mutationstestet, regenererbara.
 reports/
 .stryker-tmp/
+
+# download-images.py: halvskriven fil efter en avbruten körning.
+*.tmp

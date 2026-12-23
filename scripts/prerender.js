@@ -43,6 +43,7 @@ export function page(event) {
 <meta property="og:image" content="${esc(image ?? SITE + 'og.png')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/tidslinje/favicon.svg">
+<link rel="apple-touch-icon" href="/tidslinje/apple-touch-icon.png">
 <style>
 body{margin:0;background:#EFEBE4;color:#1A1A1A;font-family:system-ui,sans-serif;line-height:1.6}
 main{max-width:36rem;margin:0 auto;padding:1.5rem 1rem 3rem;overflow-wrap:anywhere}

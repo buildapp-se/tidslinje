@@ -340,7 +340,9 @@ export default function Game() {
                 dragging ? 'opacity-30' : ''
               }`}
             >
-              <HandCard event={current} titleRef={handTitle} className="bg-cream/40" />
+              {/* key: hideBroken döljer själva bildelementet, så ett nytt kort
+                  (epokbyte) måste få ett eget, annars förblir dess bild dold. */}
+              <HandCard key={current.id} event={current} titleRef={handTitle} className="bg-cream/40" />
             </div>
             {/* Under draget säger raden var kortet hamnar, eftersom fingret och
                 kortet täcker själva släppmarkören. */}

@@ -129,6 +129,9 @@ export default function Game() {
 
   function commit(index) {
     touched.current = true
+    // Läggs kortet med tangentbordet medan musknappen är nere kommer släppet aldrig hit,
+    // och nästa kort följde musen utan att någon höll i det.
+    press.current = null
     const next = place(game, index)
     setGame(next)
     setRevealing(true)
@@ -262,7 +265,9 @@ export default function Game() {
           >
             <span className="h-px flex-1 border-t border-dashed border-accent/40 group-hover:border-accent" />
             <span className="rounded-full border border-dashed border-accent/50 bg-white px-3 py-1 group-hover:border-solid group-hover:border-accent group-hover:bg-accent group-hover:text-white">
-              + {slotLabel(timeline, i)}
+              {/* En enda text: på en sida som webbläsaren översatt stod annars förra
+                  epokens årtal kvar när epoken byttes. */}
+              {`+ ${slotLabel(timeline, i)}`}
             </span>
             <span className="h-px flex-1 border-t border-dashed border-accent/40 group-hover:border-accent" />
           </button>

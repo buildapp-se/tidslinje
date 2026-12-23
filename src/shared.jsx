@@ -32,6 +32,12 @@ export const LINK_LABEL = { podcast: 'Podcast', video: 'Video', wiki: 'Läs mer'
 // onError på kortens och spelets miniatyrer: en bild som inte kan laddas (till
 // exempel när nätet gått under besöket) döljs, i stället för en tom ram med
 // webbläsarens trasiga-bild-ikon. Tailwinds preflight ger `[hidden]` display none.
+// När nätet är tillbaka hämtas den igen; förut var den borta tills sidan laddades om.
 export function hideBroken(e) {
-  e.currentTarget.hidden = true
+  const img = e.currentTarget
+  img.hidden = true
+  addEventListener('online', () => {
+    img.hidden = false
+    img.src = img.src
+  }, { once: true })
 }

@@ -81,6 +81,20 @@ try {
   hand.props.onPointerUp({ pointerId: 1 })
   assert.equal(grab(false, 2), true, 'kortet går att ta medan en tumme vilar på skärmen')
 
+  slot.props.onClick({ detail: 0 })
+  assert.equal(grab(false, 3), true, 'ett kort som lagts med tangentbordet hålls inte längre av musen')
+
+  // En miniatyr som inte gick att ladda göms, och hämtas igen när nätet är tillbaka.
+  const { hideBroken } = await vite.ssrLoadModule('/src/shared.jsx')
+  let online
+  let fetched = 0
+  globalThis.addEventListener = (type, fn) => { if (type === 'online') online = fn }
+  const img = { hidden: false, get src() { return 'a.webp' }, set src(_) { fetched++ } }
+  hideBroken({ currentTarget: img })
+  assert.equal(img.hidden, true)
+  online?.()
+  assert.deepEqual([img.hidden, fetched], [false, 1], 'bilden kommer tillbaka med nätet')
+
   // Tidslinjen: vad som händer med adressen och historiken när rutan öppnas och
   // stängs. Fel här skickar besökaren från sajten eller öppnar fel händelse.
   let calls = []

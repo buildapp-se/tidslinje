@@ -363,14 +363,14 @@
     "epoch": "informera-och-agitera",
     "country": "sverige",
     "size": "medium",
-    "short": "Syndikalisten Anton Nilsson spränger strejkbrytar-fartyget Amalthea i Malmö hamn.",
-    "long": "Syndikalisten Anton Nilsson spränger fartyget Amalthea i Malmö hamn. Fartyget användes för att inhysa engelska strejkbrytare under en hamnarbetarkonflikt. En strejkbrytare dödas och 23 skadas. Nilsson dömdes till döden men benådades och frigavs 1917. Händelsen satte frågor om stridsformer och våldsanvändning i rörelsen i fokus.",
+    "short": "Syndikalisten Anton Nilson spränger strejkbrytar-fartyget Amalthea i Malmö hamn.",
+    "long": "Syndikalisten Anton Nilson spränger fartyget Amalthea i Malmö hamn. Fartyget användes för att inhysa engelska strejkbrytare under en hamnarbetarkonflikt. En strejkbrytare dödas och 23 skadas. Nilson dömdes till döden men benådades och frigavs 1917. Händelsen satte frågor om stridsformer och våldsanvändning i rörelsen i fokus.",
     "tags": [
       "konflikt",
       "strejk"
     ],
     "persons": [
-      "Anton Nilsson"
+      "Anton Nilson"
     ],
     "links": [
       {
@@ -1036,7 +1036,7 @@
     "country": "sverige",
     "size": "large",
     "short": "Bomb spränger den kommunistiska tidningen Norrskensflammans lokaler i Luleå. Fem dör.",
-    "long": "Natten mot den 3 mars 1940 exploderar en bomb i den kommunistiska tidningen Norrskensflammans lokaler i Luleå. Fem personer, däribland barn, dödas. Dådet sker under en tid då kommunister sågs som ett hot mot den svenska neutralitetspolitiken och utsattes för övervakning och repression. Attentatet räknas som ett av 1900-talets värsta politiska terrordåd i Sverige och förblev under lång tid ouppklarat.",
+    "long": "Natten mot den 3 mars 1940 exploderar en bomb i den kommunistiska tidningen Norrskensflammans lokaler i Luleå. Fem personer, däribland barn, dödas. Dådet sker under en tid då kommunister sågs som ett hot mot den svenska neutralitetspolitiken och utsattes för övervakning och repression. Attentatet räknas som ett av 1900-talets värsta politiska terrordåd i Sverige. Gärningsmännen häktades i april samma år, och sju personer dömdes, bland dem Luleås stadsfiskal och flera officerare.",
     "tags": [
       "terrordåd",
       "kommunism",
@@ -1227,7 +1227,7 @@
     "country": "sverige",
     "size": "large",
     "short": "Riksdagen beslutar om ATP, en avgörande seger för LO och socialdemokratin.",
-    "long": "Efter en av 1900-talets hetaste politiska debatter beslutar riksdagen att genomföra Allmän tilläggspension (ATP). LO och SAP kämpade hårt för reformen mot hårt motstånd. ATP-frågan ledde till extraval 1958 och till att Folkpartiet sprack. Reformen lade grunden för det svenska pensionssystemet och ses som en av socialdemokratins viktigaste segrar.",
+    "long": "Efter en av 1900-talets hetaste politiska debatter beslutar riksdagen att genomföra Allmän tilläggspension (ATP). LO och SAP kämpade hårt för reformen mot hårt motstånd. ATP-frågan ledde till extraval 1958 och avgjordes i riksdagen 1959, när folkpartisten Ture Königson lade ner sin röst. Reformen lade grunden för det svenska pensionssystemet och ses som en av socialdemokratins viktigaste segrar.",
     "tags": [
       "lag",
       "pension",
@@ -1511,7 +1511,7 @@
     "country": "sverige",
     "size": "large",
     "short": "Lagen om anställningsskydd och förtroendemannalagen stärker tryggheten för löntagare.",
-    "long": "Lagen om anställningsskydd (LAS) ger arbetstagare skydd mot godtyckliga uppsägningar: arbetsgivaren måste ha sakliga skäl. Lagen om facklig förtroendemans ställning på arbetsplatsen (FML) ger fackliga förtroendevalda rätt till ledighet för fackligt arbete och skydd mot negativ behandling. Dessa lagar är grundläggande i det svenska anställningsskyddet.",
+    "long": "Lagen om anställningsskydd (LAS) ger arbetstagare skydd mot godtyckliga uppsägningar: en uppsägning måste ha saklig grund. Lagen om facklig förtroendemans ställning på arbetsplatsen (FML) ger fackliga förtroendevalda rätt till ledighet för fackligt arbete och skydd mot negativ behandling. Dessa lagar är grundläggande i det svenska anställningsskyddet.",
     "tags": [
       "lag",
       "anställningsskydd"
@@ -1763,7 +1763,7 @@
     "country": "sverige",
     "size": "large",
     "short": "LO:s förslag om löntagarfonder antas av SAP i starkt beskuren version.",
-    "long": "Rudolf Meidners ursprungliga förslag om löntagarfonder, där en del av företagens vinster successivt skulle övergå i kollektivt ägande via fackförbunden, mötte hårt motstånd från arbetsgivarna och högerpartierna. Det SAP slutligen antog 1983 var ett kraftigt nedbantat kompromissförslag. Löntagarfonderna avvecklades 1990 av en borgerlig regering. Frågan är en av de mest kontroversiella i modern svensk politisk historia.",
+    "long": "Rudolf Meidners ursprungliga förslag om löntagarfonder, där en del av företagens vinster successivt skulle övergå i kollektivt ägande via fackförbunden, mötte hårt motstånd från arbetsgivarna och högerpartierna. Det SAP slutligen antog 1983 var ett kraftigt nedbantat kompromissförslag. Efter valsegern 1991 lade den borgerliga regeringen fram förslaget att avveckla fonderna. Frågan är en av de mest kontroversiella i modern svensk politisk historia.",
     "tags": [
       "politisk",
       "ekonomi",

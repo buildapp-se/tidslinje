@@ -1,10 +1,10 @@
 ---
 schemaVersion: 1
 status: active
-currentGoal: Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 70 med bild, alla med källa
-nextAction: Ja eller nej till batchen 2026-09-08 står kvar. Titta på de elva bilderna från 2026-12-23, var och en går att backa i MANUAL
+currentGoal: "Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 70 med bild, alla med källa."
+nextAction: "Patrik tittar på de elva bilderna från 2026-12-23 (var och en går att backa i MANUAL) och säger ja eller nej till batchen 2026-09-08."
 blockers: []
-reviewedAt: 2026-12-23
+reviewedAt: 2026-12-26
 ---
 **2026-11-17:** uppdateringsrundan: `npm update` inom intervallen (vite 8.3.8, plugin-react 6.3, tailwind 4.3.5), pushat till main, sajten omdeployad. `npm audit` 9 high före och efter: alla är picomatch <=4.0.7 (ingen fixad version finns) bakom vite och gh-pages, se BACKLOG. Inga majors utestående.
 

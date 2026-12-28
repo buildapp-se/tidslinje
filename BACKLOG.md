@@ -293,7 +293,7 @@ De fem godkända förslagen i arbetslistan var redan byggda 2026-12-03; commit s
 - [x] Beroenden: vite 8.4.5 och plugin-react 6.4.0, `npm audit` 0.
 - [x] `npm run check:links`: 201 adresser, 201 ok.
 - [ ] `[P3]` internet.nl ger buildapp.se 73 %: DNSSEC saknas, HSTS är 180 dagar (de kräver ett år), äldre chiffer tillåts och CAA saknas. Allt är zoninställningar i Cloudflare för hela buildapp.se, inget i repot. Patriks.
-- [ ] `[P3]` Git-historiken i det publika repot har Patriks privata e-postadress som författare på 65 commits (de 105 nyare har GitHubs noreply-adress). Bara en omskriven historik tar bort den. Patriks.
+- [x] `[P3]` Git-historiken i det publika repot har Patriks privata e-postadress som författare på 65 commits (de 105 nyare har GitHubs noreply-adress). Bara en omskriven historik tar bort den. Patriks. **Avslutad 2026-12-28 enligt Claudes rekommendation, Patrik kan ändra:** historiken skrivs inte om, eftersom det inte går att ångra och adressen redan kan vara kopierad.
 
 ## Kvotbatch 2026-12-23, omgång 3 (hela projektet läst)
 

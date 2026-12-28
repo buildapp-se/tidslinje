@@ -3,6 +3,7 @@ import events from '../data/events.json'
 import { filterEvents, ALL_COUNTRIES } from '../search'
 import { eventFromHash } from '../link'
 import { EPOCHS } from '../epochs'
+import { kept, keep } from '../keep'
 import EpochGroup from './EpochGroup'
 import Modal from './Modal'
 
@@ -23,10 +24,11 @@ const CHIP_OFF = 'bg-white text-ink/70 border-ink/15 hover:border-accent/50'
 
 export default function Timeline() {
   // Den öppna händelsen står som `#id` i adressen, så att den går att länka
-  // till. Sökning och filter gör det inte: de stannar i useState nedan.
+  // till. Sökning och filter gör det inte: de sparas bara i fliken (`keep`).
   const [open, setOpen] = useState(() => eventFromHash(events, location.hash))
-  const [query, setQuery] = useState('')
-  const [country, setCountry] = useState(ALL_COUNTRIES)
+  const [query, setQuery] = useState(kept.query ?? '')
+  const [country, setCountry] = useState(kept.country ?? ALL_COUNTRIES)
+  useEffect(() => keep({ query, country }), [query, country])
 
   const sorted = [...events].sort((a, b) => a.year - b.year)
   const visible = filterEvents(sorted, { query, country })
@@ -46,7 +48,7 @@ export default function Timeline() {
         const next = queued.current
         queued.current = null
         if (next) {
-          history.pushState({ modal: true }, '', `#${next.id}`)
+          history.pushState({ ...history.state, modal: true }, '', `#${next.id}`)
           return
         }
       }
@@ -66,7 +68,7 @@ export default function Timeline() {
   // i stället för att lämna sajten.
   const openEvent = (event) => {
     if (backing.current) queued.current = event
-    else history.pushState({ modal: true }, '', `#${event.id}`)
+    else history.pushState({ ...history.state, modal: true }, '', `#${event.id}`)
     setOpen(event)
   }
 
@@ -79,7 +81,7 @@ export default function Timeline() {
     if (history.state?.modal) {
       backing.current = true
       history.back()
-    } else history.replaceState(null, '', location.pathname + location.search)
+    } else history.replaceState(history.state, '', location.pathname + location.search)
   }
 
   const clear = () => {

@@ -35,7 +35,11 @@ en artikel.
   kortet och efter omgången går det att välja en epok; då delas bara den
   epokens kort ut (27, 30 och 18 spelbara, en omgång kräver 11).
   Reglerna är ren JavaScript som `search.js` och körs av `node scripts/test_game.js`.
-  `App.jsx` växlar mellan tidslinje och spel med `useState`, utan URL.
+  `App.jsx` växlar mellan tidslinje och spel. Spelet är ett eget steg i
+  historiken utan egen adress, så bakåtknappen stänger det.
+- `src/keep.js` håller sökord, område och spelomgång i `history.state`, så att de
+  överlever ett besök i spelet eller tidslinjen och en omladdning. Varje
+  historiksteg bär en kopia och minnet är facit.
 - `scripts/prerender.js` körs sist i `npm run build:gh` och skriver en ren
   HTML-sida per händelse till `dist/h/{id}/index.html` samt `dist/sitemap.xml`,
   eftersom appen ritar all text med JavaScript och sökmotorer och
@@ -212,9 +216,11 @@ kontexten och behöver inte grunderna förklarade.
   ordbörjan (`LAS`, och `str` medan man skriver). Fyra och fler, och siffror,
   matchar var som helst, så `strejk` hittar `storstrejken`. Skiljetecken runt ett
   sökord räknas inte (`LO, SAF`), men inne i ordet gör de det (`12,5`).
-- Sökläget lever bara i komponentens `useState`. Ingen URL-parameter och ingen
-  `localStorage`: en delad länk ska visa hela tidslinjen, inte någon annans
-  filtrering.
+- Sökläget och spelomgången lever bara i fliken (`history.state`, sedan
+  2026-12-28). Ingen URL-parameter: en delad länk ska visa hela tidslinjen, inte
+  någon annans filtrering. Ingen `localStorage` eller `sessionStorage`: det
+  lovar `integritet.html`. "Börja om" i spelet ger en ny omgång. Att omgång och
+  sökning finns kvar är ett förval, Patrik har inte svarat och kan ändra det.
 - Undantaget är en enskild händelse (sedan 2026-12-03): `#id` sist i adressen
   öppnar händelsens ruta ovanpå hela tidslinjen, och rutan har en knapp som
   kopierar den adressen. Att öppna en ruta lägger ett steg i webbläsarens

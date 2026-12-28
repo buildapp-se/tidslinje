@@ -7,6 +7,16 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
+// Sidans adress och historik, som komponenterna läser redan när de laddas.
+let calls = []
+globalThis.location = { hash: '', pathname: '/tidslinje/', search: '' }
+globalThis.history = {
+  state: null,
+  pushState(state, _, url) { this.state = state; calls.push(`push ${url}`) },
+  replaceState(state, _, url) { this.state = state; calls.push(`replace ${url}`) },
+  back() { calls.push('back') },
+}
+
 const vite = await createServer({ server: { middlewareMode: true, watch: null, ws: false }, appType: 'custom', logLevel: 'error' })
 try {
   const { default: Modal } = await vite.ssrLoadModule('/src/components/Modal.jsx')
@@ -97,14 +107,7 @@ try {
 
   // Tidslinjen: vad som händer med adressen och historiken när rutan öppnas och
   // stängs. Fel här skickar besökaren från sajten eller öppnar fel händelse.
-  let calls = []
-  globalThis.location = { hash: '', pathname: '/tidslinje/', search: '' }
-  globalThis.history = {
-    state: null,
-    pushState(state, _, url) { this.state = state; calls.push(`push ${url}`) },
-    replaceState(state, _, url) { this.state = state; calls.push(`replace ${url}`) },
-    back() { calls.push('back') },
-  }
+  calls = []
   const { default: Timeline } = await vite.ssrLoadModule('/src/components/Timeline.jsx')
   const opener = (tree) => tree.find((n) => n.props.onOpen).props.onOpen
   const plain = render(Timeline)
@@ -132,6 +135,36 @@ try {
   close()
   opener(fromCard)(events[5])
   assert.deepEqual(calls, ['back'])
+
+  // Sökning och spelomgång finns kvar när spelet öppnas, stängs och sidan laddas om.
+  const { keep, back } = await vite.ssrLoadModule('/src/keep.js')
+  location.hash = ''
+  history.state = { game: true }
+  keep({ query: 'strejk 1909', country: 'sverige' })
+  assert.deepEqual(history.state, { game: true, kept: { query: 'strejk 1909', country: 'sverige' } }, 'steget behåller vad det är')
+  assert.equal(render(Timeline).find((n) => n.type === 'input').props.value, 'strejk 1909')
+  const { newGame, place, rightIndex } = await vite.ssrLoadModule('/src/game.js')
+  const start = newGame(events)
+  const played = place(start, rightIndex(start.timeline, start.deck[0]))
+  keep({ round: { game: played, revealing: false, epoch: '' } })
+  assert.equal(render(Game).find((n) => n.type?.name === 'HandCard').props.event, start.deck[1], 'omgången fortsätter på nästa kort')
+  history.state = { game: true }
+  keep({})
+  assert.equal(history.state.kept.round.game, played, 'ett äldre steg i historiken får den senaste omgången')
+  history.replaceState = () => { throw new Error('SecurityError') }
+  keep({ query: 'las' })
+  assert.equal(render(Timeline).find((n) => n.type === 'input').props.value, 'las', 'nekar webbläsaren gäller minnet')
+
+  // Två snabba bakåt hade lämnat sajten.
+  calls = []
+  let arrived
+  globalThis.addEventListener = (type, fn) => { if (type === 'popstate') arrived = fn }
+  back()
+  back()
+  assert.deepEqual(calls, ['back'])
+  arrived()
+  back()
+  assert.deepEqual(calls, ['back', 'back'])
 } finally {
   await vite.close()
 }

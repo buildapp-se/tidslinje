@@ -3,6 +3,7 @@ import events from '../data/events.json'
 import { ROUNDS, newGame, place, slotLabel, verdict } from '../game'
 import { EPOCHS } from '../epochs'
 import { thumbSrc, hideBroken } from '../shared'
+import { kept, keep, back } from '../keep'
 import Modal from './Modal'
 
 // Så långt måste fingret röra sig innan ett tryck blir ett drag.
@@ -89,12 +90,27 @@ function HandCard({ event, titleRef, className = '' }) {
   )
 }
 
+const readingNow = () => events.find((e) => e.id === history.state?.reading) ?? null
+
 export default function Game() {
-  const [game, setGame] = useState(() => newGame(events))
-  const [revealing, setRevealing] = useState(false)
-  // Vald epok ('' är alla) och händelsen som läses i rutan, om någon.
-  const [epoch, setEpoch] = useState('')
-  const [reading, setReading] = useState(null)
+  // En påbörjad omgång fortsätter där den var, även efter en omladdning.
+  const [game, setGame] = useState(() => kept.round?.game ?? newGame(events))
+  const [revealing, setRevealing] = useState(kept.round?.revealing ?? false)
+  // Vald epok ('' är alla).
+  const [epoch, setEpoch] = useState(kept.round?.epoch ?? '')
+  useEffect(() => keep({ round: { game, revealing, epoch } }), [game, revealing, epoch])
+  // Händelsen som läses i rutan, om någon. Rutan är ett steg i historiken, så
+  // att bakåtknappen stänger den och inte hela spelet.
+  const [reading, setReading] = useState(readingNow)
+  useEffect(() => {
+    const sync = () => setReading(readingNow())
+    addEventListener('popstate', sync)
+    return () => removeEventListener('popstate', sync)
+  }, [])
+  const read = (event) => {
+    history.pushState({ ...history.state, reading: event.id }, '')
+    setReading(event)
+  }
   // drag: var kortet hålls (x, y), greppunkten i kortet och vilken plats som är vald.
   const [drag, setDrag] = useState(null)
   const press = useRef(null)
@@ -105,7 +121,7 @@ export default function Game() {
   const handTitle = useRef(null)
   const result = useRef(null)
   // Sant när spelaren har gjort något. Fokus flyttas bara då, inte vid start.
-  const touched = useRef(false)
+  const touched = useRef(revealing)
 
   const { timeline, deck, score, results, missed, last } = game
   const current = revealing ? null : deck[0]
@@ -304,7 +320,7 @@ export default function Game() {
 
       {/* Epokvalet finns före första kortet och efter omgången, inte mitt i:
           ett byte delar ut nya kort, och ska inte kunna nolla en påbörjad omgång. */}
-      {(finished || played === 0) && (
+      {finished || played === 0 ? (
         <label className="mb-4 flex flex-wrap items-center justify-center gap-2 text-sm text-ink/70">
           Spela med
           <select
@@ -321,6 +337,18 @@ export default function Game() {
             ))}
           </select>
         </label>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            if (!confirm('Vill du börja om? Omgången du spelar försvinner.')) return
+            touched.current = true
+            restart()
+          }}
+          className="mx-auto mb-4 block min-h-[44px] px-2 text-sm text-ink/70 underline underline-offset-2 hover:text-accent"
+        >
+          Börja om
+        </button>
       )}
 
       {/* Klistrad bara när skärmen rymmer den. Vid förstorad text (36em följer
@@ -402,7 +430,7 @@ export default function Game() {
               <Pips results={results} onColor />
               <button
                 type="button"
-                onClick={() => setReading(last.card)}
+                onClick={() => read(last.card)}
                 className="min-h-[44px] flex-none text-sm font-semibold text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Läs mer
@@ -439,7 +467,7 @@ export default function Game() {
                     <li key={event.id}>
                       <button
                         type="button"
-                        onClick={() => setReading(event)}
+                        onClick={() => read(event)}
                         className="flex min-h-[44px] w-full items-center gap-3 text-left text-sm text-gray-900 hover:text-accent [overflow-wrap:anywhere]"
                       >
                         <span className="w-10 flex-none font-bold text-accent tabular-nums">{event.year}</span>
@@ -493,7 +521,7 @@ export default function Game() {
         </div>
       )}
 
-      {reading && <Modal event={reading} onClose={() => setReading(null)} />}
+      {reading && <Modal event={reading} onClose={back} />}
     </section>
   )
 }

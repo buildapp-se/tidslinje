@@ -4,13 +4,25 @@ status: active
 currentGoal: "Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 70 med bild, alla med källa."
 nextAction: "Patrik tittar på de elva bilderna från 2026-12-23 (var och en går att backa i MANUAL) och säger ja eller nej till batchen 2026-09-08."
 blockers: []
-reviewedAt: 2026-12-26
+reviewedAt: 2026-12-28
 ---
 **2026-11-17:** uppdateringsrundan: `npm update` inom intervallen (vite 8.3.8, plugin-react 6.3, tailwind 4.3.5), pushat till main, sajten omdeployad. `npm audit` 9 high före och efter: alla är picomatch <=4.0.7 (ingen fixad version finns) bakom vite och gh-pages, se BACKLOG. Inga majors utestående.
 
 **2026-11-02:** kontaktadressen är nu `kontakt@buildapp.se` (förut `kontakt@orgutveckling.se`). Integritetstexten version 1.2.
 
 # Handoff: tidslinje
+
+## 2026-12-28: spelomgång och sökning finns kvar, grenen `kvot/2026-12-28` (worktree `C:/dev/_wt/tidslinje-1228b`)
+
+Klar. Bakåtknappen stänger spelet, och omgången och sökningen överlever ett
+besök i tidslinjen och en omladdning. Detaljer under "Kvotbatch 2026-12-28" i
+BACKLOG.
+
+**Val tagna åt Patrik:** (1) omgång och sökning finns kvar, eftersom inget då
+går förlorat; han kan vända på det. (2) De ligger i `history.state`, inte i
+`localStorage`, eftersom integritetstexten lovar det; stycket är omskrivet
+(version 1.4) och bör läsas av honom. (3) En färdig omgång visar resultatet när
+spelet öppnas igen, tills man trycker "Spela igen".
 
 ## 2026-12-23: round 6, fault injection, grenen `kvot6/2026-12-23` (worktree `C:/dev/_wt/tidslinje-1223aa`)
 

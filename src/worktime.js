@@ -79,5 +79,5 @@ export function compare(own, step) {
   const relation = `${total} Det är ${roughly}${thousands(shown)} ${hours < 0 ? 'färre' : 'fler'} än ${stepYear(step)}.`
   if (weeks < 1) return relation
   const count = Math.round(weeks)
-  return `${relation} Skillnaden motsvarar ungefär ${count === 1 ? 'en' : count} av dina arbetsveckor.`
+  return `${relation} Skillnaden motsvarar ungefär ${count === 1 ? 'en' : thousands(count)} av dina arbetsveckor.`
 }

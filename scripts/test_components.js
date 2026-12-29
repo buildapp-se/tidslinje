@@ -227,6 +227,8 @@ try {
   assert.equal(opened.split('<th scope="row"').length - 1, STEPS.length, 'tabellen har alla steg')
   assert.ok(!opened.includes('2\u00a0964'), 'ett ungefärligt år visas inte som exakt')
   assert.ok(opened.includes('ungefär 1\u00a0080 färre'))
+  // Utan reserverad plats flyttade felet sidan mitt i ett klick, och klicket gick förlorat.
+  for (const id of ['egna-timmar', 'egna-dagar']) assert.match(opened, new RegExp(`<p id="${id}-fel"[^>]*min-h-10`), id)
 
   // Två snabba bakåt hade lämnat sajten.
   calls = []

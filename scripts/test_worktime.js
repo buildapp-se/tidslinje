@@ -45,5 +45,6 @@ assert.equal(compare(parseOwn('57', '0'), y1915), 'Ditt år är 2\u00a0964 timma
 assert.equal(compare(parseOwn('40', '20'), y1978), 'Ditt år är 1\u00a0920 timmar. Det är 40 fler än 1978. Skillnaden motsvarar ungefär en av dina arbetsveckor.')
 assert.equal(compare(parseOwn('40', '28'), y1978), 'Ditt år är 1\u00a0856 timmar. Det är 24 färre än 1978.', 'under en vecka')
 assert.equal(compare(parseOwn('80', '0'), y1978), 'Ditt år är 4\u00a0160 timmar. Det är 2\u00a0280 fler än 1978. Skillnaden motsvarar ungefär 29 av dina arbetsveckor.')
+assert.ok(compare(parseOwn('1', '0'), y1978).endsWith('ungefär 1\u00a0828 av dina arbetsveckor.'), 'tusental skrivs med mellanslag även för veckorna')
 
 console.log('arbetsåret: alla kontroller OK')

@@ -22,7 +22,7 @@ function Field({ id, label, value, onChange, valid, inputMode, error }) {
   const [left, setLeft] = useState(true)
   const invalid = left && !valid
   return (
-    // Fast bredd: felmeddelandet radbryts i stället för att flytta fältet bredvid.
+    // Fast bredd och två reserverade rader: felet visas när fältet lämnas, och får inte flytta det man just klickar på.
     <div className="w-[8.5rem]">
       <label htmlFor={id} className="block text-sm font-semibold text-ink">{label}</label>
       <input
@@ -43,7 +43,7 @@ function Field({ id, label, value, onChange, valid, inputMode, error }) {
         aria-describedby={`${id}-fel`}
         className="mt-1 min-h-[44px] w-[7.5rem] rounded-lg border border-ink/40 bg-white px-3 py-2 text-ink tabular-nums focus:border-accent focus:outline-hidden focus:ring-1 focus:ring-accent"
       />
-      <p id={`${id}-fel`} role="status" className="text-sm text-accent">{invalid && error}</p>
+      <p id={`${id}-fel`} role="status" className="min-h-10 text-sm text-accent">{invalid && error}</p>
     </div>
   )
 }
@@ -220,11 +220,11 @@ export default function Worktime() {
         <div className="mt-2 border-t border-ink/15 pt-4">
           <h3 className="text-lg font-bold">Ditt eget år</h3>
           <p className="mt-1 text-sm">Fyll i ditt eget år, eller det ni vill ha.</p>
-          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+          <div className="mt-3 flex flex-wrap gap-x-6">
             <Field id="egna-timmar" label="Timmar i veckan" value={hoursText} onChange={setHours} valid={parseHours(hoursText) !== null} inputMode="decimal" error="Skriv timmar mellan 1 och 80." />
             <Field id="egna-dagar" label="Semesterdagar" value={daysText} onChange={setDays} valid={parseDays(daysText) !== null} inputMode="numeric" error="Skriv hela dagar mellan 0 och 60." />
           </div>
-          <p role="status" className="mt-3 min-h-[4.5rem] text-base sm:min-h-12">{own && compare(own, step)}</p>
+          <p role="status" className="min-h-[4.5rem] text-base sm:min-h-12">{own && compare(own, step)}</p>
         </div>
       </div>
 

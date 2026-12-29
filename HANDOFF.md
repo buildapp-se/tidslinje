@@ -12,6 +12,14 @@ reviewedAt: 2026-12-29
 
 # Handoff: tidslinje
 
+## 2026-12-29: granskning av arbetsåret, grenen `forska6-prov/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229ir`)
+
+Klar. Använt i Chromium och WebKit vid 393, 1280 och 320 px, hela diffen läst
+(inget ovidkommande i den) och de nio stegen jämförda med SOU 2001:91. Två fel
+rättade: ett felmeddelande flyttade sidan så att nästa klick gick förlorat, och
+veckotalet saknade tusentalsmellanrum. Se "Arbetsåret 2026-12-29" i BACKLOG.
+Öppet åt Patrik: de egna talen försvinner även efter ett besök i tidslinjen.
+
 ## 2026-12-29: arbetsåret, grenen `forska6/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229i`)
 
 Klar. En tredje aktivitet i sidhuvudet: arbetsåret som 52 staplar, nio steg från

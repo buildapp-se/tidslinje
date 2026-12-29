@@ -4,13 +4,24 @@ status: active
 currentGoal: "Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 70 med bild, alla med källa."
 nextAction: "Patrik tittar på de elva bilderna från 2026-12-23 (var och en går att backa i MANUAL) och säger ja eller nej till batchen 2026-09-08."
 blockers: []
-reviewedAt: 2026-12-28
+reviewedAt: 2026-12-29
 ---
 **2026-11-17:** uppdateringsrundan: `npm update` inom intervallen (vite 8.3.8, plugin-react 6.3, tailwind 4.3.5), pushat till main, sajten omdeployad. `npm audit` 9 high före och efter: alla är picomatch <=4.0.7 (ingen fixad version finns) bakom vite och gh-pages, se BACKLOG. Inga majors utestående.
 
 **2026-11-02:** kontaktadressen är nu `kontakt@buildapp.se` (förut `kontakt@orgutveckling.se`). Integritetstexten version 1.2.
 
 # Handoff: tidslinje
+
+## 2026-12-29: födelseår i tidslinjen, grenen `forska2/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229e`)
+
+Klar. Skriver besökaren sitt födelseår visar tidslinjen vad som hände före och
+efter: panel, märke i linjen och ålder på korten. Detaljer under "Födelseår
+2026-12-29" i BACKLOG, reglerna i CONTEXT.
+
+**Val tagna åt Patrik:** (1) de sex rättigheterna i panelen, en lista i
+`src/born.js`. (2) Kort före födelseåret är oförändrade. (3) Året ligger i
+`history.state` som sökningen, så på en delad kursdator finns det kvar tills
+fliken stängs eller besökaren tar bort det. Integritetstexten är version 1.5.
 
 ## 2026-12-28: spelomgång och sökning finns kvar, grenen `kvot/2026-12-28` (worktree `C:/dev/_wt/tidslinje-1228b`)
 

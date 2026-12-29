@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import events from '../data/events.json'
 import { filterEvents, ALL_COUNTRIES } from '../search'
 import { eventFromHash } from '../link'
+import { parseBorn } from '../born'
 import { EPOCHS } from '../epochs'
 import { kept, keep } from '../keep'
+import Born from './Born'
 import EpochGroup from './EpochGroup'
 import Modal from './Modal'
 
@@ -28,10 +30,14 @@ export default function Timeline() {
   const [open, setOpen] = useState(() => eventFromHash(events, location.hash))
   const [query, setQuery] = useState(kept.query ?? '')
   const [country, setCountry] = useState(kept.country ?? ALL_COUNTRIES)
-  useEffect(() => keep({ query, country }), [query, country])
+  const [bornText, setBornText] = useState(kept.born ?? '')
+  useEffect(() => keep({ query, country, born: bornText }), [query, country, bornText])
 
   const sorted = [...events].sort((a, b) => a.year - b.year)
   const visible = filterEvents(sorted, { query, country })
+  const born = parseBorn(bornText, events)
+  // Märket "här föds du" står före den första synliga händelsen efter födelseåret.
+  const markerId = born === null ? undefined : visible.find((e) => e.year > born)?.id
   const filtering = query.trim() !== '' || country !== ALL_COUNTRIES
 
   // Bakåt och framåt i webbläsaren (och en hash som skrivs in för hand) ger
@@ -91,7 +97,7 @@ export default function Timeline() {
 
   return (
     <>
-      <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {/* type="search" ger webbläsarens egen rensknapp och Escape-hantering gratis */}
         <input
           type="search"
@@ -127,9 +133,11 @@ export default function Timeline() {
           Regionen finns alltid och bara texten byts: en status-region som läggs
           in med texten redan i sig läses ofta inte upp, så första träffantalet
           gick förlorat för skärmläsare. */}
-      <p className={filtering ? 'mb-8 text-sm text-ink/70' : undefined} role="status">
+      <p className={filtering ? 'mb-3 text-sm text-ink/70' : undefined} role="status">
         {filtering && `${visible.length} av ${events.length} händelser`}
       </p>
+
+      <Born value={bornText} onChange={setBornText} events={sorted} onOpen={openEvent} />
 
       {EPOCHS.map((epoch) => (
         <EpochGroup
@@ -137,6 +145,8 @@ export default function Timeline() {
           epoch={epoch}
           events={visible.filter((e) => e.epoch === epoch.id)}
           query={query}
+          born={born}
+          markerId={markerId}
           onOpen={openEvent}
         />
       ))}

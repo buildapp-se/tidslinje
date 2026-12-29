@@ -1,4 +1,4 @@
-// Sökning och spelomgång som ska finnas kvar när spelet stängs och när sidan
+// Sökning, födelseår och spelomgång som ska finnas kvar när spelet stängs och när sidan
 // laddas om. De ligger i flikens historiksteg (history.state): inte i adressen,
 // för en delad länk ska visa hela tidslinjen, och inte i localStorage, som
 // integritet.html lovar att sajten inte använder. Borta när fliken stängs.

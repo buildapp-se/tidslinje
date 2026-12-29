@@ -51,6 +51,13 @@ try {
     assert.equal(card(event, ' ').includes('line-clamp-2'), event.size !== 'small', event.id)
   }
 
+  // Födelseåret: åldern står på korten från födelseåret och framåt.
+  const bornCard = (id, born) => renderToStaticMarkup(createElement(EventCard, { event: events.find((e) => e.id === id), born }))
+  assert.ok(bornCard('1976-mbl', 1975).includes('1976, året du fyllde 1<'))
+  assert.ok(bornCard('1974-las-fml', 1974).includes('1974, året du föddes<'))
+  assert.equal(bornCard('1974-las-fml', 1975), bornCard('1974-las-fml'), 'kort före födelseåret är oförändrade')
+  assert.ok(!/fyllde|föddes/.test(bornCard('1976-mbl')), 'utan födelseår står bara årtalet')
+
   // Elementen i ett ritat träd, utan att gå in i underkomponenterna.
   const walk = (node) => [node].flat(Infinity).flatMap((n) => (n?.props ? [n, ...walk(n.props.children)] : []))
   const render = (Component) => {
@@ -143,6 +150,22 @@ try {
   keep({ query: 'strejk 1909', country: 'sverige' })
   assert.deepEqual(history.state, { game: true, kept: { query: 'strejk 1909', country: 'sverige' } }, 'steget behåller vad det är')
   assert.equal(render(Timeline).find((n) => n.type === 'input').props.value, 'strejk 1909')
+
+  // Födelseåret följer med på samma sätt, och märket står en gång, på rätt plats.
+  const { default: Born } = await vite.ssrLoadModule('/src/components/Born.jsx')
+  keep({ query: '', country: 'alla', born: '1975' })
+  assert.equal(render(Timeline).find((n) => n.type === Born).props.value, '1975')
+  const marks = () => [...renderToStaticMarkup(createElement(Timeline)).matchAll(/här föds du|<button id="([^"]+)"/g)].map((m) => m[1] ?? 'märke')
+  const at = marks()
+  assert.equal(at.filter((m) => m === 'märke').length, 1)
+  assert.equal(at[at.indexOf('märke') + 1], '1976-mbl')
+  assert.ok(at[at.indexOf('märke') - 1].startsWith('1974-'))
+  keep({ query: '1909', born: '2022' })
+  assert.ok(!marks().includes('märke'), 'inget märke när ingen synlig händelse är senare')
+  keep({ query: '', born: '1899' })
+  assert.ok(!marks().includes('märke'), 'inget märke för ett år utanför gränserna')
+  keep({ query: 'strejk 1909', country: 'sverige', born: '' })
+
   const { newGame, place, rightIndex } = await vite.ssrLoadModule('/src/game.js')
   const start = newGame(events)
   const played = place(start, rightIndex(start.timeline, start.deck[0]))

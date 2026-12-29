@@ -349,3 +349,14 @@ Mätt med Playwright (Chromium och WebKit, 393 och 1280 px, mus och tangentbord)
 
 - [x] `[P2]` Spelomgången och sökningen finns kvar (`src/keep.js`). Live före, i båda motorerna och bredderna: kort 4 av 10 blev kort 1 efter ett besök i tidslinjen, sökord och område försvann, omladdning stängde spelet och bakåtknappen lämnade sajten. Efter: samma kort, poäng och tidslinje efter knappen, bakåt, framåt och omladdning, även mitt i svaret och på resultatet; bakåt stänger spelet och ger samma plats i tidslinjen. Bakåt med "Läs mer" öppen i spelet stänger rutan först. Ny knapp "Börja om" mitt i omgången, som frågar först, och spelknappen heter "Tillbaka till spelet" när det finns en omgång. Kontroller i `test_components.js`. **Förval, inte Patriks beslut:** han är tillfrågad men har inte svarat.
 - [x] `[P3]` Integritetstexten version 1.4: sökord, område och spelomgång ligger kvar i webbläsarfliken. Sajten använder fortfarande varken cookies eller `localStorage`. Patrik bör läsa stycket "Cookies och lagring på din enhet".
+
+## Födelseår 2026-12-29
+
+Byggt efter en jämförelse med andra tidslinjer och historiespel. Playwright mot `vite preview --mode gh`: Chromium vid 393 och 1280 px, WebKit (Playwright) vid 393 och Firefox vid 1280. Skriptet ligger utanför repot. Riktig telefon och riktig skärmläsare inte provade.
+
+- [x] `[P2]` Fältet "Vilket år är du född?" under sökningen (`src/born.js`, `src/components/Born.jsx`): en panel visar sex rättigheter och hur långt före eller efter födelseåret de kom, tidslinjen får märket "1975: här föds du" och korten därefter "1976, året du fyllde 1". Mätt: 1975 ger 26 av 77, 1950 40, 1965 34, 1985 17, 1998 11, 2022 1, alltid ett märke; 1983 och 1984 hamnar rätt vid epokgränsen; 1899, 2025 och "abcd" ger "Skriv ett år mellan 1920 och 2022."; året finns kvar efter ruta, spel, bakåt, framåt och omladdning men inte i en ny flik, och ingen lagring används; utan år är korten som förut. axe 0 fel med tomt fält, felmeddelande och öppen panel, hela flödet går med tangentbord, ingen vågrät rullning vid 200 % text och 390 px, märket och panelen syns i tvingade färger. Kontroller i `scripts/test_born.js` och `scripts/test_components.js`; tre av dem sedda falla med koden trasig.
+- [x] `[P3]` Integritetstexten version 1.5: födelseåret nämns bland det som ligger kvar i fliken. Patrik bör läsa stycket "Cookies och lagring på din enhet".
+- [ ] `[P3]` `needs-triage` Spelet: visa händelsens korta text direkt i svaret, i stället för bara bakom "Läs mer". Billigt, men bara den som spelar märker det.
+- [ ] `[P3]` `needs-triage` Spelet: säg vid fel hur många år ifrån kortet hamnade.
+- [ ] `[P3]` `needs-triage` Större bilder på de viktigaste korten. Smakfråga, och tar tillbaka en del av fartvinsten från 2026-11-25.
+- [ ] `[P3]` `needs-triage` En knapp som öppnar en slumpad händelse. Snabbt byggt, troligen snart bortglömt.

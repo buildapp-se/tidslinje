@@ -37,7 +37,15 @@ en artikel.
   Reglerna är ren JavaScript som `search.js` och körs av `node scripts/test_game.js`.
   `App.jsx` växlar mellan tidslinje och spel. Spelet är ett eget steg i
   historiken utan egen adress, så bakåtknappen stänger det.
-- `src/keep.js` håller sökord, område och spelomgång i `history.state`, så att de
+- `src/born.js` och `src/components/Born.jsx` är födelseåret: fältet under
+  sökningen öppnar en panel med sex rättigheter (`MILESTONES`) och hur de
+  förhåller sig till besökarens födelseår. `EpochGroup` sätter märket "här föds
+  du" före den första synliga händelsen efter året, och `EventCard` skriver
+  "året du fyllde N" från födelseåret och framåt. Tillåtna år är 1920 till året
+  före den sista händelsen. Panelen räknar alltid på alla händelser, märket
+  följer sökning och filter. Skriv aldrig "du var N år" (födelsedagen är okänd)
+  eller att en rättighet "gällde": en del händelser är daterade efter beslutet.
+- `src/keep.js` håller sökord, område, födelseår och spelomgång i `history.state`, så att de
   överlever ett besök i spelet eller tidslinjen och en omladdning. Varje
   historiksteg bär en kopia och minnet är facit.
 - `scripts/prerender.js` körs sist i `npm run build:gh` och skriver en ren
@@ -216,7 +224,7 @@ kontexten och behöver inte grunderna förklarade.
   ordbörjan (`LAS`, och `str` medan man skriver). Fyra och fler, och siffror,
   matchar var som helst, så `strejk` hittar `storstrejken`. Skiljetecken runt ett
   sökord räknas inte (`LO, SAF`), men inne i ordet gör de det (`12,5`).
-- Sökläget och spelomgången lever bara i fliken (`history.state`, sedan
+- Sökläget, födelseåret (sedan 2026-12-29) och spelomgången lever bara i fliken (`history.state`, sedan
   2026-12-28). Ingen URL-parameter: en delad länk ska visa hela tidslinjen, inte
   någon annans filtrering. Ingen `localStorage` eller `sessionStorage`: det
   lovar `integritet.html`. "Börja om" i spelet ger en ny omgång. Att omgång och
@@ -240,14 +248,15 @@ Driftsättning är två separata steg, och `git push` är inte ett av dem:
    (`scripts/prerender.js`) och pushar `dist/` till grenen `gh-pages`, som är
    den GitHub Pages faktiskt serverar.
 
-`npm test` kör sju kontroller: `node scripts/test_search.js` för sökningen,
+`npm test` kör åtta kontroller: `node scripts/test_search.js` för sökningen,
 `node scripts/test_game.js` för spelets regler, `node scripts/test_schema.js`
 för schemat, `node scripts/test_link.js` för direktlänkarna,
+`node scripts/test_born.js` för födelseåret,
 `node scripts/test_prerender.js` för händelsesidorna,
 `node scripts/test_components.js` för rutan, kortet, spelets tryck och
 tidslinjens historik (JSX läst via Vite, ingen webbläsare) och
 `python scripts/test_helpers.py` för datafilen och skripten. Inget
-testramverk är installerat, och behövs inte för sju filer med `assert`.
+testramverk är installerat, och behövs inte för åtta filer med `assert`.
 
 `npm run check:links` (`scripts/check_links.py`) provar alla länkar och
 bildkällor i `events.json` mot nätet och står därför utanför `npm test`. Den

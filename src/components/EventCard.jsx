@@ -1,5 +1,6 @@
 import { thumbSrc, linkIcon, LINK_LABEL, hideBroken } from '../shared'
 import { matchHint } from '../search'
+import { relation } from '../born'
 
 // Tailwind-klasser per kortstorlek
 const SIZE = {
@@ -14,7 +15,7 @@ const TITLE_SIZE = {
   small: 'text-sm',
 }
 
-export default function EventCard({ event, query = '', onOpen }) {
+export default function EventCard({ event, query = '', born = null, onOpen }) {
   const hasLinks = event.links && event.links.length > 0
   const thumb    = thumbSrc(event.image)
   const showShort = event.size !== 'small'
@@ -44,7 +45,7 @@ export default function EventCard({ event, query = '', onOpen }) {
       <span className="flex flex-wrap items-start justify-between gap-2">
         <span className="block flex-1 min-w-[min(8rem,100%)]">
           <span className="block text-accent font-bold text-xs mb-1 tracking-wide">
-            {event.year}
+            {event.year}{born !== null && event.year >= born && `, ${relation(event.year, born)}`}
           </span>
           <span className={`block font-semibold text-gray-900 leading-snug ${TITLE_SIZE[event.size]}`}>
             {event.title}

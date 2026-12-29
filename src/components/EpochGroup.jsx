@@ -1,6 +1,7 @@
+import { Fragment } from 'react'
 import EventCard from './EventCard'
 
-export default function EpochGroup({ epoch, events, query, onOpen }) {
+export default function EpochGroup({ epoch, events, query, born, markerId, onOpen }) {
   if (events.length === 0) return null
 
   return (
@@ -27,28 +28,40 @@ export default function EpochGroup({ epoch, events, query, onOpen }) {
           const goLeft = i % 2 === 0
 
           return (
-            <div
-              key={event.id}
-              /*
-                Grid på mobil:  [1.5rem dot-kolumn | 1fr kort-kolumn]
-                Grid på desktop:[1fr vänster | 2rem dot-kolumn | 1fr höger]
-                Kortet finns en gång och flyttas mellan kolumnerna med CSS.
-                Förut låg det två gånger (en mobil- och en desktopkopia), och
-                vreds telefonen med modalen öppen gick fokus tillbaka till den
-                kopia som just gömts, alltså till body.
-              */
-              className="grid grid-cols-[1.5rem_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] mb-8 items-start"
-            >
-              {/* Dot, alltid synlig, centrerad i sin kolumn */}
-              <div className="col-start-1 md:col-start-2 row-start-1 flex flex-col items-center pt-4">
-                <div className="w-3 h-3 rounded-full bg-accent border-2 border-white shadow-sm relative z-10" />
-              </div>
+            <Fragment key={event.id}>
+              {event.id === markerId && (
+                <div className="relative z-10 mb-8 flex items-center md:justify-center">
+                  <span className="flex w-6 flex-none justify-center md:hidden">
+                    <span className="h-4 w-4 rounded-full border-2 border-white bg-accent" />
+                  </span>
+                  {/* Kanten syns i tvingade färger, där bakgrunden försvinner. */}
+                  <p className="ml-3 rounded-full border border-accent bg-accent px-4 py-1.5 text-sm font-semibold text-white [overflow-wrap:anywhere] md:ml-0">
+                    {born}: här föds du
+                  </p>
+                </div>
+              )}
+              <div
+                /*
+                  Grid på mobil:  [1.5rem dot-kolumn | 1fr kort-kolumn]
+                  Grid på desktop:[1fr vänster | 2rem dot-kolumn | 1fr höger]
+                  Kortet finns en gång och flyttas mellan kolumnerna med CSS.
+                  Förut låg det två gånger (en mobil- och en desktopkopia), och
+                  vreds telefonen med modalen öppen gick fokus tillbaka till den
+                  kopia som just gömts, alltså till body.
+                */
+                className="grid grid-cols-[1.5rem_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] mb-8 items-start"
+              >
+                {/* Dot, alltid synlig, centrerad i sin kolumn */}
+                <div className="col-start-1 md:col-start-2 row-start-1 flex flex-col items-center pt-4">
+                  <div className="w-3 h-3 rounded-full bg-accent border-2 border-white shadow-sm relative z-10" />
+                </div>
 
-              {/* Mobil: alltid höger. Desktop: varannan till vänster */}
-              <div className={`col-start-2 row-start-1 pl-3 ${goLeft ? 'md:col-start-1 md:flex md:justify-end md:pl-0 md:pr-4' : 'md:col-start-3 md:pl-4'}`}>
-                <EventCard event={event} query={query} onOpen={onOpen} />
+                {/* Mobil: alltid höger. Desktop: varannan till vänster */}
+                <div className={`col-start-2 row-start-1 pl-3 ${goLeft ? 'md:col-start-1 md:flex md:justify-end md:pl-0 md:pr-4' : 'md:col-start-3 md:pl-4'}`}>
+                  <EventCard event={event} query={query} born={born} onOpen={onOpen} />
+                </div>
               </div>
-            </div>
+            </Fragment>
           )
         })}
       </div>

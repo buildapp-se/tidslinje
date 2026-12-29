@@ -66,6 +66,8 @@ MIN_WIDTH = 200
 # och höjd. Används när Commons-filen är en oputsad skanning med negativram och
 # arkivnummer, eller när motivet är litet i en stor bild. Beskärningen ligger
 # här och inte som en handredigerad fil, så att en ny körning ger samma resultat.
+# Rutan visar bilden dubbelt så bred som hög, mitt i bilden, så en högre bild tappar
+# topp och botten: beskär nära 0,55 i höjd mot bredd, med huvudena kvar.
 MANUAL = {
     "1846-typograferna": {
         "file": "Case department at SvD.jpg",
@@ -158,7 +160,7 @@ MANUAL = {
     "1951-3veckor": {
         "file": "Två unga kvinnor i baddräkt på strand. Malen, Båstad, Skåne - Nordiska museet - NMA.0034002.jpg",
         "caption": "Badgäster på stranden vid Malen i Båstad, mitten av 1950-talet",
-        "crop": (0.0, 0.0, 1.0, 0.965),
+        "crop": (0.0, 0.08, 1.0, 0.64),
     },
     "1959-atp": {
         "file": "Tage Erlander, Olof Palme och Ingvar Carlsson på Studentafton i Lund.jpg",
@@ -173,7 +175,7 @@ MANUAL = {
     "1963-4veckor": {
         "file": "NMAx.0087186.jpg",
         "caption": "Tältcamping på en klippäng i Sverige 1957",
-        "crop": (0.166, 0.358, 0.791, 0.755),
+        "crop": (0.31, 0.455, 0.65, 0.626),
     },
     "1966-offentliga": {
         "file": "Agreement-between-TCO-and-SACO-352106734844.jpg",
@@ -189,7 +191,7 @@ MANUAL = {
     "1974-las-fml": {
         "file": "Premier Den Uyl (links) spreekt met premier Palme van Zweden op ambassade in Den, Bestanddeelnr 927-4474.jpg",
         "caption": "Statsminister Olof Palme i september 1974, året LAS trädde i kraft",
-        "crop": (0.42, 0.0, 0.92, 1.0),
+        "crop": (0.42, 0.14, 0.92, 0.52),
     },
     # Semesterårens bilder är illustrationer, inte dokumentation, och måste
     # skilja sig från varandra, annars ser tidslinjen ut att upprepa sig.
@@ -199,7 +201,7 @@ MANUAL = {
         "by": "Gunlög Enhörning, Örebro stadsarkiv, CC BY 4.0",
         "source": "https://digitaltmuseum.se/0210112512517",
         "caption": "Campingplatsen vid Gustavsvik i Örebro 1974",
-        "crop": (0.0, 0.2, 0.62, 0.93),
+        "crop": (0.05, 0.5, 0.45, 0.82),
     },
     # Commons enda bild dominerades av Grand Hôtel. Museets arkivpost daterar
     # fotot till maj 1980, alltså mitt i konflikten.
@@ -208,6 +210,7 @@ MANUAL = {
         "by": "Sven-Erik Gren, Dalarnas museum, CC BY 4.0",
         "source": "https://digitaltmuseum.se/0210114809710",
         "caption": "Strejkaffisch på grinden till Kvarnsvedens pappersbruk i Borlänge under storkonflikten i maj 1980",
+        "crop": (0.18, 0.29, 0.78, 0.78),
     },
     "1983-lontagarfonder": {
         "file": "Rudolf-Meidner-143458166346.jpg",
@@ -300,7 +303,7 @@ MANUAL = {
         "by": "Okänd fotograf, Örebro stadsarkiv, CC BY-SA",
         "source": "https://digitaltmuseum.se/0210114008152",
         "caption": "Henning Pettersson på cykelsemester, 1930-talet",
-        "crop": (0.0, 0.0, 1.0, 0.95),
+        "crop": (0.0, 0.0, 1.0, 0.75),
     },
     # Enligt fotografen är mannen i mitten skyddsombud.
     "1977-arbetsmiljolagen": {
@@ -324,12 +327,14 @@ MANUAL = {
         "by": "Johan Emanuel Thorin, Östergötlands museum, Public domain",
         "source": "https://digitaltmuseum.se/021016432222",
         "caption": "De boende på Källsäters fattighus i Vist socken i Östergötland, omkring 1910",
+        "crop": (0.0, 0.0, 1.0, 0.77),
     },
     "1944-tco": {
         "url": "https://ems.dimu.org/image/032sAYBViXQc?dimension=1200x1200",
         "by": "Arne Andersson, Bohusläns museum, Public domain",
         "source": "https://digitaltmuseum.se/011014309954",
         "caption": "Publiken på ett TCO-möte på Grand Hotell den 8 november 1947, tre år efter bildandet",
+        "crop": (0.0, 0.12, 0.95, 0.86),
     },
     "1955-sjukforsakring": {
         "url": "https://ems.dimu.org/image/022ykVMwE6hE?dimension=1200x1200",
@@ -350,6 +355,7 @@ MANUAL = {
         "by": "Örebro Kuriren, Örebro läns museum, Public domain",
         "source": "https://digitaltmuseum.se/021016181251",
         "caption": "Pappa med barnvagn i Örebro i augusti 1968, sex år före föräldraförsäkringen",
+        "crop": (0.0, 0.0, 1.0, 0.9),
     },
     # Datumstämpeln i negativets hörn beskärs bort.
     "1976-mbl": {
@@ -359,15 +365,17 @@ MANUAL = {
         "caption": "MBL-förhandling på gruvkontoret i Stråssa gruva i Västmanland, oktober 1980",
         "crop": (0.0, 0.08, 0.905, 0.97),
     },
+    # Bytt 2026-12-29 från ett porträtt av Carlsson taget 2009. Raden är läst mot
+    # namnlistan på filsidan: han är nummer 16 av 17 i främre raden.
     "1995-eu": {
-        "file": "Carlsson 2009.jpg",
-        "caption": "Ingvar Carlsson, statsminister när Sverige gick med i EU, här 2009",
-        "crop": (0.2, 0.0, 1.0, 0.6),
+        "file": "Madrid European Council.jpg",
+        "caption": "EU:s stats- och regeringschefer i Madrid i december 1995, Sveriges första år som medlem. Ingvar Carlsson är tvåa från höger i främre raden",
+        "crop": (0.0, 0.08, 1.0, 0.9),
     },
     "1997-industriavtalet": {
         "file": "Göran Johnsson January 2014.jpg",
         "caption": "Göran Johnsson, Metalls ordförande när Industriavtalet slöts, här 2014",
-        "crop": (0.0, 0.0, 1.0, 0.7),
+        "crop": (0.0, 0.18, 1.0, 0.62),
     },
     "2003-kommunalstrejken": {
         "file": "Ylva Thörn 2015 002.jpg",
@@ -382,7 +390,7 @@ MANUAL = {
     "2022-nya-las": {
         "file": "Eva Nordmark in 2019.jpg",
         "caption": "Eva Nordmark, arbetsmarknadsminister när nya LAS beslutades, här 2019",
-        "crop": (0.0, 0.0, 1.0, 0.63),
+        "crop": (0.0, 0.125, 1.0, 0.53),
     },
 }
 

@@ -2,7 +2,7 @@
 schemaVersion: 1
 status: active
 currentGoal: "Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 70 med bild, alla med källa."
-nextAction: "Patrik tittar på de elva bilderna från 2026-12-23 (var och en går att backa i MANUAL) och säger ja eller nej till batchen 2026-09-08."
+nextAction: "Bildfrågan är avgjord 2026-12-29 och väntar inte på Patrik. En agent kan söka fri bild till de sju händelser som saknar en, skälen står i NO_AUTO_IMAGE."
 blockers: []
 reviewedAt: 2026-12-29
 ---
@@ -11,6 +11,13 @@ reviewedAt: 2026-12-29
 **2026-11-02:** kontaktadressen är nu `kontakt@buildapp.se` (förut `kontakt@orgutveckling.se`). Integritetstexten version 1.2.
 
 # Handoff: tidslinje
+
+## 2026-12-29: Patriks svar om bilderna, grenen `svar/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229q`)
+
+Klar. Patrik svarade "välj själv, gör så att det blir bäst" på frågan om
+ändringarna från 2026-09-08 och de elva bilderna från 2026-12-23. Beslut:
+allt ligger kvar, elva bilder är beskurna om och `1995-eu` har en ny bild.
+Skäl och bild för bild under "Patriks svar 2026-12-29" i BACKLOG.
 
 ## 2026-12-29: granskning av arbetsåret, grenen `forska6-prov/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229ir`)
 
@@ -788,8 +795,8 @@ Arkitektur och konventioner står i `CONTEXT.md`, arbetslistan i `BACKLOG.md`.
 
 ## Resume here
 
-Vänta på Patriks ja eller nej till batchen 2026-09-08 (se "Val tagna åt Patrik"
-överst). Sedan: bild till de tolv spärrade händelserna, en i taget, samma metod som
+Batchen 2026-09-08 är avgjord 2026-12-29 och ligger kvar. Nästa: bild till de sju
+händelser som saknar en (`NO_AUTO_IMAGE`), en i taget, samma metod som
 2026-09-08: leta på Commons och Digitalt museum, öppna bilden och titta,
 kontrollera licensen på källsidan, lägg posten i `MANUAL` (med `url`, `by` och
 `source` om den inte ligger på Commons), ta bort id:t ur `NO_AUTO_IMAGE` och

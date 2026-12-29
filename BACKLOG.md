@@ -389,3 +389,15 @@ Byggt efter en jämförelse med Our World in Data, 4dayweek.io, University of Wa
 - [ ] `[P3]` `needs-triage` Karta över var strejker och bildanden skedde. Kräver en belagd plats per händelse, och många lagar har ingen.
 
 Tre andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" och kort text eller antal år fel i spelets svar (Födelseår 2026-12-29) samt strejkdagar per år (Rita kurvan 2026-12-29).
+
+## Patriks svar 2026-12-29
+
+Frågan: får ändringarna från 2026-09-08 ligga kvar, och de elva bilderna från 2026-12-23? Svar: "välj själv? gör så att det blir bäst". Alla 70 bilder sedda så som rutan visar dem (Playwright, Chromium, 393x852 och 1280x720).
+
+- [x] Texterna, de 13 händelserna och poddlänkarna från 2026-09-08 ligger kvar: varje uppgift har källa i posten, och de tveksamma rättades 2026-12-23.
+- [x] `[P2]` Rutan visar en bild ungefär dubbelt så bred som hög, så höga bilder tappade topp och botten. Sju är beskurna så att ansiktet syns: `1913-pensionsforsakring` (kvinnan i dörren saknade huvud), `1951-3veckor` (en badgäst utan huvud), `1974-las-fml`, `1938-semesterlagen`, `1974-foraldraforsakring`, `1997-industriavtalet` och `2022-nya-las`.
+- [x] `[P3]` Fyra är beskurna närmare motivet: `1963-4veckor` (tältet var en prick), `1978-5veckor` (tältet låg utanför miniatyren), `1980-storlockout` (nu går "STREJK" att läsa) och `1944-tco` (publiken i stället för tomma stolar).
+- [x] `[P2]` `1995-eu` bytt: EU:s stats- och regeringschefer i Madrid i december 1995, Sveriges första år som medlem, i stället för Ingvar Carlsson på ett möte 2009. CC BY 4.0, licens och namnlista lästa på Commons.
+- [x] Övriga bilder i de två omgångarna ligger kvar oförändrade.
+- [x] Provat och förkastat: att flytta utsnittet uppåt för alla bilder på en gång. Det räddade porträtten men förstörde bland annat `1898-lo`, `1900-barnsbord` och `1902-storstrejken`.
+- [ ] `[P3]` Porträtt där rutan fortfarande skär av hår eller haka: `1906-december`, `1889-sap`, `1889-traarbetare`, `1932-sap-makten`, `1983-lontagarfonder` och `2007-ava`. Beskär dem i `MANUAL`, eller låt rutan visa höga bilder hela. Wikimedia svarade 429 på små originalfiler 2026-12-29, så `1951-3veckor` och `1997-industriavtalet` gjordes ur 960 px-versionen med samma beskärning.

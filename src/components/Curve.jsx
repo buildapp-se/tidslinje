@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import events from '../data/events.json'
 import {
   EMPTY, FIRST, GIVEN_UNTIL, KNOTS, LAST, MARKS, SEGMENTS, SOURCES,
@@ -7,6 +7,7 @@ import {
 import { parseBorn } from '../born'
 import { kept, keep, back } from '../keep'
 import { useReading } from '../reading'
+import { useChartSize } from '../chartSize'
 import Modal from './Modal'
 
 const YEARS = [1900, 1920, 1940, 1960, 1980, 2000, 2024]
@@ -48,24 +49,9 @@ export default function Curve() {
     if (!drawing) keep({ curve: { guess, revealed } })
   }, [guess, revealed, drawing])
 
-  // Ritytan mäts, så att text och linjer har samma storlek på telefon och
-  // dator. Höjden följer skärmen: ritytan går inte att rulla sidan från, och
-  // får därför inte fylla en låg skärm. rem följer webbläsarens textstorlek.
-  const [{ w, h, rem }, setSize] = useState({ w: 360, h: 300, rem: 1 })
-  useLayoutEffect(() => {
-    const measure = () => {
-      const width = chart.current.clientWidth
-      setSize({
-        w: width,
-        h: Math.round(Math.max(200, Math.min(width < 500 ? 300 : 380, innerHeight * 0.7))),
-        rem: parseFloat(getComputedStyle(document.documentElement).fontSize) / 16,
-      })
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(chart.current)
-    return () => observer.disconnect()
-  }, [])
+  // Höjden följer skärmen: ritytan går inte att rulla sidan från, och får
+  // därför inte fylla en låg skärm.
+  const { w, h, rem } = useChartSize(chart, (width) => Math.max(200, Math.min(width < 500 ? 300 : 380, innerHeight * 0.7)))
 
   const left = 42 * rem
   const right = w - 18 * rem

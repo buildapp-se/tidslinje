@@ -12,6 +12,19 @@ reviewedAt: 2026-12-29
 
 # Handoff: tidslinje
 
+## 2026-12-29: arbetsåret, grenen `forska6/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229i`)
+
+Klar. En tredje aktivitet i sidhuvudet: arbetsåret som 52 staplar, nio steg från
+omkring 1915 till 1978, och besökarens eget år ovanpå. Detaljer under
+"Arbetsåret 2026-12-29" i BACKLOG, reglerna i CONTEXT. Inte provad på riktig
+telefon, projektor eller skärmläsare.
+
+**Val tagna åt Patrik:** (1) knapptexten "Jämför: ditt arbetsår och 1915 års", och
+tre knappar under varandra på telefon. (2) "Fyll i ditt eget år, eller det ni vill
+ha." bjuder in till samtal om kortare arbetstid. (3) Skillnaden mot 1915 avrundas
+till tiotal, eftersom källan säger "omkring". (4) Reglaget och de egna talen
+försvinner vid omladdning.
+
 ## 2026-12-29: granskning av rita kurvan, grenen `forska4-prov/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229gr`)
 
 Klar. Använt i Chromium och WebKit vid 393 och 1280 px, hela diffen läst (inget

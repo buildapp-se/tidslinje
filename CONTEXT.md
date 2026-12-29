@@ -54,8 +54,17 @@ en artikel.
   ritas med glapp, aldrig ihop. I rapportens PDF-text glider kolumn 4 mot åren
   1978 till 2000: läs den på sidbilden. Före svaret får varken tabellen eller
   värden efter 1920 stå i sidan (`test_components.js`). `App.jsx` öppnar den som
-  spelet (`history.state.curve`), och `src/reading.js` delas av båda: händelsens
+  spelet (`history.state.curve`), och `src/reading.js` delas av alla tre vyerna: händelsens
   ruta som ett steg i historiken.
+- `src/worktime.js` och `src/components/Worktime.jsx` är "Arbetsåret": ett helt
+  arbetsår som 52 staplar, i nio steg från omkring 1915 till 1978 (`STEPS`), och
+  besökarens egna timmar och semesterdagar ovanpå. Stegen är lästa i SOU 2001:91;
+  årssumman räknas alltid ut, timmar gånger 52 minus semesterveckorna. Källan säger
+  "omkring 57 timmar i mitten på 1910-talet", så det steget (`approx`) visas alltid
+  med "omkring" och avrundat till tiotal. Reglaget och de egna talen sparas med
+  flit inte i `keep.js`: då stämmer `integritet.html` utan ny version. Vyn ligger
+  i historiken som de andra (`history.state.worktime`). `src/chartSize.js` mäter
+  diagramytan åt den och åt kurvan.
 - `src/keep.js` håller sökord, område, födelseår, spelomgång och ritad kurva i `history.state`, så att de
   överlever ett besök i spelet eller tidslinjen och en omladdning. Varje
   historiksteg bär en kopia och minnet är facit.
@@ -90,6 +99,7 @@ graph LR
     TL[Timeline]
     GAME[Lägg kortet rätt]
     CURVE[Rita kurvan]
+    WORK[Arbetsåret]
     IMG[public/images]
   end
 
@@ -104,6 +114,7 @@ graph LR
   APP --> TL
   APP --> GAME
   APP --> CURVE
+  APP --> WORK
   TL --> LINKS
 ```
 
@@ -261,16 +272,17 @@ Driftsättning är två separata steg, och `git push` är inte ett av dem:
    (`scripts/prerender.js`) och pushar `dist/` till grenen `gh-pages`, som är
    den GitHub Pages faktiskt serverar.
 
-`npm test` kör nio kontroller: `node scripts/test_search.js` för sökningen,
+`npm test` kör tio kontroller: `node scripts/test_search.js` för sökningen,
 `node scripts/test_game.js` för spelets regler, `node scripts/test_schema.js`
 för schemat, `node scripts/test_link.js` för direktlänkarna,
 `node scripts/test_born.js` för födelseåret,
 `node scripts/test_curve.js` för kurvans siffror och poäng,
+`node scripts/test_worktime.js` för arbetsårets steg, summor och jämförelse,
 `node scripts/test_prerender.js` för händelsesidorna,
 `node scripts/test_components.js` för rutan, kortet, spelets tryck och
 tidslinjens historik (JSX läst via Vite, ingen webbläsare) och
 `python scripts/test_helpers.py` för datafilen och skripten. Inget
-testramverk är installerat, och behövs inte för nio filer med `assert`.
+testramverk är installerat, och behövs inte för tio filer med `assert`.
 
 `npm run check:links` (`scripts/check_links.py`) provar alla länkar och
 bildkällor i `events.json` mot nätet och står därför utanför `npm test`. Den

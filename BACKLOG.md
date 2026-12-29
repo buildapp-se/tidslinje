@@ -375,3 +375,14 @@ Byggt efter en jämförelse med Flourish, They Draw It, Wikitrivia, Tiki-Toki oc
 - [ ] `[P3]` `needs-triage` Strejkdagar per år som diagram, med topparna 1909, 1945 och 1980. Kräver en kontrollerad serie före 1965: bara Medlingsinstitutets tabell från 1965 är hittad.
 
 Tre andra förslag ur jämförelsen står redan under "Födelseår 2026-12-29" som `needs-triage`: knappen "Visa i tidslinjen", den korta texten i spelets svar och antal år fel. Gemensamt spel, daglig omgång och liv har Patrik svarat nej på.
+
+## Arbetsåret 2026-12-29
+
+Byggt efter en jämförelse med Our World in Data, 4dayweek.io, University of Washingtons kartor, TimelineJS3, Wikitrivia och Marxists.org. Playwright mot `vite preview --mode gh`: Chromium och WebKit (Playwright) vid 393x852 och 1280x720. Skripten ligger utanför repot. Riktig telefon, projektor och skärmläsare inte provade.
+
+- [x] `[P2]` Knappen "Jämför: ditt arbetsår och 1915 års" öppnar "Arbetsåret" (`src/worktime.js`, `src/components/Worktime.jsx`). Mätt i båda motorerna och bredderna: nio steg med "Nästa" och med piltangenter utan att reglaget flyttar sig, 38,25 timmar och 30 dagar ger 1 760, 72 timmar höjer skalan till 80, fel visas först när fältet lämnas, ruta och bakåt med fokus tillbaka, omladdning håller vyn öppen, dubbelklick ger ett historiksteg, rubrik, diagram och reglage syns utan rullning, sökfältet ligger kvar på första skärmen (slutar 364 av 852 px). Spel, kurva, födelseår, sökning och direktlänk som förut. axe 0 fel i fyra lägen (Chromium). I Chromium dessutom: 200 % text vid 390 px, tvingade färger, reducerad rörelse, 375x553 och 844x390, ingen vågrät rullning. Kontroller i `scripts/test_worktime.js` och `scripts/test_components.js`.
+- [x] Varje steg läst i SOU 2001:91 (tabellen i kapitel 2 och avsnitt 2.1) och 25 dagar i semesterlagen 4 §, 2026-12-29.
+- [ ] `[P2]` `needs-triage` Visa en händelse i taget i helskärm, för projektor. Ligger nära bläddringen mellan händelser som Patrik sagt nej till, så fråga honom först.
+- [ ] `[P3]` `needs-triage` Karta över var strejker och bildanden skedde. Kräver en belagd plats per händelse, och många lagar har ingen.
+
+Tre andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" och kort text eller antal år fel i spelets svar (Födelseår 2026-12-29) samt strejkdagar per år (Rita kurvan 2026-12-29).

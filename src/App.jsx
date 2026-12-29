@@ -3,17 +3,19 @@ import { kept, keep, back } from './keep'
 import Timeline from './components/Timeline'
 import Game from './components/Game'
 import Curve from './components/Curve'
+import Worktime from './components/Worktime'
 import Logo from './components/Logo'
 
 // Vyerna utöver tidslinjen. Id är nyckeln i history.state.
 const VIEWS = [
   { id: 'game', View: Game, label: () => (kept.round?.game.results.length ? 'Tillbaka till spelet' : 'Spela: lägg korten i ordning') },
   { id: 'curve', View: Curve, label: () => 'Rita: hur många var med i facket?' },
+  { id: 'worktime', View: Worktime, label: () => 'Jämför: ditt arbetsår och 1915 års' },
 ]
 const viewNow = () => VIEWS.find((v) => history.state?.[v.id])
 
 export default function App() {
-  // Spelet och kurvan är egna steg i historiken men syns inte i adressen:
+  // Vyerna är egna steg i historiken men syns inte i adressen:
   // bakåtknappen stänger dem, och en delad länk visar tidslinjen.
   const [view, setView] = useState(viewNow)
   const buttons = useRef({})
@@ -41,7 +43,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cream">
-      {/* I spelet och kurvan krymper luften runt rubriken, så att innehållet
+      {/* I de andra vyerna krymper luften runt rubriken, så att innehållet
           syns direkt på en mobilskärm. */}
       <header className={`px-4 text-center ${view ? 'pt-6 pb-2 sm:py-10' : 'pt-10 pb-6 sm:pb-10'}`}>
         {/* Loggan är sidans namn och därför dess h1: utan den saknade sidan

@@ -3,7 +3,7 @@ import events from './data/events.json'
 
 const readingNow = () => events.find((e) => e.id === history.state?.reading) ?? null
 
-// Händelsen som läses i rutan inne i spelet eller kurvan, om någon. Rutan är ett
+// Händelsen som läses i rutan inne i en annan vy än tidslinjen, om någon. Rutan är ett
 // steg i historiken, så att bakåtknappen stänger den och inte hela vyn.
 export function useReading() {
   const [reading, setReading] = useState(readingNow)

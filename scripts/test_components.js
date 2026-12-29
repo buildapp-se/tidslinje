@@ -217,6 +217,17 @@ try {
   }))
   assert.equal(slider.props['aria-valuetext'], '50 procent', 'ett tryck på reglagets utgångsläge räknas')
 
+  // Arbetsåret: öppnar på det första steget, som är ungefärligt, med källor och tabell.
+  const { default: Worktime } = await vite.ssrLoadModule('/src/components/Worktime.jsx')
+  const { SOURCES: hourSources, STEPS } = await vite.ssrLoadModule('/src/worktime.js')
+  const opened = renderToStaticMarkup(createElement(Worktime))
+  assert.equal(opened.split('data-week=').length - 1, 52)
+  assert.ok(opened.includes('aria-valuetext="omkring 1915: omkring 57 timmar i veckan'))
+  for (const { url } of hourSources) assert.ok(opened.includes(`href="${url}"`), url)
+  assert.equal(opened.split('<th scope="row"').length - 1, STEPS.length, 'tabellen har alla steg')
+  assert.ok(!opened.includes('2\u00a0964'), 'ett ungefärligt år visas inte som exakt')
+  assert.ok(opened.includes('ungefär 1\u00a0080 färre'))
+
   // Två snabba bakåt hade lämnat sajten.
   calls = []
   let arrived

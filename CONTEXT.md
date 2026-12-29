@@ -76,6 +76,9 @@ en artikel.
 - `src/keep.js` håller sökord, område, födelseår, spelomgång och ritad kurva i `history.state`, så att de
   överlever ett besök i spelet eller tidslinjen och en omladdning. Varje
   historiksteg bär en kopia och minnet är facit.
+  `keepPlace()` i samma fil sparar hur långt ner på sidan besökaren är
+  (`history.state.y`), eftersom webbläsarens egen återställning oftast kommer
+  innan React har ritat tidslinjen.
 - `scripts/prerender.js` körs sist i `npm run build:gh` och skriver en ren
   HTML-sida per händelse till `dist/h/{id}/index.html` samt `dist/sitemap.xml`,
   eftersom appen ritar all text med JavaScript och sökmotorer och

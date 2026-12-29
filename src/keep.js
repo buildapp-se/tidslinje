@@ -18,6 +18,34 @@ export function keep(part) {
   }
 }
 
+// Läget på sidan vid omladdning, eller när man kommer tillbaka från en annan sida.
+// Webbläsaren försöker själv, men oftast innan React har ritat tidslinjen, och då
+// hamnade besökaren överst. Med #id i adressen rullar Timeline till kortet i stället.
+// Sparas när rullningen stannat, inte i pagehide: Chromium kastar det som skrivs där vid
+// omladdning, och en telefon som slänger en flik i bakgrunden skickar ingen.
+export function keepPlace() {
+  if (!location.hash && history.state?.y) scrollTo(0, history.state.y)
+  let timer
+  const save = () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      try {
+        history.replaceState({ ...history.state, y: scrollY }, '')
+      } catch {
+        // Se keep(): platsen är inte värd ett fel.
+      }
+    }, 300)
+  }
+  addEventListener('scroll', save)
+  // Öppnades en ruta inom 300 ms hamnade platsen i rutans steg, inte i det man kommer tillbaka till.
+  addEventListener('popstate', save)
+  return () => {
+    clearTimeout(timer)
+    removeEventListener('scroll', save)
+    removeEventListener('popstate', save)
+  }
+}
+
 // Ett steg bakåt, högst ett åt gången: back() är asynkront, och ett andra anrop
 // innan popstate kommit hade lämnat sajten.
 let backing = false

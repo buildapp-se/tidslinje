@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { kept, keep, back } from './keep'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { kept, keep, keepPlace, back } from './keep'
 import Timeline from './components/Timeline'
 import Game from './components/Game'
 import Curve from './components/Curve'
@@ -20,6 +20,8 @@ export default function App() {
   const [view, setView] = useState(viewNow)
   const buttons = useRef({})
   const lastView = useRef(view)
+
+  useLayoutEffect(keepPlace, [])
 
   useEffect(() => {
     const sync = () => {

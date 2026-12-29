@@ -169,6 +169,28 @@ try {
   assert.deepEqual(history.state, { game: true, kept: { query: 'strejk 1909', country: 'sverige' } }, 'steget behåller vad det är')
   assert.equal(render(Timeline).find((n) => n.type === 'input').props.value, 'strejk 1909')
 
+  // Platsen på sidan sparas när rullningen stannat och kommer tillbaka vid omladdning.
+  const { keepPlace } = await vite.ssrLoadModule('/src/keep.js')
+  const moved = {}
+  const jumps = []
+  globalThis.addEventListener = (type, fn) => { moved[type] = fn }
+  globalThis.scrollTo = (_, y) => jumps.push(y)
+  globalThis.scrollY = 14708
+  history.state = { game: true }
+  keepPlace()
+  assert.deepEqual(jumps, [], 'ett första besök rullar inte')
+  for (const type of ['scroll', 'popstate']) {
+    history.state = { game: true }
+    moved[type]?.()
+    await new Promise((done) => setTimeout(done, 400))
+    assert.deepEqual(history.state, { game: true, y: 14708 }, type)
+  }
+  keepPlace()
+  location.hash = '#1898-lo'
+  keepPlace()
+  location.hash = ''
+  assert.deepEqual(jumps, [14708], 'omladdning rullar tillbaka, men inte förbi en direktlänk')
+
   // Födelseåret följer med på samma sätt, och märket står en gång, på rätt plats.
   const { default: Born } = await vite.ssrLoadModule('/src/components/Born.jsx')
   keep({ query: '', country: 'alla', born: '1975' })

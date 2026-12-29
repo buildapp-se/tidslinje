@@ -399,6 +399,11 @@ Byggt efter en jämförelse med Tiki-Toki, TimelineJS, Marxists.org, National Ir
 - [x] Skilt från förslaget: bildtexten får tre rader i stället för två, eftersom två kapade fotografens namn på flera kort vid 393 px, och gruppfotot på `1995-eu` visas helt, eftersom beskärningen skar av personen längst ut och bildtexten räknar från kanten. Fortfarande kapade: `1919-rostratt` (båda bredderna), `1932-sap-makten` och `1995-eu` (393 px). Hela krediten står i rutan.
 - [ ] `[P3]` `needs-triage` Smakfråga till Patrik: är de stora bilderna värda en 59 % längre sida på mobil, och är det rätt 35 händelser? Att ändra `size` på en händelse flyttar den, men `large` kräver en fil i `public/images/cards/`.
 
+- [x] `[P2]` (granskning samma dag, kontroll i `test_components.js` som föll före) Omladdning mitt i tidslinjen hamnade oftast överst: 19 av 24 försök i Chromium och WebKit vid 393 och 1280 px, både före och efter de stora bilderna, men sidan är nu 24 000 px lång på mobil. Efter: samma plats i 24 av 24, även efter ett besök på integritetssidan. Integritetstexten version 1.7 nämner platsen på sidan; Patrik bör läsa stycket "Cookies och lagring på din enhet".
+- [x] Granskat utan fel, Chromium och WebKit vid 393x852 och 1280x800: 35 stora bilder, 0 trasiga, inga externa anrop, 0 konsolfel; ruta, bakåt, Escape, tangentbord, omladdning med öppen ruta, sökning med skräptecken, områdesfilter, sparat läge från före ändringen och bild som inte laddas. Ingen vågrät rullning vid 320, 768 och 844 px. axe 0 fel (Chromium, 393 px). Diffen rör inga beroenden, skript, CSP eller CI.
+- [ ] `[P3]` Vid 768 px bredd blir texten i några stora kort högre än bilden, och bilden får då grå fält över och under (`1977-arbetsmiljolagen`: 29 px på var sida).
+- [ ] `[P3]` Krediten på `1919-rostratt` syns nu direkt på kortet, tre rader engelsk licenstext som kapas mitt i. Samma punkt som "Tre bildkrediter" i Språk- och inställningspass 2026-11-25: Patrik godkänner en kortare text.
+
 De fyra andra förslagen ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" (nu mer värd, sidan är längre) och kort text eller antal år fel i spelets svar (Födelseår 2026-12-29), strejkdagar per år (Rita kurvan 2026-12-29) och en händelse i taget i helskärm (Arbetsåret 2026-12-29).
 
 ## Patriks svar 2026-12-29

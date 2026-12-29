@@ -12,6 +12,13 @@ reviewedAt: 2026-12-29
 
 # Handoff: tidslinje
 
+## 2026-12-29: granskning av stora bilder, grenen `forska9-prov/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229kr`)
+
+Klar. Använt i Chromium och WebKit, hela diffen läst (inget ovidkommande i den).
+Ett äldre fel rättat, som den längre sidan gjorde värre: omladdning hamnade
+oftast överst. Se "Stora bilder 2026-12-29" i BACKLOG. Inte provad på riktig
+telefon. Öppet åt Patrik: krediten på `1919-rostratt` och integritetstexten 1.7.
+
 ## 2026-12-29: stora bilder i tidslinjen, grenen `forska9/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229k`)
 
 Klar. De 35 händelserna med `size: large` och bild visar den stort direkt i

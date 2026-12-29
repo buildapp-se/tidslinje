@@ -1,11 +1,12 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { FIRST_BORN, MILESTONES, lastBorn, parseBorn, relation } from '../born'
 
 export default function Born({ value, onChange, events, onOpen }) {
   const field = useRef(null)
   const born = parseBorn(value, events)
-  // Först vid fyra tecken: ett halvskrivet år är inget fel.
-  const invalid = born === null && value.trim().length === 4
+  // Ett halvskrivet år är inget fel förrän besökaren lämnar fältet (eller trycker Enter).
+  const [left, setLeft] = useState(true)
+  const invalid = born === null && value.trim() !== '' && (left || value.trim().length === 4)
 
   return (
     <div className="mb-10">
@@ -19,7 +20,11 @@ export default function Born({ value, onChange, events, onOpen }) {
           maxLength={4}
           autoComplete="off"
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => {
+            setLeft(false)
+            onChange(e.target.value)
+          }}
+          onBlur={() => setLeft(true)}
           enterKeyHint="done"
           onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
           placeholder="t.ex. 1975"

@@ -12,6 +12,13 @@ reviewedAt: 2026-12-29
 
 # Handoff: tidslinje
 
+## 2026-12-29: granskning av födelseåret, grenen `forska2-prov/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229er`)
+
+Klar. Använt i Chromium och WebKit vid 393 och 1280 px och hela diffen läst:
+inget ovidkommande i den. Ett fel rättat: ett halvskrivet år gav inget svar.
+Öppet åt Patrik: om panelen ska få en knapp ner till märket, se "Födelseår
+2026-12-29" i BACKLOG.
+
 ## 2026-12-29: födelseår i tidslinjen, grenen `forska2/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229e`)
 
 Klar. Skriver besökaren sitt födelseår visar tidslinjen vad som hände före och

@@ -155,6 +155,10 @@ try {
   const { default: Born } = await vite.ssrLoadModule('/src/components/Born.jsx')
   keep({ query: '', country: 'alla', born: '1975' })
   assert.equal(render(Timeline).find((n) => n.type === Born).props.value, '1975')
+  // Ett halvskrivet år i ett lämnat fält ska få svar, inte tystnad.
+  const field = (value) => renderToStaticMarkup(createElement(Born, { value, events, onChange() {}, onOpen() {} }))
+  for (const text of ['75', '197', ' 197']) assert.ok(field(text).includes('Skriv ett år mellan'), `"${text}" ger felmeddelandet`)
+  for (const text of ['', '  ', '1975']) assert.ok(!field(text).includes('Skriv ett år mellan'), `"${text}" ger inget felmeddelande`)
   const marks = () => [...renderToStaticMarkup(createElement(Timeline)).matchAll(/här föds du|<button id="([^"]+)"/g)].map((m) => m[1] ?? 'märke')
   const at = marks()
   assert.equal(at.filter((m) => m === 'märke').length, 1)

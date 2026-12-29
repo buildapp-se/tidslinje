@@ -47,6 +47,9 @@ for ev in events:
             f"bildnamn måste följa id: {ev['id']} har {ev['image']}"
         # Korten visar miniatyren, saknas den blir kortet utan bild i produktion.
         assert (Path(__file__).parent.parent / "public/images/thumbs" / f"{ev['id']}.webp").exists(),             f"miniatyr saknas, kör download-images.py: {ev['id']}"
+        if ev["size"] == "large":
+            assert (Path(__file__).parent.parent / "public/images/cards" / f"{ev['id']}.webp").exists(), \
+                f"stor kortbild saknas, kör download-images.py: {ev['id']}"
     credit = ev.get("imageCredit")
     if credit:
         assert credit.get("by") and credit.get("source"), \
@@ -59,7 +62,7 @@ for ev in events:
 import contextlib, io, tempfile
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
-    dl.EVENTS, dl.IMAGES_DIR, dl.THUMBS_DIR = tmp / "events.json", tmp, tmp / "thumbs"
+    dl.EVENTS, dl.IMAGES_DIR, dl.THUMBS_DIR, dl.CARDS_DIR = tmp / "events.json", tmp, tmp / "thumbs", tmp / "cards"
     fetched, blocked = "1928-kollektivavtalslagen", "1968-komvux"
     for eid in (fetched, blocked):
         dl.Image.new("RGB", (10, 10)).save(tmp / f"{eid}.webp", "WEBP")
@@ -87,7 +90,7 @@ dl.Image.new("RGB", (10, 10)).save(png, "PNG")
 def run(events, on_get):
     """Kör main() i en egen mapp och ger tillbaka events.json efteråt."""
     with tempfile.TemporaryDirectory() as tmp:
-        dl.EVENTS, dl.IMAGES_DIR, dl.THUMBS_DIR = Path(tmp) / "events.json", Path(tmp), Path(tmp) / "thumbs"
+        dl.EVENTS, dl.IMAGES_DIR, dl.THUMBS_DIR, dl.CARDS_DIR = Path(tmp) / "events.json", Path(tmp), Path(tmp) / "thumbs", Path(tmp) / "cards"
         dl.EVENTS.write_text(json.dumps(events), "utf-8")
         dl.requests.get, dl.time.sleep = on_get, lambda s: None
         with contextlib.redirect_stdout(io.StringIO()):
@@ -130,6 +133,34 @@ for reply in (Reply(b"<html>"), Reply(data={"error": {}}), Reply(data=half)):
     dl.requests.get = lambda url, **k: reply
     with contextlib.redirect_stdout(io.StringIO()):
         assert dl.commons_credit("https://x.se/a.jpg") is None, "kredit utan belagd licens"
+
+# Kortbilden: breda bilder blir 8:5, höga behålls hela, ingen förstoras.
+with tempfile.TemporaryDirectory() as tmp:
+    dl.CARDS_DIR = Path(tmp) / "cards"
+    for size, want in {(800, 400): (640, 400), (800, 600): (640, 400), (400, 300): (400, 250),
+                       (500, 800): (250, 400), (100, 120): (100, 120)}.items():
+        src = Path(tmp) / f"{size[0]}x{size[1]}.webp"
+        dl.Image.new("RGB", size).save(src, "WEBP")
+        dl.save_card(src)
+        with dl.Image.open(dl.CARDS_DIR / src.name) as img:
+            assert img.size == want, f"kortbild av {size} blev {img.size}, väntat {want}"
+
+    dl.Image.new("RGB", (800, 440)).save(Path(tmp) / "1995-eu.webp", "WEBP")
+    dl.save_card(Path(tmp) / "1995-eu.webp")
+    with dl.Image.open(dl.CARDS_DIR / "1995-eu.webp") as img:
+        assert img.size == (640, 352), "gruppfotot ska visas helt"
+
+# En händelse med size large får sin kortbild när skriptet körs, andra inte.
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    dl.EVENTS, dl.IMAGES_DIR, dl.THUMBS_DIR, dl.CARDS_DIR = tmp / "events.json", tmp, tmp / "thumbs", tmp / "cards"
+    done = [{"id": size, "size": size, "image": f"images/{size}.webp", "imageCredit": {"by": "A", "source": "s"}} for size in ("large", "medium")]
+    for ev in done:
+        dl.Image.new("RGB", (10, 10)).save(tmp / f"{ev['id']}.webp", "WEBP")
+    dl.EVENTS.write_text(json.dumps(done), "utf-8")
+    with contextlib.redirect_stdout(io.StringIO()):
+        dl.main()
+    assert [p.name for p in dl.CARDS_DIR.iterdir()] == ["large.webp"]
 
 # Går skrivningen sönder halvvägs är den gamla filen hel.
 with tempfile.TemporaryDirectory() as tmp:

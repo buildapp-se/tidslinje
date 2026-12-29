@@ -18,6 +18,18 @@ export function thumbSrc(path) {
   return imgSrc(path?.startsWith('images/') ? path.replace('images/', 'images/thumbs/') : path)
 }
 
+// Stora bilden (högst 640x400) på korten för de viktigaste händelserna.
+// Skapas av save_card() i scripts/download-images.py.
+export function cardSrc(path) {
+  return imgSrc(path?.startsWith('images/') ? path.replace('images/', 'images/cards/') : path)
+}
+
+// Visas händelsen med stor bild? Kortet och epokens layout måste vara överens.
+// Vid sökning är alla kort små, så att träffarna går att överblicka.
+export function isLandmark(event, query = '') {
+  return event.size === 'large' && Boolean(event.image) && !query.trim()
+}
+
 // Ikon per länktyp. Storleken skickas in eftersom kortet vill ha mindre
 // ikoner än modalen, allt annat är gemensamt.
 const ICON = { wiki: WikiIcon, podcast: PodcastIcon, video: VideoIcon }

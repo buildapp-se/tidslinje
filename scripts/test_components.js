@@ -48,8 +48,26 @@ try {
   const card = (event, query) => renderToStaticMarkup(createElement(EventCard, { event, query }))
   for (const event of events) {
     assert.ok(!card(event, 'lagen').includes('line-clamp'), `${event.id}: kapad text vid sökning`)
-    assert.equal(card(event, ' ').includes('line-clamp-2'), event.size !== 'small', event.id)
+    assert.equal(card(event, ' ').includes('line-clamp-'), event.size !== 'small', event.id)
   }
+
+  // De viktigaste händelserna har stor bild med synlig bildtext, men inte vid
+  // sökning och aldrig på de mindre korten.
+  const { isLandmark } = await vite.ssrLoadModule('/src/shared.jsx')
+  for (const event of events) {
+    const big = event.size === 'large' && Boolean(event.image)
+    assert.equal(isLandmark(event, ' '), big, event.id)
+    assert.equal(card(event, '').includes('images/cards/'), big, `${event.id}: stor bild`)
+    assert.ok(!card(event, 'lagen').includes('images/cards/'), `${event.id}: stor bild vid sökning`)
+    if (big) assert.ok(card(event, 'lagen').includes('images/thumbs/'), `${event.id}: miniatyr vid sökning`)
+  }
+  assert.ok(card(events.find((e) => e.id === '1931-adalen'), '').includes('>Demonstrationståg med fackliga fanor på väg genom Ådalen. Sten Sjöberg/IBL, Public domain<'))
+  const { default: EpochGroup } = await vite.ssrLoadModule('/src/components/EpochGroup.jsx')
+  const layout = (query) => [...renderToStaticMarkup(createElement(EpochGroup, {
+    epoch: {}, query, born: null, events: ['medium', 'large', 'medium', 'large', 'large', 'small'].map((size, i) => ({ id: `e${i}`, year: 1900 + i, title: 't', short: 's', size, image: 'images/a.webp' })),
+  })).matchAll(/col-start-2 row-start-1 pl-3 [^"]*?md:col-(start-1 md:col-span-3|start-1|start-3)/g)].map((m) => ({ 'start-1': 'vänster', 'start-3': 'höger' })[m[1]] ?? 'hel')
+  assert.deepEqual(layout(''), ['vänster', 'hel', 'höger', 'hel', 'hel', 'vänster'], 'kort med stor bild räknas inte i vänster/höger')
+  assert.deepEqual(layout('t'), ['vänster', 'höger', 'vänster', 'höger', 'vänster', 'höger'])
 
   // Födelseåret: åldern står på korten från födelseåret och framåt.
   const bornCard = (id, born) => renderToStaticMarkup(createElement(EventCard, { event: events.find((e) => e.id === id), born }))

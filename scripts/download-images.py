@@ -802,6 +802,31 @@ def save_thumb(src, size=128):
     write_whole(out, lambda tmp: thumb.save(tmp, "WEBP", quality=80))
 
 
+CARDS_DIR = IMAGES_DIR / "cards"
+
+# Breda bilder som ändå visas hela: ett gruppfoto där beskärningen skar av den
+# yttersta personen, och bildtexten räknar från kanten.
+WHOLE_CARD = {"1995-eu"}
+
+def save_card(src, box=(640, 400)):
+    """Stora bilden på kortet för en händelse med size large (cardSrc i shared.jsx).
+    Porträtt och andra höga bilder behålls hela, annars kapas hakor och pannor;
+    övriga beskärs på mitten till 8:5. Förstoras aldrig."""
+    CARDS_DIR.mkdir(exist_ok=True)
+    out = CARDS_DIR / src.name
+    if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+        return
+    with Image.open(src) as img:
+        w, h = img.size
+        if w / h >= 1.2 and src.stem not in WHOLE_CARD:
+            scale = min(1, w / box[0], h / box[1])
+            box = (round(box[0] * scale), round(box[1] * scale))
+            card = ImageOps.fit(img, box, Image.LANCZOS)
+        else:
+            card = img.copy()
+            card.thumbnail(box, Image.LANCZOS)
+    write_whole(out, lambda tmp: card.save(tmp, "WEBP", quality=78))
+
 def main():
     with open(EVENTS, encoding="utf-8") as f:
         events = json.load(f)
@@ -824,6 +849,8 @@ def main():
         # om med kredit, annars publicerades den utan upphovsman.
         if out.exists() and ev.get("image") and ev.get("imageCredit"):
             save_thumb(out)
+            if ev.get("size") == "large":
+                save_card(out)
             print(f"{eid}  ->  redan klar")
             skip += 1
             continue
@@ -855,6 +882,8 @@ def main():
             continue
 
         save_thumb(out)
+        if ev.get("size") == "large":
+            save_card(out)
         if not save_event(eid, image=f"images/{eid}.webp", imageCredit=credit):
             print("    händelsen finns inte längre i events.json")
             fail += 1

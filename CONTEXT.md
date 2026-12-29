@@ -14,6 +14,14 @@ en artikel.
   tre epoker.
 - Fyra komponenter: `Timeline` hämtar och sorterar, `EventCard` visar kortet i tre
   storlekar, `Modal` visar lång text och stor bild, `EpochGroup` grupperar per epok.
+- Händelser med `size: large` och bild visas med stor bild och synlig bildtext:
+  över hela bredden från 768 px, överst i kortet på mobil. Regeln är
+  `isLandmark()` i `src/shared.jsx`, som `EventCard` och `EpochGroup` delar. Med
+  sökord blir de vanliga små kort, så att träffarna går att överblicka.
+  Bilden kommer från `public/images/cards/` (`cardSrc()`), gjord av `save_card()`
+  i `scripts/download-images.py`: högst 640x400, breda bilder beskärs till 8:5,
+  höga och de i `WHOLE_CARD` behålls hela. `test_helpers.py` fäller en stor
+  händelse utan kortbild.
 - `src/shared.jsx` håller det som kort och modal måste vara överens om: `imgSrc()`
   som hanterar Vite base-URL, och länkikonerna. Låg tidigare som dubbletter i båda
   komponenterna.

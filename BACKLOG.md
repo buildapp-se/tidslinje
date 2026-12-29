@@ -360,7 +360,7 @@ Byggt efter en jämförelse med andra tidslinjer och historiespel. Playwright mo
 - [x] `[P3]` Integritetstexten version 1.5: födelseåret nämns bland det som ligger kvar i fliken. Patrik bör läsa stycket "Cookies och lagring på din enhet".
 - [ ] `[P3]` `needs-triage` Spelet: visa händelsens korta text direkt i svaret, i stället för bara bakom "Läs mer". Billigt, men bara den som spelar märker det.
 - [ ] `[P3]` `needs-triage` Spelet: säg vid fel hur många år ifrån kortet hamnade.
-- [ ] `[P3]` `needs-triage` Större bilder på de viktigaste korten. Smakfråga, och tar tillbaka en del av fartvinsten från 2026-11-25.
+- [x] `[P3]` Större bilder på de viktigaste korten: byggt 2026-12-29, se "Stora bilder 2026-12-29".
 - [ ] `[P3]` `needs-triage` En knapp som öppnar en slumpad händelse. Snabbt byggt, troligen snart bortglömt.
 
 ## Rita kurvan 2026-12-29
@@ -389,6 +389,17 @@ Byggt efter en jämförelse med Our World in Data, 4dayweek.io, University of Wa
 - [ ] `[P3]` `needs-triage` Karta över var strejker och bildanden skedde. Kräver en belagd plats per händelse, och många lagar har ingen.
 
 Tre andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" och kort text eller antal år fel i spelets svar (Födelseår 2026-12-29) samt strejkdagar per år (Rita kurvan 2026-12-29).
+
+## Stora bilder 2026-12-29
+
+Byggt efter en jämförelse med Tiki-Toki, TimelineJS, Marxists.org, National Iron & Steel Heritage Museum och Wikitrivia. Playwright mot `vite preview --mode gh`: Chromium och WebKit (Playwright) vid 393x852 och 1280x800. Skripten ligger utanför repot. Riktig telefon och skärmläsare inte provade.
+
+- [x] `[P2]` De 35 händelserna med `size: large` och bild visar den stort direkt i tidslinjen, med synlig bildtext och kredit. Mätt i båda motorerna och bredderna: 35 stora kort, 0 trasiga bilder, ingen vågrät rullning, 0 konsolfel; öppna, stäng, bakåt, Escape, dubbelklick och vriden skärm med fokus tillbaka på kortet; sökning på `strejk`, `lagen` och `1909` ger samma kort, text och mått som före ändringen; områdesfiltret behåller de stora bilderna; "här föds du" syns ovanför ett stort kort; en bild som inte laddas lämnar ingen tom halva och kommer tillbaka med nätet; direktlänk till `1931-adalen` står mitt i bild utan layoutskift. I Chromium dessutom axe 0 fel, 200 % text och tvingade färger. Alla 35 korten sedda i båda bredderna. Kontroller i `scripts/test_components.js` och `scripts/test_helpers.py`, sedda falla med koden trasig.
+- [x] Priset, samma bygge före och efter: sidan 15 101 till 24 047 px vid 393 px bredd och 14 764 till 18 517 px vid 1280. Första laddning vid 390 px (4x CPU, Slow 4G, median av fem) 139 till 205 KB, LCP 1368 till 1460 ms (text), CLS 0; vid 1440 px 175 till 379 KB, LCP 104 till 140 ms, CLS 0. De 35 filerna är 1,28 MB och laddas först när man rullar dit.
+- [x] Skilt från förslaget: bildtexten får tre rader i stället för två, eftersom två kapade fotografens namn på flera kort vid 393 px, och gruppfotot på `1995-eu` visas helt, eftersom beskärningen skar av personen längst ut och bildtexten räknar från kanten. Fortfarande kapade: `1919-rostratt` (båda bredderna), `1932-sap-makten` och `1995-eu` (393 px). Hela krediten står i rutan.
+- [ ] `[P3]` `needs-triage` Smakfråga till Patrik: är de stora bilderna värda en 59 % längre sida på mobil, och är det rätt 35 händelser? Att ändra `size` på en händelse flyttar den, men `large` kräver en fil i `public/images/cards/`.
+
+De fyra andra förslagen ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" (nu mer värd, sidan är längre) och kort text eller antal år fel i spelets svar (Födelseår 2026-12-29), strejkdagar per år (Rita kurvan 2026-12-29) och en händelse i taget i helskärm (Arbetsåret 2026-12-29).
 
 ## Patriks svar 2026-12-29
 

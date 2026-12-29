@@ -1,8 +1,10 @@
 import { Fragment } from 'react'
 import EventCard from './EventCard'
+import { isLandmark } from '../shared'
 
 export default function EpochGroup({ epoch, events, query, born, markerId, onOpen }) {
   if (events.length === 0) return null
+  let narrow = 0 // korten med stor bild går över hela bredden och räknas inte i vänster/höger
 
   return (
     <section className="mb-20">
@@ -24,8 +26,12 @@ export default function EpochGroup({ epoch, events, query, born, markerId, onOpe
         */}
         <div className="absolute left-3 md:left-1/2 top-0 bottom-0 w-px bg-ink/25 -translate-x-1/2" />
 
-        {events.map((event, i) => {
-          const goLeft = i % 2 === 0
+        {events.map((event) => {
+          const landmark = isLandmark(event, query)
+          const side = landmark
+            // z-10: kortet täcker linjen, som annars syns genom hörnen
+            ? 'md:relative md:z-10 md:col-start-1 md:col-span-3 md:pl-0'
+            : narrow++ % 2 === 0 ? 'md:col-start-1 md:flex md:justify-end md:pl-0 md:pr-4' : 'md:col-start-3 md:pl-4'
 
           return (
             <Fragment key={event.id}>
@@ -51,13 +57,13 @@ export default function EpochGroup({ epoch, events, query, born, markerId, onOpe
                 */
                 className="grid grid-cols-[1.5rem_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] mb-8 items-start"
               >
-                {/* Dot, alltid synlig, centrerad i sin kolumn */}
-                <div className="col-start-1 md:col-start-2 row-start-1 flex flex-col items-center pt-4">
+                {/* Dot, centrerad i sin kolumn. Ett brett kort täcker linjen, så där behövs ingen. */}
+                <div className={`col-start-1 md:col-start-2 row-start-1 flex flex-col items-center pt-4 ${landmark ? 'md:hidden' : ''}`}>
                   <div className="w-3 h-3 rounded-full bg-accent border-2 border-white shadow-sm relative z-10" />
                 </div>
 
-                {/* Mobil: alltid höger. Desktop: varannan till vänster */}
-                <div className={`col-start-2 row-start-1 pl-3 ${goLeft ? 'md:col-start-1 md:flex md:justify-end md:pl-0 md:pr-4' : 'md:col-start-3 md:pl-4'}`}>
+                {/* Mobil: alltid höger. Desktop: varannan till vänster, stor bild över hela bredden */}
+                <div className={`col-start-2 row-start-1 pl-3 ${side}`}>
                   <EventCard event={event} query={query} born={born} onOpen={onOpen} />
                 </div>
               </div>

@@ -12,6 +12,16 @@ reviewedAt: 2026-12-29
 
 # Handoff: tidslinje
 
+## 2026-12-29: stora bilder i tidslinjen, grenen `forska9/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229k`)
+
+Klar. De 35 händelserna med `size: large` och bild visar den stort direkt i
+tidslinjen. Mätvärden och avsteg under "Stora bilder 2026-12-29" i BACKLOG,
+regeln i CONTEXT. Inte provad på riktig telefon eller skärmläsare.
+
+**Val tagna åt Patrik:** (1) vilka händelser som är stora: de som redan hade
+`size: large`. (2) Vid sökning visas de som små kort. (3) Bildtext och kredit
+syns på kortet, högst tre rader.
+
 ## 2026-12-29: Patriks svar om bilderna, grenen `svar/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229q`)
 
 Klar. Patrik svarade "välj själv, gör så att det blir bäst" på frågan om

@@ -12,6 +12,14 @@ reviewedAt: 2026-12-29
 
 # Handoff: tidslinje
 
+## 2026-12-29: granskning av rita kurvan, grenen `forska4-prov/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229gr`)
+
+Klar. Använt i Chromium och WebKit vid 393 och 1280 px, hela diffen läst (inget
+ovidkommande i den) och varje siffra i `SEGMENTS` jämförd med källans sidor. Två
+fel rättade: reglagen gick inte att sätta på 50 med ett tryck, och siffrorna 1
+till 3 i facit såg ut att höra till gissningen. Se "Rita kurvan 2026-12-29" i
+BACKLOG.
+
 ## 2026-12-29: rita kurvan, grenen `forska4/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229g`)
 
 Klar. En andra aktivitet bredvid spelet: besökaren ritar hur stor andel av

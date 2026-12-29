@@ -246,6 +246,9 @@ export default function Curve() {
               const cy = y(valueAt(year)) + dy * rem
               return (
                 <g key={id}>
+                  {/* Siffran står bredvid kurvan, ibland mitt på gissningen. Strecket visar punkten den gäller. */}
+                  <line x1={x(year)} y1={y(valueAt(year))} x2={cx} y2={cy} stroke="currentColor" strokeWidth="1.5" />
+                  <circle cx={x(year)} cy={y(valueAt(year))} r={3.5 * rem} fill="currentColor" />
                   <circle cx={cx} cy={cy} r={10 * rem} fill="currentColor" className="stroke-white forced-colors:stroke-[Canvas]" strokeWidth="2" />
                   <text x={cx} y={cy} dy="0.35em" textAnchor="middle" className="fill-white font-bold forced-colors:fill-[Canvas]">{i + 1}</text>
                 </g>
@@ -362,6 +365,8 @@ export default function Curve() {
                     value={guess[i] ?? 50}
                     aria-valuetext={guess[i] === null ? 'inte ritat' : `${guess[i]} procent`}
                     onChange={(e) => setGuess((g) => setKnot(g, i, Number(e.target.value)))}
+                    // Reglaget står på 50 från början. Ett tryck just där ger ingen change.
+                    onPointerUp={(e) => setGuess((g) => setKnot(g, i, Number(e.target.value)))}
                     className="h-11 min-w-24 flex-1 accent-accent"
                   />
                   <span aria-hidden="true" className="w-[4.5rem] text-right tabular-nums text-ink/70">{guess[i] === null ? 'inte ritat' : `${guess[i]} %`}</span>

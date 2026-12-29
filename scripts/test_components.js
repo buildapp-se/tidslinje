@@ -206,6 +206,17 @@ try {
   assert.ok(renderToStaticMarkup(createElement(Curve)).includes('Du föds 1975'))
   keep({ born: '' })
 
+  // Reglaget står på 50 från början. Ett tryck där ändrar inget värde, så webbläsaren skickar ingen change.
+  keep({ curve: undefined })
+  let slider
+  renderToStaticMarkup(createElement(() => {
+    const input = walk(Curve({})).find((n) => n.props.id === 'ar-1930')
+    if (!slider) input.props.onPointerUp?.({ target: { value: '50' } })
+    slider = input
+    return null
+  }))
+  assert.equal(slider.props['aria-valuetext'], '50 procent', 'ett tryck på reglagets utgångsläge räknas')
+
   // Två snabba bakåt hade lämnat sajten.
   calls = []
   let arrived

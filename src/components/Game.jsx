@@ -4,6 +4,7 @@ import { ROUNDS, newGame, place, slotLabel, verdict } from '../game'
 import { EPOCHS } from '../epochs'
 import { thumbSrc, hideBroken } from '../shared'
 import { kept, keep, back } from '../keep'
+import { useReading } from '../reading'
 import Modal from './Modal'
 
 // Så långt måste fingret röra sig innan ett tryck blir ett drag.
@@ -90,8 +91,6 @@ function HandCard({ event, titleRef, className = '' }) {
   )
 }
 
-const readingNow = () => events.find((e) => e.id === history.state?.reading) ?? null
-
 export default function Game() {
   // En påbörjad omgång fortsätter där den var, även efter en omladdning.
   const [game, setGame] = useState(() => kept.round?.game ?? newGame(events))
@@ -99,18 +98,7 @@ export default function Game() {
   // Vald epok ('' är alla).
   const [epoch, setEpoch] = useState(kept.round?.epoch ?? '')
   useEffect(() => keep({ round: { game, revealing, epoch } }), [game, revealing, epoch])
-  // Händelsen som läses i rutan, om någon. Rutan är ett steg i historiken, så
-  // att bakåtknappen stänger den och inte hela spelet.
-  const [reading, setReading] = useState(readingNow)
-  useEffect(() => {
-    const sync = () => setReading(readingNow())
-    addEventListener('popstate', sync)
-    return () => removeEventListener('popstate', sync)
-  }, [])
-  const read = (event) => {
-    history.pushState({ ...history.state, reading: event.id }, '')
-    setReading(event)
-  }
+  const [reading, read] = useReading()
   // drag: var kortet hålls (x, y), greppunkten i kortet och vilken plats som är vald.
   const [drag, setDrag] = useState(null)
   const press = useRef(null)

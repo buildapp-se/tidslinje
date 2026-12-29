@@ -27,11 +27,18 @@
      färg och text men inget som hoppar. */
   --animate-pop: pop 0.25s ease-out;
   --animate-shake: shake 0.4s ease-in-out;
+  /* Den riktiga kurvan ritar sig själv. Linjen har pathLength 1; före och under
+     animationen är den ett enda streck, efteråt en vanlig heldragen linje. */
+  --animate-draw: draw linear backwards;
 
   @keyframes pop {
     0% { transform: scale(0.94); opacity: 0.6; }
     60% { transform: scale(1.02); }
     100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes draw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
   }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }

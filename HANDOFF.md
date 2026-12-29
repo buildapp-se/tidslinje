@@ -12,6 +12,17 @@ reviewedAt: 2026-12-29
 
 # Handoff: tidslinje
 
+## 2026-12-29: rita kurvan, grenen `forska4/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229g`)
+
+Klar. En andra aktivitet bredvid spelet: besökaren ritar hur stor andel av
+löntagarna som var med i facket efter 1920 och ser sedan den riktiga kurvan.
+Detaljer under "Rita kurvan 2026-12-29" i BACKLOG, reglerna i CONTEXT. Touch är
+bara provad emulerad, inte på en riktig telefon.
+
+**Val tagna åt Patrik:** (1) knapptexten "Rita: hur många var med i facket?" och
+platsen bredvid spelet. (2) Händelserna i facit säger bara siffrorna, inte att
+händelsen orsakade ändringen. (3) Integritetstexten är version 1.6.
+
 ## 2026-12-29: granskning av födelseåret, grenen `forska2-prov/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229er`)
 
 Klar. Använt i Chromium och WebKit vid 393 och 1280 px och hela diffen läst:

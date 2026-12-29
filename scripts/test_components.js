@@ -182,6 +182,30 @@ try {
   keep({ query: 'las' })
   assert.equal(render(Timeline).find((n) => n.type === 'input').props.value, 'las', 'nekar webbläsaren gäller minnet')
 
+  // Kurvan: svaret får inte stå i sidan förrän besökaren har gissat.
+  const { default: Curve } = await vite.ssrLoadModule('/src/components/Curve.jsx')
+  const { EMPTY, KNOTS, SEGMENTS, decimal } = await vite.ssrLoadModule('/src/curve.js')
+  const later = SEGMENTS.flat().filter(([year]) => year > 1920).map(([, value]) => decimal(value))
+  const curve = (saved) => {
+    keep({ curve: saved })
+    return renderToStaticMarkup(createElement(Curve))
+  }
+  for (const guess of [EMPTY, KNOTS.map(() => 50)]) {
+    const hidden = curve({ guess, revealed: false })
+    assert.ok(!hidden.includes('<table') && !hidden.includes('Längst ifrån'), 'ingen tabell och inget facit före svaret')
+    assert.deepEqual(later.filter((value) => hidden.includes(value)), [], 'inga värden efter 1920 före svaret')
+    assert.equal(hidden.split('<path').length - 1, guess === EMPTY ? 1 : 2, 'bara den givna linjen och gissningen är ritade')
+    assert.equal(hidden.includes('Visa hur det gick'), guess !== EMPTY)
+  }
+  const shown = curve({ guess: KNOTS.map(() => 50), revealed: true })
+  assert.deepEqual(later.filter((value) => !shown.includes(`${value} %`)), [], 'tabellen har alla värden efter svaret')
+  assert.ok(shown.includes('Längst ifrån: 1990. Du trodde 50\u00a0%, det var 81\u00a0%.'))
+  assert.ok(!shown.includes('data-draw'), 'det går inte att rita efter svaret')
+  assert.ok(!shown.includes('Du föds'))
+  keep({ born: '1975' })
+  assert.ok(renderToStaticMarkup(createElement(Curve)).includes('Du föds 1975'))
+  keep({ born: '' })
+
   // Två snabba bakåt hade lämnat sajten.
   calls = []
   let arrived

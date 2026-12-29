@@ -2,58 +2,72 @@ import { useEffect, useRef, useState } from 'react'
 import { kept, keep, back } from './keep'
 import Timeline from './components/Timeline'
 import Game from './components/Game'
+import Curve from './components/Curve'
 import Logo from './components/Logo'
 
+// Vyerna utöver tidslinjen. Id är nyckeln i history.state.
+const VIEWS = [
+  { id: 'game', View: Game, label: () => (kept.round?.game.results.length ? 'Tillbaka till spelet' : 'Spela: lägg korten i ordning') },
+  { id: 'curve', View: Curve, label: () => 'Rita: hur många var med i facket?' },
+]
+const viewNow = () => VIEWS.find((v) => history.state?.[v.id])
+
 export default function App() {
-  // Spelet är ett eget steg i historiken men syns inte i adressen: bakåtknappen
-  // stänger spelet, och en delad länk visar tidslinjen.
-  const [playing, setPlaying] = useState(() => Boolean(history.state?.game))
-  const toggle = useRef(null)
-  const wasPlaying = useRef(playing)
+  // Spelet och kurvan är egna steg i historiken men syns inte i adressen:
+  // bakåtknappen stänger dem, och en delad länk visar tidslinjen.
+  const [view, setView] = useState(viewNow)
+  const buttons = useRef({})
+  const lastView = useRef(view)
 
   useEffect(() => {
     const sync = () => {
       keep({})
-      setPlaying(Boolean(history.state?.game))
+      setView(viewNow())
     }
     addEventListener('popstate', sync)
     return () => removeEventListener('popstate', sync)
   }, [])
 
-  // Stängdes spelet med webbläsarens bakåtknapp försvann det som hade fokus.
+  // Stängdes vyn med webbläsarens bakåtknapp försvann det som hade fokus.
   useEffect(() => {
-    if (wasPlaying.current && !playing && document.activeElement === document.body) toggle.current.focus({ preventScroll: true })
-    wasPlaying.current = playing
-  }, [playing])
+    if (lastView.current && !view && document.activeElement === document.body) buttons.current[lastView.current.id].focus({ preventScroll: true })
+    lastView.current = view
+  }, [view])
 
-  const open = () => {
-    history.pushState({ ...history.state, game: true }, '')
-    setPlaying(true)
+  const open = (next) => {
+    history.pushState({ ...history.state, [next.id]: true }, '')
+    setView(next)
   }
 
   return (
     <div className="min-h-screen bg-cream">
-      {/* I spelet krymper luften runt rubriken, så att kortet och tidslinjen
+      {/* I spelet och kurvan krymper luften runt rubriken, så att innehållet
           syns direkt på en mobilskärm. */}
-      <header className={`px-4 text-center ${playing ? 'pt-6 pb-2 sm:py-10' : 'py-10'}`}>
+      <header className={`px-4 text-center ${view ? 'pt-6 pb-2 sm:py-10' : 'pt-10 pb-6 sm:pb-10'}`}>
         {/* Loggan är sidans namn och därför dess h1: utan den saknade sidan
             huvudrubrik, och epokernas h2 hängde i luften för skärmläsare. */}
         <h1 className="m-0">
           <Logo className="h-7 sm:h-9 w-auto max-w-full mx-auto" />
         </h1>
         <p className="mt-3 text-ink/70 text-sm">Klass, kamp och kompromiss: från 1846 till i dag</p>
-        <button
-          ref={toggle}
-          type="button"
-          // detail: andra klicket i ett dubbelklick skulle öppna spelet igen.
-          onClick={(e) => { if (e.detail < 2) (playing ? back : open)() }}
-          className="mt-4 min-h-[44px] rounded-full border border-accent px-4 text-sm text-accent hover:bg-accent hover:text-white transition-colors"
-        >
-          {playing ? 'Tillbaka till tidslinjen' : kept.round?.game.results.length ? 'Tillbaka till spelet' : 'Spela: lägg korten i ordning'}
-        </button>
+        {/* Knappen som öppnade vyn är samma element som stänger den, så fokus står kvar. */}
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          {VIEWS.filter((v) => !view || v === view).map((v) => (
+            <button
+              key={v.id}
+              ref={(el) => { buttons.current[v.id] = el }}
+              type="button"
+              // detail: andra klicket i ett dubbelklick skulle öppna vyn igen.
+              onClick={(e) => { if (e.detail < 2) (view ? back() : open(v)) }}
+              className="min-h-[44px] rounded-full border border-accent px-4 text-sm text-accent hover:bg-accent hover:text-white transition-colors"
+            >
+              {view ? 'Tillbaka till tidslinjen' : v.label()}
+            </button>
+          ))}
+        </div>
       </header>
-      <main className={`max-w-4xl mx-auto px-4 ${playing ? 'py-4 sm:py-8' : 'py-12'}`}>
-        {playing ? <Game /> : <Timeline />}
+      <main className={`max-w-4xl mx-auto px-4 ${view ? 'py-4 sm:py-8' : 'pt-8 pb-12 sm:pt-12'}`}>
+        {view ? <view.View /> : <Timeline />}
       </main>
       <footer className="max-w-4xl mx-auto px-4 pb-10 text-sm text-ink/70">
         <a className="inline-flex min-h-[44px] items-center hover:text-accent underline underline-offset-2" href="integritet.html">

@@ -45,7 +45,18 @@ en artikel.
   före den sista händelsen. Panelen räknar alltid på alla händelser, märket
   följer sökning och filter. Skriv aldrig "du var N år" (födelsedagen är okänd)
   eller att en rättighet "gällde": en del händelser är daterade efter beslutet.
-- `src/keep.js` håller sökord, område, födelseår och spelomgång i `history.state`, så att de
+- `src/curve.js` och `src/components/Curve.jsx` är "Rita kurvan": besökaren ritar
+  hur stor andel av löntagarna som var med i facket efter 1920, och sedan ritas
+  den riktiga kurvan över gissningen. Elva år (`KNOTS`) gissas, med pekare i
+  diagrammet eller med reglage. Siffrorna (`SEGMENTS`) är ett litet urval ur
+  Anders Kjellbergs tabell 42; rapportens villkor tillåter inte att materialet
+  sprids vidare, så utöka inte till hela tabellen. Serierna räknar olika och
+  ritas med glapp, aldrig ihop. I rapportens PDF-text glider kolumn 4 mot åren
+  1978 till 2000: läs den på sidbilden. Före svaret får varken tabellen eller
+  värden efter 1920 stå i sidan (`test_components.js`). `App.jsx` öppnar den som
+  spelet (`history.state.curve`), och `src/reading.js` delas av båda: händelsens
+  ruta som ett steg i historiken.
+- `src/keep.js` håller sökord, område, födelseår, spelomgång och ritad kurva i `history.state`, så att de
   överlever ett besök i spelet eller tidslinjen och en omladdning. Varje
   historiksteg bär en kopia och minnet är facit.
 - `scripts/prerender.js` körs sist i `npm run build:gh` och skriver en ren
@@ -78,6 +89,7 @@ graph LR
     APP[React-app]
     TL[Timeline]
     GAME[Lägg kortet rätt]
+    CURVE[Rita kurvan]
     IMG[public/images]
   end
 
@@ -91,6 +103,7 @@ graph LR
   USER --> APP
   APP --> TL
   APP --> GAME
+  APP --> CURVE
   TL --> LINKS
 ```
 
@@ -224,7 +237,7 @@ kontexten och behöver inte grunderna förklarade.
   ordbörjan (`LAS`, och `str` medan man skriver). Fyra och fler, och siffror,
   matchar var som helst, så `strejk` hittar `storstrejken`. Skiljetecken runt ett
   sökord räknas inte (`LO, SAF`), men inne i ordet gör de det (`12,5`).
-- Sökläget, födelseåret (sedan 2026-12-29) och spelomgången lever bara i fliken (`history.state`, sedan
+- Sökläget, födelseåret och den ritade kurvan (sedan 2026-12-29) och spelomgången lever bara i fliken (`history.state`, sedan
   2026-12-28). Ingen URL-parameter: en delad länk ska visa hela tidslinjen, inte
   någon annans filtrering. Ingen `localStorage` eller `sessionStorage`: det
   lovar `integritet.html`. "Börja om" i spelet ger en ny omgång. Att omgång och
@@ -248,15 +261,16 @@ Driftsättning är två separata steg, och `git push` är inte ett av dem:
    (`scripts/prerender.js`) och pushar `dist/` till grenen `gh-pages`, som är
    den GitHub Pages faktiskt serverar.
 
-`npm test` kör åtta kontroller: `node scripts/test_search.js` för sökningen,
+`npm test` kör nio kontroller: `node scripts/test_search.js` för sökningen,
 `node scripts/test_game.js` för spelets regler, `node scripts/test_schema.js`
 för schemat, `node scripts/test_link.js` för direktlänkarna,
 `node scripts/test_born.js` för födelseåret,
+`node scripts/test_curve.js` för kurvans siffror och poäng,
 `node scripts/test_prerender.js` för händelsesidorna,
 `node scripts/test_components.js` för rutan, kortet, spelets tryck och
 tidslinjens historik (JSX läst via Vite, ingen webbläsare) och
 `python scripts/test_helpers.py` för datafilen och skripten. Inget
-testramverk är installerat, och behövs inte för åtta filer med `assert`.
+testramverk är installerat, och behövs inte för nio filer med `assert`.
 
 `npm run check:links` (`scripts/check_links.py`) provar alla länkar och
 bildkällor i `events.json` mot nätet och står därför utanför `npm test`. Den

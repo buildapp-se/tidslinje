@@ -362,3 +362,14 @@ Byggt efter en jämförelse med andra tidslinjer och historiespel. Playwright mo
 - [ ] `[P3]` `needs-triage` Spelet: säg vid fel hur många år ifrån kortet hamnade.
 - [ ] `[P3]` `needs-triage` Större bilder på de viktigaste korten. Smakfråga, och tar tillbaka en del av fartvinsten från 2026-11-25.
 - [ ] `[P3]` `needs-triage` En knapp som öppnar en slumpad händelse. Snabbt byggt, troligen snart bortglömt.
+
+## Rita kurvan 2026-12-29
+
+Byggt efter en jämförelse med Flourish, They Draw It, Wikitrivia, Tiki-Toki och Marxists.org. Playwright mot `vite preview --mode gh`: Chromium och WebKit (Playwright) vid 393 och 1280 px. Skripten ligger utanför repot. Emulerad touch är inte en riktig telefon, och riktig skärmläsare är inte provad.
+
+- [x] `[P2]` Knappen "Rita: hur många var med i facket?" bredvid spelet i sidhuvudet öppnar "Rita kurvan" (`src/curve.js`, `src/components/Curve.jsx`). Facit ritar den riktiga kurvan över gissningen och visar snittfelet, året längst ifrån, tre händelser som öppnar rutan och födelseåret om det är ifyllt. Mätt i båda motorerna och bredderna: svep åt båda hållen, omladdning före och efter facit, ruta och bakåt, hela flödet med tangentbord, spel, sökning och direktlänk som förut, 0 konsolfel från sajten, ingen vågrät rullning, axe 0 fel före och efter facit (Chromium). I Chromium dessutom: andra finger, avbruten touch, vriden skärm mitt i draget, 375x553 och 844x390, 200 % text, tvingade färger, reducerad rörelse, trasigt sparat läge och dubbelklick. Kontroller i `scripts/test_curve.js` och `scripts/test_components.js`.
+- [x] Siffrorna lästa mot tabellens sidor i rapporten (som bild, inte PDF-text) och 1990, 1993, 2000, 2010, 2020 och 2024 mot presentationen 2026. "Högst 1993" gäller kurvans urval: en annan kolumn i tabellen har 86 % för 1986, därför står det "I kurvan är det högst".
+- [x] `[P3]` Integritetstexten version 1.6: en ritad kurva nämns bland det som ligger kvar i fliken. Patrik bör läsa stycket "Cookies och lagring på din enhet".
+- [ ] `[P3]` `needs-triage` Strejkdagar per år som diagram, med topparna 1909, 1945 och 1980. Kräver en kontrollerad serie före 1965: bara Medlingsinstitutets tabell från 1965 är hittad.
+
+Tre andra förslag ur jämförelsen står redan under "Födelseår 2026-12-29" som `needs-triage`: knappen "Visa i tidslinjen", den korta texten i spelets svar och antal år fel. Gemensamt spel, daglig omgång och liv har Patrik svarat nej på.

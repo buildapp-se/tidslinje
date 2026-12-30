@@ -6,7 +6,7 @@
 
 // Gemener och utan diakriter. Den som söker snabbt skriver "jamstalldhet" lika
 // ofta som "jämställdhet", och NFD plus borttagna diakriter gör de två lika.
-function normalize(text) {
+export function normalize(text) {
   return String(text).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
 }
 

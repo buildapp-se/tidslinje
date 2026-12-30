@@ -4,6 +4,7 @@ import Timeline from './components/Timeline'
 import Game from './components/Game'
 import Curve from './components/Curve'
 import Worktime from './components/Worktime'
+import StrikeMap from './components/StrikeMap'
 import Logo from './components/Logo'
 
 // Vyerna utöver tidslinjen. Id är nyckeln i history.state.
@@ -11,6 +12,7 @@ const VIEWS = [
   { id: 'game', View: Game, label: () => (kept.round?.game.results.length ? 'Tillbaka till spelet' : 'Spela: lägg korten i ordning') },
   { id: 'curve', View: Curve, label: () => 'Rita: hur många var med i facket?' },
   { id: 'worktime', View: Worktime, label: () => 'Jämför: ditt arbetsår och 1915 års' },
+  { id: 'map', View: StrikeMap, label: () => 'Karta: strejkade de på din ort?' },
 ]
 const viewNow = () => VIEWS.find((v) => history.state?.[v.id])
 
@@ -56,7 +58,8 @@ export default function App() {
         </h1>
         <p className="mt-3 text-ink/70 text-sm">Klass, kamp och kompromiss: från 1846 till i dag</p>
         {/* Knappen som öppnade vyn är samma element som stänger den, så fokus står kvar. */}
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
+        {/* Två kolumner på telefon, så att fyra knappar inte tar mer höjd än tre gjorde. Med förstorad text blir det en. */}
+        <div className={`mt-4 gap-2 sm:flex sm:flex-wrap sm:justify-center ${view ? 'flex justify-center' : 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))]'}`}>
           {VIEWS.filter((v) => !view || v === view).map((v) => (
             <button
               key={v.id}

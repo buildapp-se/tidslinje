@@ -325,6 +325,19 @@ try {
   // Utan reserverad plats flyttade felet sidan mitt i ett klick, och klicket gick förlorat.
   for (const id of ['egna-timmar', 'egna-dagar']) assert.match(opened, new RegExp(`<p id="${id}-fel"[^>]*min-h-10`), id)
 
+  // Strejkkartan: öppnar på hela perioden utan vald ort, och sparar inget om orten.
+  const { default: StrikeMap } = await vite.ssrLoadModule('/src/components/StrikeMap.jsx')
+  assert.ok(renderToStaticMarkup(createElement(StrikeMap)).includes('Hämtar kartan'))
+  const { default: StrikeMapView } = await vite.ssrLoadModule('/src/components/StrikeMapView.jsx')
+  const mapped = renderToStaticMarkup(createElement(StrikeMapView))
+  assert.ok(mapped.includes('Välj en ort för att se dess år.') && !mapped.includes('Närmaste orter'))
+  assert.ok(mapped.includes('aria-valuetext="Till och med 1938: 8\u00a0546 kända arbetsnedläggelser"'))
+  assert.ok(mapped.includes('93 av 8\u00a0546 arbetsnedläggelser'))
+  const mapSource = ['StrikeMap', 'StrikeMapView'].map((name) => readFileSync(new URL(`../src/components/${name}.jsx`, import.meta.url), 'utf-8')).join('')
+  assert.ok(!/keep\(|replaceState|pushState|Storage|geolocation/.test(mapSource), 'orten får inte sparas')
+  // Datan får inte hamna i tidslinjens första laddning.
+  assert.ok(!/^import .*(strikes|StrikeMapView)/m.test(['App.jsx', 'components/StrikeMap.jsx'].map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf-8')).join('\n')))
+
   // Två snabba bakåt hade lämnat sajten.
   calls = []
   let arrived

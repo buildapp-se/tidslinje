@@ -205,6 +205,7 @@ assert laws.problems(law + old + new % "Fem", ["Fem dagar"]) == ([], []), "samma
 reprint = law.replace("1 §", "/Ersätts genom omtryck U:2027-04-01/\n1 §")
 assert laws.problems(reprint, ["Högst 40 timmar"]) == ([], ['ändras 2027-04-01: "Högst 40 timmar"'])
 assert laws.problems(reprint + law, ["Högst 40 timmar"]) == ([], [])
+assert laws.problems(law + "2 § Högst 40 timmar.\n", ["Högst 40 timmar"]) == (['står i flera paragrafer: "Högst 40 timmar"'], []), "annars döljer den ena att den andra ändras"
 assert laws.problems(law.replace("Källa", "Upphävd: 2009-01-01\nKälla"), ["Högst 40 timmar"]) == (["Upphävd: 2009-01-01"], [])
 
 print(f"alla kontroller OK ({len(events)} händelser)")

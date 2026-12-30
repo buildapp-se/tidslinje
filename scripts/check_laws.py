@@ -2,7 +2,7 @@
 
 Bara Pythons standardbibliotek. Ligger utanför `npm test`, som ska gå utan nät.
 Varje rad bär ordagranna citat (`quotes`) ur paragrafen den bygger på. Skriptet
-avslutar med kod 1 när ett citat saknas, lagen är upphävd eller inte gick att hämta.
+avslutar med kod 1 när ett citat saknas eller står i flera paragrafer, lagen är upphävd eller inte gick att hämta.
 Läs då paragrafen, rätta raden och citatet, och sätt `checked` till dagens datum.
 En ändring som är beslutad men inte har börjat gälla skrivs ut utan att fälla.
 
@@ -34,6 +34,8 @@ def problems(text, quotes):
         ends = [re.match(r"\S+(?: [a-z])? § ?/Upphör att gälla U:([\d-]+)/", s) for s in hits]
         if not hits:
             errors.append(f'saknas: "{quote}"')
+        elif len({re.match(r"\d+ ?[a-z]? §|", s)[0] for s in hits}) > 1:
+            errors.append(f'står i flera paragrafer: "{quote}"')
         elif all(ends):
             coming.append(f'ändras {ends[0][1]}: "{quote}"')
         # Vid omtryck står hela den nya lagen efter den gamla.

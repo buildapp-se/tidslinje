@@ -140,13 +140,14 @@
       "1973-styrelserepresentation"
     ],
     "short": "två platser i styrelsen från 25 anställda.",
-    "long": "I företag med i genomsnitt minst 25 anställda har de anställda rätt till två ledamöter i styrelsen. Med minst 1\u00a0000 anställda och verksamhet i flera branscher är det tre.",
-    "law": "Lagen om styrelserepresentation för de privatanställda 4\u00a0§",
+    "long": "I företag med i genomsnitt minst 25 anställda har de anställda rätt till två ledamöter i styrelsen. Med minst 1\u00a0000 anställda och verksamhet i flera branscher är det tre. Beslutet tas av ett lokalt fack som har kollektivavtal med företaget.",
+    "law": "Lagen om styrelserepresentation för de privatanställda 4 och 6\u00a0§§",
     "sfs": "1987-1245",
     "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-19871245-om-styrelserepresentation-for-de_sfs-1987-1245/",
     "quotes": [
       "minst 25 arbetstagare har de anställda rätt till två ledamöter i styrelsen",
-      "minst 1 000 arbetstagare, har de anställda rätt till tre ledamöter"
+      "minst 1 000 arbetstagare, har de anställda rätt till tre ledamöter",
+      "fattas av en lokal arbetstagarorganisation som är bunden av kollektivavtal i förhållande till företaget"
     ],
     "checked": "2026-12-30"
   },
@@ -175,7 +176,7 @@
     "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/socialforsakringsbalk-2010110_sfs-2010-110/",
     "quotes": [
       "lämnas under högst 480 dagar sammanlagt för föräldrarna",
-      "90 dagar för varje barn"
+      "på grundnivå enligt 23 § såvitt avser en tid om 1. 90 dagar för varje barn"
     ],
     "checked": "2026-12-30"
   },
@@ -218,7 +219,7 @@
     "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/diskrimineringslag-2008567_sfs-2008-567/",
     "quotes": [
       "En arbetsgivare får inte diskriminera den som",
-      "oavsett kön, könsöverskridande identitet eller uttryck, etnisk tillhörighet, religion eller annan trosuppfattning, funktionsnedsättning, sexuell läggning eller ålder"
+      "främja lika rättigheter och möjligheter oavsett kön, könsöverskridande identitet eller uttryck, etnisk tillhörighet, religion eller annan trosuppfattning, funktionsnedsättning, sexuell läggning eller ålder"
     ],
     "checked": "2026-12-30"
   },
@@ -233,7 +234,7 @@
     "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-198280-om-anstallningsskydd_sfs-1982-80/",
     "quotes": [
       "för särskild visstidsanställning",
-      "sammanlagt mer än tolv månader"
+      "i särskild visstidsanställning i sammanlagt mer än tolv månader"
     ],
     "checked": "2026-12-30"
   }

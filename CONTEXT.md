@@ -335,7 +335,7 @@ bildkällor i `events.json`, källorna i `unions.json` och lagarna i `today.json
 skiljer på död (404), spärrad för skript (403, öppna i webbläsare) och osäker
 (5xx, prova igen), och avslutar med fel bara när något är dött.
 
-`npm run check:laws` (`scripts/check_laws.py`) fäller när ett citat saknas i lagtexten
+`npm run check:laws` (`scripts/check_laws.py`) fäller när ett citat saknas i lagtexten, står i flera paragrafer
 eller lagen är upphävd, och nämner beslutade ändringar som inte börjat gälla. Den ser
 ändrad ordalydelse, inte ett nytt undantag i en annan paragraf. Den är inte schemalagd:
 kör den till exempel vid årsskiftet.

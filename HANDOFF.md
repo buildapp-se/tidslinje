@@ -12,6 +12,14 @@ reviewedAt: 2026-12-30
 
 # Handoff: tidslinje
 
+## 2026-12-30: granskning av "I dag", grenen `forska18-prov/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230ir`)
+
+Klar. Använt i Chromium och WebKit vid 393 och 1280 px, hela diffen läst (inget
+ovidkommande i den) och alla 16 rader jämförda med lagtexten. Två fel rättade: raden
+om styrelseplatser saknade ett villkor, och lagkontrollen kunde missa en ändring. Se
+"I dag på lagkorten 2026-12-30" i BACKLOG. Inte provat på riktig telefon eller
+skärmläsare.
+
 ## 2026-12-30: "I dag" på lagkorten, grenen `forska18/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230i`)
 
 Klar. 22 lag- och avtalskort säger vad lagen säger nu, med paragraf, länk och

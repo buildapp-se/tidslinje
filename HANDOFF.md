@@ -18,8 +18,8 @@ Klar. Använt i Chromium och WebKit vid 393 och 1280 px, hela diffen läst (inge
 ovidkommande i den) och de 21 förbundens årtal jämförda med de angivna källorna, utan
 avvikelse. Ett fel rättat: med ett förbund valt hamnade man på fel ställe i
 tidslinjen efter omladdning och efter spelet. Se "Välj ett förbund 2026-12-30" i
-BACKLOG. Inte provad på riktig telefon eller skärmläsare. Öppet: texten på
-`2023-tesla` säger att konflikten pågår (BACKLOG).
+BACKLOG. Inte provad på riktig telefon eller skärmläsare. Texten på
+`2023-tesla` rättades senare samma dag (BACKLOG).
 
 ## 2026-12-30: välj ett förbund, grenen `forska13/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230d`)
 

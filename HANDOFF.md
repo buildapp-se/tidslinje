@@ -12,6 +12,17 @@ reviewedAt: 2026-12-30
 
 # Handoff: tidslinje
 
+## 2026-12-30: "I dag" på lagkorten, grenen `forska18/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230i`)
+
+Klar. 22 lag- och avtalskort säger vad lagen säger nu, med paragraf, länk och
+kontrolldatum i rutan. Se "I dag på lagkorten 2026-12-30" i BACKLOG, reglerna för
+raderna i CONTEXT. Inte provad i WebKit, Firefox, på riktig telefon eller med
+skärmläsare.
+
+**Val tagna åt Patrik:** (1) ordet "I dag:", och raden på alla sex semesterkorten.
+(2) Sökningen letar inte i raderna. (3) Lagkontrollen `npm run check:laws` körs för
+hand, inte på schema.
+
 ## 2026-12-30: strejkkartan granskad och publicerad, grenen `forska15-prov/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230fr`)
 
 Klar. En fjärde aktivitet i sidhuvudet: sök en ort eller tryck på Sverigekartan och se

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { imgSrc, linkIcon, LINK_LABEL } from '../shared'
 import { eventUrl } from '../link'
+import { dateText, todayFor } from '../today'
 
 // Det som går att nå med Tab inne i dialogen.
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -72,6 +73,7 @@ export default function Modal({ event, onClose }) {
   // bild som inte syns. Modal har key={event.id}, så läget nollas per händelse.
   const [imgFailed, setImgFailed] = useState(false)
   const credit = event.imageCredit
+  const today = todayFor(event.id)
 
   return (
     <div
@@ -144,6 +146,23 @@ export default function Modal({ event, onClose }) {
 
           {/* Lång beskrivning */}
           <p className="text-gray-700 leading-relaxed text-sm">{event.long}</p>
+
+          {/* Vad lagen säger nu, med paragrafen som källa. */}
+          {today && (
+            <section className="mt-5 rounded-lg bg-cream px-4 pt-3 pb-2 forced-colors:border">
+              <h3 className="font-bold text-accent">I dag</h3>
+              <p className="mt-1 text-sm leading-relaxed text-ink">{today.long}</p>
+              <a
+                href={today.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[44px] items-center text-sm font-semibold text-accent underline underline-offset-2 hover:no-underline"
+              >
+                {today.law}
+              </a>
+              <p className="pb-1 text-xs text-ink/70">Kontrollerat {dateText(today.checked)}</p>
+            </section>
+          )}
 
           {/* Länkikoner, och sist en knapp som kopierar adressen till just den
               här händelsen. */}

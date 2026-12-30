@@ -7,6 +7,7 @@
 // händelsens direktlänk (#id).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { dateText, todayFor } from '../src/today.js'
 
 // Sajtens publika adress. Sidorna hamnar bara på GitHub Pages, så adressen
 // står här och inte i Vites base.
@@ -37,6 +38,7 @@ export function page(event) {
   const title = `${event.title} (${event.year})`
   const image = event.image ? absolute(event.image) : null
   const credit = event.imageCredit
+  const today = todayFor(event.id)
   return `<!doctype html>
 <html lang="sv">
 <head>
@@ -59,7 +61,11 @@ export function page(event) {
 body{margin:0;background:#EFEBE4;color:#1A1A1A;font-family:system-ui,sans-serif;line-height:1.6}
 main{max-width:36rem;margin:0 auto;padding:1.5rem 1rem 3rem;overflow-wrap:anywhere}
 a{color:#B0342B;text-underline-offset:.2em}
-nav a,li a,.till,footer a{display:inline-flex;align-items:center;min-height:44px}
+.idag{background:#EFEBE4;border-radius:.5rem;padding:.75rem 1rem;margin-top:1.25rem}
+.idag h2{margin:0;color:#B0342B}
+.idag p{margin:.25rem 0 0}
+.idag .datum{margin:0;font-size:.75rem}
+nav a,li a,.idag a,.till,footer a{display:inline-flex;align-items:center;min-height:44px}
 article{background:#fff;border-radius:.75rem;overflow:hidden;margin-top:1rem}
 figure{margin:0}
 img{display:block;width:100%;height:auto}
@@ -85,7 +91,13 @@ footer{margin-top:1.5rem;font-size:.875rem}
     <div class="text">
       <p class="year">${event.year}</p>
       <h1>${esc(event.title)}</h1>
-      <p>${esc(event.long)}</p>${event.links?.length ? `
+      <p>${esc(event.long)}</p>${today ? `
+      <div class="idag">
+        <h2>I dag</h2>
+        <p>${esc(today.long)}</p>
+        <a href="${esc(today.url)}">${esc(today.law)}</a>
+        <p class="datum">Kontrollerat ${dateText(today.checked)}</p>
+      </div>` : ''}${event.links?.length ? `
       <h2>Källor och fördjupning</h2>
       <ul>${event.links.map((link) => `
         <li><a href="${esc(link.url)}">${LINK_LABEL[link.type] ?? esc(link.type)}: ${esc(new URL(link.url).hostname.replace(/^www\./, ''))}</a></li>`).join('')}

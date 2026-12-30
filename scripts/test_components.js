@@ -70,6 +70,22 @@ try {
   assert.deepEqual(layout(''), ['vänster', 'hel', 'höger', 'hel', 'hel', 'vänster'], 'kort med stor bild räknas inte i vänster/höger')
   assert.deepEqual(layout('t'), ['vänster', 'höger', 'vänster', 'höger', 'vänster', 'höger'])
 
+  // "I dag": lagkorten säger vad lagen säger nu, med och utan sökord. Andra kort är orörda,
+  // och raden ger varken fler sökträffar eller någon ledtråd.
+  const { dateText, todayFor } = await vite.ssrLoadModule('/src/today.js')
+  for (const event of events) {
+    for (const query of ['', 'lagen']) {
+      const line = card(event, query).split('I dag:</span> ')
+      assert.equal(line.length - 1, todayFor(event.id) ? 1 : 0, `${event.id}: "I dag"`)
+      if (todayFor(event.id)) assert.ok(line[1].startsWith(`${todayFor(event.id).short}<`), event.id)
+    }
+  }
+  assert.ok(card(events.find((e) => e.id === '1938-semesterlagen'), 'lagen').includes('25 semesterdagar'))
+  const box = (id) => renderToStaticMarkup(createElement(Modal, { event: events.find((e) => e.id === id), onClose() {} }))
+  assert.match(box('1938-semesterlagen'), /<a href="https:\/\/www\.riksdagen\.se\/[^"]*_sfs-1977-480\/" target="_blank" rel="noopener noreferrer"[^>]*min-h-\[44px\][^>]*>Semesterlagen 4\u00a0§<\/a>/)
+  assert.ok(box('1938-semesterlagen').includes(`Kontrollerat ${dateText(todayFor('1938-semesterlagen').checked)}<`))
+  assert.ok(!box('1898-lo').includes('Kontrollerat'))
+
   // Födelseåret: åldern står på korten från födelseåret och framåt.
   const bornCard = (id, born) => renderToStaticMarkup(createElement(EventCard, { event: events.find((e) => e.id === id), born }))
   assert.ok(bornCard('1976-mbl', 1975).includes('1976, året du fyllde 1<'))
@@ -215,11 +231,17 @@ try {
   const field = (value) => renderToStaticMarkup(createElement(Born, { value, events, onChange() {}, onOpen() {} }))
   for (const text of ['75', '197', ' 197']) assert.ok(field(text).includes('Skriv ett år mellan'), `"${text}" ger felmeddelandet`)
   for (const text of ['', '  ', '1975']) assert.ok(!field(text).includes('Skriv ett år mellan'), `"${text}" ger inget felmeddelande`)
+  const rights = field('1975').split('<li').slice(1)
+  assert.deepEqual(rights.map((li) => li.includes('I dag:')), [true, true, false, true, true, true], 'alla utom sjukförsäkringen säger vad lagen säger nu')
   const marks = () => [...renderToStaticMarkup(createElement(Timeline)).matchAll(/här föds du|<button id="([^"]+)"/g)].map((m) => m[1] ?? 'märke')
   const at = marks()
   assert.equal(at.filter((m) => m === 'märke').length, 1)
   assert.equal(at[at.indexOf('märke') + 1], '1976-mbl')
   assert.ok(at[at.indexOf('märke') - 1].startsWith('1974-'))
+  const explained = () => renderToStaticMarkup(createElement(Timeline)).includes('Kort med ”I dag” visar')
+  assert.ok(explained())
+  keep({ query: 'teslastrejken', born: '' })
+  assert.ok(!explained(), 'förklaringen är borta när inget synligt kort har raden')
   keep({ query: '1909', born: '2022' })
   assert.ok(!marks().includes('märke'), 'inget märke när ingen synlig händelse är senare')
   keep({ query: '', born: '1899' })

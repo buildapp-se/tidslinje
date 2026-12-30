@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { FIRST_BORN, MILESTONES, lastBorn, parseBorn, relation } from '../born'
+import { todayFor } from '../today'
 
 export default function Born({ value, onChange, events, onOpen }) {
   const field = useRef(null)
@@ -44,7 +45,9 @@ export default function Born({ value, onChange, events, onOpen }) {
         {born !== null && (
           <>
             <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
-              {MILESTONES.map((id) => events.find((e) => e.id === id)).map((event) => (
+              {MILESTONES.map((id) => events.find((e) => e.id === id)).map((event) => {
+                const today = todayFor(event.id)
+                return (
                 <li key={event.id}>
                   <button
                     type="button"
@@ -57,13 +60,21 @@ export default function Born({ value, onChange, events, onOpen }) {
                     className="flex min-h-[44px] w-full items-baseline gap-3 py-2.5 text-left text-sm text-ink hover:text-accent"
                   >
                     <span className="flex-none font-bold text-accent">{event.year}</span>
-                    <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:justify-between sm:gap-x-4">
-                      <span className="underline decoration-ink/30 underline-offset-4">{event.title}</span>
-                      <span className={event.year < born ? 'text-ink/70' : 'font-semibold text-accent'}>{relation(event.year, born)}</span>
+                    <span className="block min-w-0 flex-1">
+                      <span className="flex flex-col sm:flex-row sm:justify-between sm:gap-x-4">
+                        <span className="underline decoration-ink/30 underline-offset-4">{event.title}</span>
+                        <span className={event.year < born ? 'text-ink/70' : 'font-semibold text-accent'}>{relation(event.year, born)}</span>
+                      </span>
+                      {today && (
+                        <span className="mt-1 block text-ink">
+                          <span className="font-bold text-accent">I dag:</span> {today.short}
+                        </span>
+                      )}
                     </span>
                   </button>
                 </li>
-              ))}
+                )
+              })}
             </ul>
             <button
               type="button"

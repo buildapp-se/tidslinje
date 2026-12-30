@@ -429,7 +429,7 @@ Byggt efter en jämförelse med Trade Union Ancestors, University of Washingtons
 - [x] `[P2]` (rättad 2026-12-30: strejken avslutades 19 augusti 2026 utan kollektivavtal, läst hos IF Metall, Transport och Dagens Arbete. Två påståenden utan källa är strukna: "en av de längsta" och jämförelsen med tiden före Saltsjöbadsavtalet. Källorna skiljer sig: Seko uppges skriva att de flesta köptes ut, IF Metall att alla strejkande gjorde det, därför "enligt förbundet".) `2023-tesla` är inaktuell: IF Metalls förbundsstyrelse beslutade i augusti 2026 att avsluta strejken mot Tesla, eftersom så få strejkade att den inte längre hade verkan (Fastighets nyhet "Sympatiåtgärder på Tesla dras tillbaka").
 - [x] `[P2]` (granskning samma dag, kontroll i `test_components.js` som föll före) Med ett förbund valt hamnade man fel efter omladdning, efter spelet och bakåt, och efter integritetspolicyn och bakåt: panelen och märkena är borta då, men platsen sparades i pixlar. IF Metall: från TCO 1944 till sjukförsäkringen 1955. Nu sparas kortet, och samma kort står på samma pixel efteråt i Chromium och WebKit vid 393 och 1280 px. Utan förbund är rullningen som live före (ruta bakåt och framåt, de tre vyerna, omladdning, äldre sparat läge, direktlänk), även i Firefox.
 - [x] `[P3]` (granskning samma dag) WebKits CSP-fel om en stilmall är inget fel på sajten: konsolen är tom tills Playwright tar en skärmbild, och då kommer felet, live och lokalt.
-- [ ] `[P3]` `needs-triage` "Gäller i dag" på lagkorten: vad lagen säger nu, till exempel semesterlagen. Nyttigt på kurs, men varje rad måste kontrolleras och hållas aktuell.
+- [x] `[P3]` (byggt 2026-12-30, se "I dag på lagkorten 2026-12-30") "Gäller i dag" på lagkorten: vad lagen säger nu, till exempel semesterlagen. Nyttigt på kurs, men varje rad måste kontrolleras och hållas aktuell.
 - [ ] `[P3]` `needs-triage` Länkar till originaldokument, som partiprogram och kongressprotokoll. Trovärdigt, men få märker det.
 
 Tre andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" för födelseåret (Födelseår 2026-12-29), nu enkel att bygga med samma funktion som förbunden, karta (Arbetsåret 2026-12-29) och strejkdagar per år (Rita kurvan 2026-12-29).
@@ -449,3 +449,16 @@ Vald efter en jämförelse med University of Washingtons strejkkartor, Labor Act
 - [ ] `[P3]` `needs-triage` "På dagen": händelsen som hände i dag. Datafilen saknar datum, och de flesta dagar blir tomma.
 
 Förlorade arbetsdagar per år står redan som `needs-triage` (Rita kurvan 2026-12-29). Nytt: Medlingsinstitutets tabell uppges täcka 1965 till 2025.
+
+## I dag på lagkorten 2026-12-30
+
+Vald efter en jämförelse med Lagen.nu, Full Fact, BLS Monthly Labor Review, US National Archives, University of Washingtons kartor, Wikitrivia och TimelineJS3. I det som lästes där visade ingen, händelse för händelse, vad en gammal rättighet har blivit.
+
+- [x] `[P2]` 22 lag- och avtalskort har raden "I dag:" med vad lagen säger nu, till exempel 1938 års två veckor: "25 semesterdagar om året." Rutan och händelsesidan har en längre mening, paragrafen som länk till riksdagen.se och kontrolldatumet, och födelseårets panel visar raden för fem av sex rättigheter. Alla paragrafer lästa i riksdagens text 2026-12-30. Playwright (Chromium, 393x852 och 1280x800) mot `vite preview --mode gh`: exakt 22 kort skiljer sig från live, sökningen på `semester` ger 6 träffar, bakåt ger fokus tillbaka på kortet, spelet visar raden först bakom "Läs mer", axe 0 fel på tidslinje, ruta, födelseår och händelsesida, 0 konsolfel, ingen vågrät rullning. 200 % text, 320 px och tvingade färger provade. Kontroller i `test_today.js`, `test_components.js`, `test_prerender.js` och `test_helpers.py`. WebKit, Firefox, riktig telefon och skärmläsare inte provade.
+- [x] `npm run check:laws`: 16 rader i 11 lagar, 0 fel. Regeringsformen trycks om 2027-04-01, och de två citerade paragraferna har samma ordalydelse i den nya texten.
+- [ ] `[P3]` `needs-triage` Kör `npm run check:laws` då och då, till exempel vid årsskiftet. Inte schemalagt: ett nytt automatiskt jobb är Patriks beslut.
+- [ ] `[P3]` `needs-triage` Smakfråga till Patrik: är "I dag:" rätt ord, och ska raden stå på alla sex semesterkorten eller bara på 1938?
+- [ ] `[P3]` `needs-triage` Ett filter som bara visar korten med "I dag". Enkelt nu när datan finns, men nära temaknapparna som Patrik sagt nej till.
+- [ ] `[P3]` Med 200 % text vid 320 px är titeln på `2023-tesla` 21 px bredare än kortet. Samma sak live före ändringen.
+
+Fyra andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" för födelseåret och kort text eller antal år fel i spelets svar (Födelseår 2026-12-29), förlorade arbetsdagar per år (Rita kurvan 2026-12-29) och förhandlingsspelet (Strejkkartan 2026-12-30).

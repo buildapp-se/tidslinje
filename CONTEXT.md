@@ -53,6 +53,14 @@ en artikel.
   före den sista händelsen. Panelen räknar alltid på alla händelser, märket
   följer sökning och filter. Skriv aldrig "du var N år" (födelsedagen är okänd)
   eller att en rättighet "gällde": en del händelser är daterade efter beslutet.
+- `src/data/today.json` och `src/today.js` är "I dag": vad lagen säger nu, för 22 lag-
+  och avtalshändelser. En rad kan höra till flera händelser (semestern skrivs en gång).
+  Kortet och födelseårets panel visar `short`, rutan och händelsesidan `long`, paragrafen
+  som länk till riksdagen.se och kontrolldatumet. Sökningen letar inte i raderna.
+  Varje rad har `quotes`, ordagranna citat ur lagtexten som aldrig visas:
+  `npm run check:laws` jämför dem med riksdagens text. Skriv vad lagen säger, aldrig råd
+  ("du har rätt till") eller "gäller alla", och skriv ingen rad ur minnet: läs
+  paragrafen, lägg in citatet och sätt `checked` till dagen du läste den.
 - `src/data/unions.json`, `src/unions.js` och `src/components/Union.jsx` är
   förbundsvalet: 21 förbund i LO, TCO och Saco, när de bildades och vad de växte
   fram ur, som panel och som märken i tidslinjen. Ett steg med `label` får ett
@@ -158,7 +166,7 @@ graph LR
 - Frontend: React 19, Vite, Tailwind 4
 - Kod: JavaScript (JSX), Python för bildskriptet
 - Data: `src/data/events.json`, ingen backend
-- Tester: `npm test` (node-skript med assert och `scripts/test_helpers.py`), inget testramverk; `npm run check:links` för länkarna, kräver nät
+- Tester: `npm test` (node-skript med assert och `scripts/test_helpers.py`), inget testramverk; `npm run check:links` för länkarna och `npm run check:laws` för "I dag", kräver nät
 - Deploy: `npm run deploy` bygger och pushar `dist/` till grenen `gh-pages`; `git push` driftsätter inget
 - Hosting: GitHub Pages, buildapp.se/tidslinje
 
@@ -307,7 +315,7 @@ Driftsättning är två separata steg, och `git push` är inte ett av dem:
    (`scripts/prerender.js`) och pushar `dist/` till grenen `gh-pages`, som är
    den GitHub Pages faktiskt serverar.
 
-`npm test` kör tolv kontroller: `node scripts/test_search.js` för sökningen,
+`npm test` kör tretton kontroller: `node scripts/test_search.js` för sökningen,
 `node scripts/test_game.js` för spelets regler, `node scripts/test_schema.js`
 för schemat, `node scripts/test_link.js` för direktlänkarna,
 `node scripts/test_born.js` för födelseåret,
@@ -315,16 +323,22 @@ för schemat, `node scripts/test_link.js` för direktlänkarna,
 `node scripts/test_curve.js` för kurvans siffror och poäng,
 `node scripts/test_worktime.js` för arbetsårets steg, summor och jämförelse,
 `node scripts/test_strikes.js` för strejkkartans summor, sökning, tryck och namn,
+`node scripts/test_today.js` för "I dag"-raderna,
 `node scripts/test_prerender.js` för händelsesidorna,
 `node scripts/test_components.js` för rutan, kortet, spelets tryck och
 tidslinjens historik (JSX läst via Vite, ingen webbläsare) och
 `python scripts/test_helpers.py` för datafilen och skripten. Inget
-testramverk är installerat, och behövs inte för tolv filer med `assert`.
+testramverk är installerat, och behövs inte för tretton filer med `assert`.
 
 `npm run check:links` (`scripts/check_links.py`) provar alla länkar och
-bildkällor i `events.json` och källorna i `unions.json` mot nätet och står därför utanför `npm test`. Den
+bildkällor i `events.json`, källorna i `unions.json` och lagarna i `today.json` mot nätet och står därför utanför `npm test`. Den
 skiljer på död (404), spärrad för skript (403, öppna i webbläsare) och osäker
 (5xx, prova igen), och avslutar med fel bara när något är dött.
+
+`npm run check:laws` (`scripts/check_laws.py`) fäller när ett citat saknas i lagtexten
+eller lagen är upphävd, och nämner beslutade ändringar som inte börjat gälla. Den ser
+ändrad ordalydelse, inte ett nytt undantag i en annan paragraf. Den är inte schemalagd:
+kör den till exempel vid årsskiftet.
 
 Sajten ligger på `buildapp.se/tidslinje/`. Ingen backend, inga hemligheter, inga
 migreringar. Arbetslistan står i `BACKLOG.md` och läget i `HANDOFF.md`.

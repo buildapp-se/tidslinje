@@ -190,5 +190,21 @@ found = cl.targets(events)
 assert len(found) == sum(len(ev["links"]) for ev in events) + sum(1 for ev in events if ev.get("imageCredit"))
 assert cl.targets([{"id": "a", "links": [{"type": "wiki", "url": "u"}], "imageCredit": {"source": "s"}}]) ==     [("a", "wiki", "u"), ("a", "bildkälla", "s")]
 assert cl.targets([], [{"id": "f", "sources": [{"label": "l", "url": "u"}]}]) == [("f", "förbund", "u")]
+assert cl.targets([], [], [{"events": ["a", "b"], "url": "u"}]) == [("a", "lag", "u")]
+
+# Lagkontrollen (check_laws.py) kräver också nät. Här prövas vad den säger om en lagtext.
+spec = importlib.util.spec_from_file_location("laws", Path(__file__).parent / "check_laws.py")
+laws = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(laws)
+law = "Lag\n\nKälla: X\n\n1 § Högst 40\ntimmar.\n\n"
+old, new = "2 § /Upphör att gälla U:2027-04-01/\nFem dagar.\n\n", "2 § /Träder i kraft I:2027-04-01/\n%s dagar.\n"
+assert laws.problems(law, ["Högst 40 timmar"]) == ([], []), "radbrytningen i lagtexten räknas inte"
+assert laws.problems(law, ["Högst 38 timmar"]) == (['saknas: "Högst 38 timmar"'], [])
+assert laws.problems(law + old + new % "Sex", ["Fem dagar"]) == ([], ['ändras 2027-04-01: "Fem dagar"'])
+assert laws.problems(law + old + new % "Fem", ["Fem dagar"]) == ([], []), "samma ordalydelse efter ändringen"
+reprint = law.replace("1 §", "/Ersätts genom omtryck U:2027-04-01/\n1 §")
+assert laws.problems(reprint, ["Högst 40 timmar"]) == ([], ['ändras 2027-04-01: "Högst 40 timmar"'])
+assert laws.problems(reprint + law, ["Högst 40 timmar"]) == ([], [])
+assert laws.problems(law.replace("Källa", "Upphävd: 2009-01-01\nKälla"), ["Högst 40 timmar"]) == (["Upphävd: 2009-01-01"], [])
 
 print(f"alla kontroller OK ({len(events)} händelser)")

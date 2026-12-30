@@ -1,6 +1,7 @@
 import { thumbSrc, cardSrc, isLandmark, linkIcon, LINK_LABEL, hideBroken } from '../shared'
 import { matchHint } from '../search'
 import { relation } from '../born'
+import { todayFor } from '../today'
 
 // Tailwind-klasser per kortstorlek
 const SIZE = {
@@ -48,6 +49,14 @@ export default function EventCard({ event, query = '', born = null, onOpen }) {
     </span>
   )
 
+  // Vad lagen säger nu. Kapas aldrig, och sökningen letar inte här.
+  const today = todayFor(event.id)
+  const todayLine = today && (
+    <span className={`mt-2.5 block border-t border-ink/15 pt-2 leading-relaxed text-ink ${landmark ? 'text-sm md:text-base' : 'text-xs'}`}>
+      <span className="font-bold text-accent">I dag:</span> {today.short}
+    </span>
+  )
+
   // Stor bild: överst på mobil, vänstra halvan på desktop. Bilden har ingen
   // omslutande ruta: göms den av hideBroken tar texten hela bredden. alt är tom
   // eftersom bildtexten står synligt intill.
@@ -68,6 +77,7 @@ export default function EventCard({ event, query = '', born = null, onOpen }) {
             <span className="block text-accent font-bold text-sm mb-1 tracking-wide">{year}</span>
             <span className="block font-semibold text-gray-900 leading-snug text-lg md:text-xl">{event.title}</span>
             <span className="block text-gray-600 text-sm md:text-base mt-1 leading-relaxed">{event.short}</span>
+            {todayLine}
             {links}
             {/* Många bilder är tidstypiska, inte av själva händelsen, och licenserna
                 kräver namn: därför synlig här. Tre rader: två kapade namnet på
@@ -132,6 +142,8 @@ export default function EventCard({ event, query = '', born = null, onOpen }) {
           {hint}
         </span>
       )}
+
+      {todayLine}
 
       {/* Länkikoner */}
       {links}

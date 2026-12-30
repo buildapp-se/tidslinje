@@ -1,0 +1,240 @@
+[
+  {
+    "events": [
+      "1900-barnsbord"
+    ],
+    "short": "rätt till ledighet minst sju veckor före och sju veckor efter förlossningen.",
+    "long": "En kvinnlig arbetstagare har rätt till hel ledighet minst sju veckor före den beräknade förlossningen och sju veckor efter. Är hon inte ledig av annat skäl är två av veckorna obligatoriska.",
+    "law": "Föräldraledighetslagen 4\u00a0§",
+    "sfs": "1995-584",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/foraldraledighetslag-1995584_sfs-1995-584/",
+    "quotes": [
+      "minst sju veckor före den beräknade tidpunkten för förlossningen och sju veckor efter förlossningen",
+      "skall två veckor av denna mammaledighet vara obligatoriska"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1919-rostratt"
+    ],
+    "short": "rösträtt till riksdagen från 18 år.",
+    "long": "Svenska medborgare som har fyllt 18 år och som bor eller någon gång har bott i Sverige får rösta i riksdagsvalet.",
+    "law": "Regeringsformen 3 kap. 4\u00a0§",
+    "sfs": "1974-152",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/",
+    "quotes": [
+      "är eller någon gång har varit bosatt i riket och har fyllt arton år"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1919-8timmar",
+      "1971-arbetstid"
+    ],
+    "short": "högst 40 timmar i veckan i ordinarie arbetstid.",
+    "long": "Den ordinarie arbetstiden får vara högst 40 timmar i veckan. Kollektivavtal kan säga något annat.",
+    "law": "Arbetstidslagen 3 och 5\u00a0§§",
+    "sfs": "1982-673",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arbetstidslag-1982673_sfs-1982-673/",
+    "quotes": [
+      "Den ordinarie arbetstiden får uppgå till högst 40 timmar i veckan",
+      "avvikelser från 5 och 6 §§"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1928-kollektivavtalslagen"
+    ],
+    "short": "fredsplikten finns kvar, nu i medbestämmandelagen.",
+    "long": "Den som är bunden av ett kollektivavtal får inte strejka för att ändra det medan det gäller.",
+    "law": "Medbestämmandelagen (MBL) 41\u00a0§",
+    "sfs": "1976-580",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1976580-om-medbestammande-i-arbetslivet_sfs-1976-580/",
+    "quotes": [
+      "att åstadkomma ändring i avtalet"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1929-arbetsdomstolen"
+    ],
+    "short": "domstolen dömer fortfarande i tvister om kollektivavtal.",
+    "long": "Arbetsdomstolen är första domstol när ett fackförbund, en arbetsgivarorganisation eller en arbetsgivare med eget kollektivavtal väcker en tvist om kollektivavtal.",
+    "law": "Lagen om rättegången i arbetstvister 2 kap. 1\u00a0§",
+    "sfs": "1974-371",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1974371-om-rattegangen-i-arbetstvister_sfs-1974-371/",
+    "quotes": [
+      "Arbetsdomstolen ska som första domstol ta upp och avgöra tvist som väcks av arbetsgivar- eller arbetstagarorganisation"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1936-forhandlingsratt"
+    ],
+    "short": "rätten att vara med i facket skyddas i medbestämmandelagen.",
+    "long": "Föreningsrätten ska lämnas okränkt, och facket har rätt att förhandla med arbetsgivaren för sina medlemmar.",
+    "law": "Medbestämmandelagen (MBL) 7, 8 och 10\u00a0§§",
+    "sfs": "1976-580",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1976580-om-medbestammande-i-arbetslivet_sfs-1976-580/",
+    "quotes": [
+      "Föreningsrätten skall lämnas okränkt",
+      "Arbetstagarorganisation har rätt till förhandling med arbetsgivare"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1938-semesterlagen",
+      "1951-3veckor",
+      "1963-4veckor",
+      "1978-5veckor",
+      "1991-27dagar",
+      "1994-2dagar"
+    ],
+    "short": "25 semesterdagar om året.",
+    "long": "En arbetstagare har rätt till 25 semesterdagar varje semesterår, men bara fem om anställningen börjar efter den 31 augusti under semesteråret. Semesterlönen måste vara intjänad.",
+    "law": "Semesterlagen 4\u00a0§",
+    "sfs": "1977-480",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/",
+    "quotes": [
+      "En arbetstagare har rätt till tjugofem semesterdagar varje semesterår",
+      "endast fem semesterdagar"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1960-kvinnoloner"
+    ],
+    "short": "arbetsgivaren ska kartlägga löneskillnader varje år.",
+    "long": "Varje år ska arbetsgivaren kartlägga och analysera löneskillnader mellan kvinnor och män som gör lika eller likvärdigt arbete.",
+    "law": "Diskrimineringslagen 3 kap. 8\u00a0§",
+    "sfs": "2008-567",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/diskrimineringslag-2008567_sfs-2008-567/",
+    "quotes": [
+      "ska arbetsgivaren varje år kartlägga och analysera"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1966-offentliga"
+    ],
+    "short": "rätten till stridsåtgärder står i grundlagen.",
+    "long": "En förening av arbetstagare har rätt att vidta stridsåtgärder, om inte annat följer av lag eller avtal.",
+    "law": "Regeringsformen 2 kap. 14\u00a0§",
+    "sfs": "1974-152",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kungorelse-1974152-om-beslutad-ny-regeringsform_sfs-1974-152/",
+    "quotes": [
+      "har rätt att vidta stridsåtgärder på arbetsmarknaden, om inte annat följer av lag eller avtal"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1973-styrelserepresentation"
+    ],
+    "short": "två platser i styrelsen från 25 anställda.",
+    "long": "I företag med i genomsnitt minst 25 anställda har de anställda rätt till två ledamöter i styrelsen. Med minst 1\u00a0000 anställda och verksamhet i flera branscher är det tre.",
+    "law": "Lagen om styrelserepresentation för de privatanställda 4\u00a0§",
+    "sfs": "1987-1245",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-19871245-om-styrelserepresentation-for-de_sfs-1987-1245/",
+    "quotes": [
+      "minst 25 arbetstagare har de anställda rätt till två ledamöter i styrelsen",
+      "minst 1 000 arbetstagare, har de anställda rätt till tre ledamöter"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1974-las-fml"
+    ],
+    "short": "en uppsägning ska grunda sig på sakliga skäl.",
+    "long": "En uppsägning från arbetsgivaren ska grunda sig på sakliga skäl. Det kan vara arbetsbrist eller förhållanden som hör till den anställda personligen.",
+    "law": "Lagen om anställningsskydd (LAS) 7\u00a0§",
+    "sfs": "1982-80",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-198280-om-anstallningsskydd_sfs-1982-80/",
+    "quotes": [
+      "Uppsägning från arbetsgivarens sida ska grunda sig på sakliga skäl"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1974-foraldraforsakring"
+    ],
+    "short": "480 dagar med föräldrapenning.",
+    "long": "Föräldrapenning för ett barn lämnas i högst 480 dagar sammanlagt. En förälder kan inte avstå 90 av sina dagar till den andra.",
+    "law": "Socialförsäkringsbalken 12 kap. 12 och 17\u00a0§§",
+    "sfs": "2010-110",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/socialforsakringsbalk-2010110_sfs-2010-110/",
+    "quotes": [
+      "lämnas under högst 480 dagar sammanlagt för föräldrarna",
+      "90 dagar för varje barn"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1976-mbl"
+    ],
+    "short": "arbetsgivaren ska förhandla före viktigare förändringar.",
+    "long": "Innan arbetsgivaren beslutar om en viktigare förändring av verksamheten ska den själv ta initiativ till förhandling med det fack den har kollektivavtal med. Vid synnerliga skäl får den besluta innan.",
+    "law": "Medbestämmandelagen (MBL) 11\u00a0§",
+    "sfs": "1976-580",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1976580-om-medbestammande-i-arbetslivet_sfs-1976-580/",
+    "quotes": [
+      "Innan arbetsgivare beslutar om viktigare förändring av sin verksamhet, skall han på eget initiativ förhandla"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1977-arbetsmiljolagen"
+    ],
+    "short": "skyddsombud får stoppa farligt arbete.",
+    "long": "Vid omedelbar och allvarlig fara för liv eller hälsa kan skyddsombudet avbryta arbetet i väntan på Arbetsmiljöverket, om arbetsgivaren inte rättar till felet genast.",
+    "law": "Arbetsmiljölagen 6 kap. 7\u00a0§",
+    "sfs": "1977-1160",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arbetsmiljolag-19771160_sfs-1977-1160/",
+    "quotes": [
+      "kan skyddsombudet bestämma att arbetet ska avbrytas"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "1979-jamstalldhetslagen"
+    ],
+    "short": "förbudet står i diskrimineringslagen och gäller fler grunder än kön.",
+    "long": "En arbetsgivare får inte diskriminera den som är anställd eller söker arbete. Kön är en av sju grunder.",
+    "law": "Diskrimineringslagen 1 kap. 1\u00a0§ och 2 kap. 1\u00a0§",
+    "sfs": "2008-567",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/diskrimineringslag-2008567_sfs-2008-567/",
+    "quotes": [
+      "En arbetsgivare får inte diskriminera den som",
+      "oavsett kön, könsöverskridande identitet eller uttryck, etnisk tillhörighet, religion eller annan trosuppfattning, funktionsnedsättning, sexuell läggning eller ålder"
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "events": [
+      "2007-ava"
+    ],
+    "short": "ersatt av särskild visstidsanställning.",
+    "long": "En särskild visstidsanställning övergår till en tillsvidareanställning när den sammanlagt har varat i mer än tolv månader hos samma arbetsgivare under en femårsperiod.",
+    "law": "Lagen om anställningsskydd (LAS) 5 och 5 a\u00a0§§",
+    "sfs": "1982-80",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-198280-om-anstallningsskydd_sfs-1982-80/",
+    "quotes": [
+      "för särskild visstidsanställning",
+      "sammanlagt mer än tolv månader"
+    ],
+    "checked": "2026-12-30"
+  }
+]

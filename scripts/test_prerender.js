@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { dateText, todayFor } from '../src/today.js'
 import { SITE, esc, page, pageUrl, sitemap } from './prerender.js'
 
 const events = JSON.parse(
@@ -20,6 +21,10 @@ for (const e of events) {
   assert.ok(html.includes(`href="/tidslinje/#${e.id}"`), e.id)
   // Sidan mäts av Cloudflares beacon, så integritetspolicyn ska gå att nå.
   assert.ok(html.includes('<a href="/tidslinje/integritet.html">Integritetspolicy</a>'), e.id)
+  // Lagkorten säger vad som gäller i dag, med lagen som länk; andra sidor har inget block.
+  const today = todayFor(e.id)
+  assert.equal(html.includes('class="idag"'), Boolean(today), e.id)
+  if (today) for (const part of [`<p>${esc(today.long)}</p>`, `<a href="${today.url}">${today.law}</a>`, `Kontrollerat ${dateText(today.checked)}<`]) assert.ok(html.includes(part), `${e.id}: ${part}`)
   for (const link of e.links) assert.ok(html.includes(`href="${esc(link.url)}"`), `${e.id}: ${link.url}`)
   if (e.image) {
     assert.ok(html.includes(`<meta property="og:image" content="${SITE}${e.image}">`), e.id)

@@ -4,6 +4,7 @@ import unions from '../data/unions.json'
 import { filterEvents, ALL_COUNTRIES } from '../search'
 import { eventFromHash } from '../link'
 import { parseBorn } from '../born'
+import { todayFor } from '../today'
 import { placeMarks } from '../unions'
 import { EPOCHS } from '../epochs'
 import { kept, keep } from '../keep'
@@ -146,6 +147,10 @@ export default function Timeline() {
 
       <Born value={bornText} onChange={setBornText} events={sorted} onOpen={openEvent} />
       <Union union={union} onChange={setUnionId} events={sorted} marked={marks.some((m) => m.union)} onOpen={openEvent} />
+
+      {visible.some((e) => todayFor(e.id)) && (
+        <p className="mb-10 text-sm text-ink/70">Kort med ”I dag” visar vad lagen säger nu.</p>
+      )}
 
       {EPOCHS.map((epoch) => (
         <EpochGroup

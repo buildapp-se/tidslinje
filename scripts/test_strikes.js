@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
-  EVENT_PLACES, FIRST, LAST, eventsAt, nationalUpTo, nearest, placeAt, readPlaces, searchPlaces, summary, totalUpTo,
+  EVENT_PLACES, FIRST, LAST, eventsAt, labels, nationalUpTo, nearest, placeAt, readPlaces, searchPlaces, summary, totalUpTo,
 } from '../src/strikes.js'
 
 const read = (path) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf-8')
@@ -55,11 +55,20 @@ for (const name of ['Stockholm', 'Kiruna', 'Kramfors']) {
 }
 
 // Trycket på kartan: närmast inom räckhåll, och bara prickar som syns det året.
+const radius = (n) => 5 * Math.sqrt(n)
 const kramfors = find('Kramfors')
-assert.equal(placeAt(places, find('Malmö'), LAST, 100).name, 'Malmö')
-assert.equal(placeAt(places, find('Malmö'), 1870, 10), null, 'ingen prick i Malmö före 1883')
-assert.equal(placeAt(places, { x: 0, y: 0 }, LAST, 100), null)
-assert.equal(placeAt(places, kramfors, LAST, 100).total, Math.max(...places.filter((p) => p.x === kramfors.x && p.y === kramfors.y).map((p) => p.total)), 'störst vinner på samma punkt')
+assert.equal(placeAt(places, find('Malmö'), LAST, 100, radius).name, 'Malmö')
+assert.equal(placeAt(places, find('Malmö'), 1870, 10, radius), null, 'ingen prick i Malmö före 1883')
+assert.equal(placeAt(places, { x: 0, y: 0 }, LAST, 100, radius), null)
+assert.equal(placeAt(places, kramfors, LAST, 100, radius).total, Math.max(...places.filter((p) => p.x === kramfors.x && p.y === kramfors.y).map((p) => p.total)), 'störst vinner på samma punkt')
+
+const malmo = find('Malmö')
+assert.equal(placeAt(places, { x: malmo.x + 85, y: malmo.y }, LAST, 100, radius).name, 'Malmö', 'ett tryck på den stora pricken är orten själv, inte en liten under den')
+
+// Namnen på kartan: en prick utanför kanten får inget namn, det kapades ("Karlsk").
+const dot = (name, x, y) => ({ place: { id: name, name }, x, y, r: 5, n: 3 })
+const named = labels([dot('Vänster', -9, 50), dot('Höger', 309, 90), dot('Mitten', 150, 130)], null, 300, 300, 1, 0, 0)
+assert.deepEqual(named.map((l) => l.text), ['Mitten'])
 
 // Händelserna finns i båda filerna, inom kartans år.
 for (const [id, name, county] of EVENT_PLACES) {

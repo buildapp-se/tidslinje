@@ -59,13 +59,15 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 export const nearest = (places, place, limit = 5) =>
   places.filter((p) => p !== place).sort((a, b) => distance(a, place) - distance(b, place)).slice(0, limit)
 
-// Pricken man menade: den närmaste som syns inom räckhåll. Ligger flera orter på samma
-// punkt vinner den största; de andra står under "Närmaste orter".
-export function placeAt(places, point, year, reach) {
+// Pricken man menade: den vars kant är närmast, inom räckhåll. Mätt från mitten gav ett tryck
+// på Malmös stora prick en liten ort under den. Ligger flera på samma punkt vinner den
+// största; de andra går att söka fram eller står under "Närmaste orter".
+export function placeAt(places, point, year, reach, radius) {
   let best = null
   for (const place of places) {
-    const d = distance(place, point)
-    if (d <= reach && (!best || d < best.d) && totalUpTo(place.series, year) > 0) best = { place, d }
+    const n = totalUpTo(place.series, year)
+    const d = distance(place, point) - radius(n)
+    if (n > 0 && d <= reach && (!best || d < best.d)) best = { place, d }
   }
   return best?.place ?? null
 }
@@ -83,6 +85,28 @@ export function summary({ total, years }) {
   if (top === 1) return `${start}, aldrig mer än en på ett år.`
   if (tops.length > 3) return `${start}, som mest ${top} på ett år.`
   return `${start}, flest ${list(tops)} (${top}${tops.length > 1 ? ' vardera' : ''}).`
+}
+
+// Namn på de största orterna, så långt de får plats utan att krocka med varandra eller med
+// en annan namngiven prick. Den valda går först. I väster hamnar namnet i havet till vänster.
+export function labels(dots, chosen, w, h, rem, west, apart) {
+  const out = []
+  for (const dot of [...(chosen ? [chosen] : []), ...dots]) {
+    if (out.length > 7) break
+    if (dot.place === chosen?.place && out.length) continue
+    if (dot.x < 0 || dot.x > w) continue // pricken är utanför kartan, och då kapades namnet vid kanten
+    const text = dot === chosen ? `${dot.place.name}: ${thousands(dot.n)}` : dot.place.name
+    const wide = (text.length * (dot === chosen ? 8 : 6.6) + 4) * rem
+    const fits = { right: dot.x + dot.r + 4 + wide < w, left: dot.x - dot.r - 4 - wide > 0 }
+    const right = dot.x < west ? !fits.left : fits.right
+    if (!fits[right ? 'right' : 'left']) continue
+    const from = right ? dot.x - dot.r : dot.x - dot.r - 4 - wide
+    const box = { left: from, right: from + 2 * dot.r + 4 + wide, top: dot.y - 9 * rem - apart, bottom: dot.y + 9 * rem + apart }
+    if (box.top < -apart || box.bottom > h + apart) continue
+    if (out.some((o) => box.left < o.box.right && o.box.left < box.right && box.top < o.box.bottom && o.box.top < box.bottom)) continue
+    out.push({ dot, text, right, box })
+  }
+  return out
 }
 
 export const eventsAt = (place) =>

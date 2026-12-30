@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import events from '../data/events.json'
 import data from '../data/strikes.json'
 import {
-  CRITIQUE, FIRST, LAST, SOURCES, eventsAt, nationalUpTo, nearest, placeAt, readPlaces, searchPlaces, stoppages, summary, totalUpTo,
+  CRITIQUE, FIRST, LAST, SOURCES, eventsAt, labels, nationalUpTo, nearest, placeAt, readPlaces, searchPlaces, stoppages, summary, totalUpTo,
 } from '../strikes'
 import { thousands } from '../worktime'
 import { back } from '../keep'
@@ -24,27 +24,6 @@ const START = Math.min(...PLACES.map((p) => p.years[0][0]))
 const NEAR = 2500 // kartans enhet är 100 meter: 250 km syns runt en vald ort
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-
-// Namn på de största orterna, så långt de får plats utan att krocka med varandra eller med
-// en annan namngiven prick. Den valda går först. I väster hamnar namnet i havet till vänster.
-function labels(dots, chosen, w, h, rem, west, apart) {
-  const out = []
-  for (const dot of [...(chosen ? [chosen] : []), ...dots]) {
-    if (out.length > 7) break
-    if (dot.place === chosen?.place && out.length) continue
-    const text = dot === chosen ? `${dot.place.name}: ${thousands(dot.n)}` : dot.place.name
-    const wide = (text.length * (dot === chosen ? 8 : 6.6) + 4) * rem
-    const fits = { right: dot.x + dot.r + 4 + wide < w, left: dot.x - dot.r - 4 - wide > 0 }
-    const right = dot.x < west ? !fits.left : fits.right
-    if (!fits[right ? 'right' : 'left']) continue
-    const from = right ? dot.x - dot.r : dot.x - dot.r - 4 - wide
-    const box = { left: from, right: from + 2 * dot.r + 4 + wide, top: dot.y - 9 * rem - apart, bottom: dot.y + 9 * rem + apart }
-    if (box.top < -apart || box.bottom > h + apart) continue
-    if (out.some((o) => box.left < o.box.right && o.box.left < box.right && box.top < o.box.bottom && o.box.top < box.bottom)) continue
-    out.push({ dot, text, right, box })
-  }
-  return out
-}
 
 // Mittpunkten för en ort nära kusten, flyttad så att inte halva kartan blir hav.
 const inside = (at, view, size) => (view > size ? size / 2 : Math.min(Math.max(at, view / 2 - 150), size - view / 2 + 150))
@@ -87,7 +66,7 @@ function SwedenMap({ year, place, zoomed, onPick }) {
         onClick={(e) => {
           const box = e.currentTarget.getBoundingClientRect()
           const point = { x: (e.clientX - box.left - dx) / scale, y: (e.clientY - box.top - dy) / scale }
-          const hit = placeAt(PLACES, point, year, 24 / scale)
+          const hit = placeAt(PLACES, point, year, 24 / scale, (n) => radius(n) / scale)
           if (hit) onPick(hit)
         }}
         className="block w-full cursor-pointer text-xs"
@@ -108,7 +87,7 @@ function SwedenMap({ year, place, zoomed, onPick }) {
         {chosen && <circle cx={chosen.x} cy={chosen.y} r={chosen.r + 2} fill="none" stroke="currentColor" strokeWidth="2.5" />}
         <g fill="currentColor" strokeWidth="4" strokeLinejoin="round" className="stroke-white [paint-order:stroke] forced-colors:stroke-[Canvas]">
           {labels(dots, chosen, w, h, rem, near ? 0 : w / 2 - 0.08 * WIDTH * scale, near ? 0 : 6 * rem).map(({ dot, text, right }) => (
-            <text key={dot.place.id} x={right ? dot.x + dot.r + 4 : dot.x - dot.r - 4} y={dot.y} dy="0.35em" textAnchor={right ? 'start' : 'end'} className={dot === chosen ? 'text-sm font-bold' : undefined}>
+            <text key={dot.place.id} x={right ? dot.x + dot.r + 4 : dot.x - dot.r - 4} y={dot.y} dy="0.35em" textAnchor={right ? 'start' : 'end'} onClick={(e) => { e.stopPropagation(); onPick(dot.place) }} className={dot === chosen ? 'text-sm font-bold' : undefined}>
               {text}
             </text>
           ))}
@@ -135,7 +114,8 @@ function YearBars({ place, year }) {
           <rect key={y} x={x(y)} y={bottom - (n / max) * (bottom - top)} width={Math.max(2, step * 0.8)} height={(n / max) * (bottom - top)} fill="currentColor" fillOpacity={y <= year ? 1 : 0.3} className={DOT} />
         ))}
         <line x1="0" x2={w} y1={bottom} y2={bottom} stroke="currentColor" strokeOpacity="0.6" />
-        {[1860, 1880, 1900, 1920].map((y) => (
+        {/* Med förstorad text på smal skärm gick 1920 in i det sista året. */}
+        {[1860, 1880, 1900, 1920].filter((y) => x(y) + 70 * rem < w).map((y) => (
           <text key={y} x={x(y)} y={h - 5 * rem} fill="currentColor" fillOpacity="0.75">{y}</text>
         ))}
         <text x={w} y={h - 5 * rem} textAnchor="end" fill="currentColor" fillOpacity="0.75">{LAST}</text>
@@ -169,7 +149,7 @@ export default function StrikeMapView() {
   }, [playing])
   useEffect(() => { if (year === LAST) setPlaying(false) }, [year])
 
-  // På telefon ligger svaret under kartan: rulla till diagrammets slut, då syns både det och kartan.
+  // På telefon ligger svaret under kartan: rulla till det, men inte längre än att den valda orten syns på kartan.
   useEffect(() => {
     if (place) answer.current.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' })
   }, [place])
@@ -240,7 +220,7 @@ export default function StrikeMapView() {
         <div className="mt-2 sm:col-start-2 sm:mt-5">
           <p className="flex flex-wrap items-end justify-between gap-x-4 tabular-nums">
             <span><span className="block text-sm">Till och med</span>{' '}<span className="block text-2xl leading-8 font-bold sm:text-3xl sm:leading-10">{year}</span></span>{' '}
-            <span className="text-right"><span className="block text-sm">kända arbetsnedläggelser i landet</span>{' '}<span className="block text-2xl leading-8 font-bold sm:text-3xl sm:leading-10">{thousands(nationalUpTo(data, year))}</span></span>
+            <span className="text-right"><span className="block text-sm">Kända arbetsnedläggelser i landet</span>{' '}<span className="block text-2xl leading-8 font-bold sm:text-3xl sm:leading-10">{thousands(nationalUpTo(data, year))}</span></span>
           </p>
           <label htmlFor="kartar" className="sr-only">Till och med år</label>
           <input
@@ -280,8 +260,9 @@ export default function StrikeMapView() {
           {place && (
             <>
               {place.also && <p className="mt-1 text-sm text-ink/70">I källan även {place.also}.</p>}
+              {/* Marginalen låter diagrammets början sticka upp, så att man ser att det finns mer. */}
+              <div ref={answer} className="scroll-mb-24" />
               <YearBars place={place} year={year} />
-              <div ref={answer} />
               <details>
                 <summary className={DETAILS}>År för år</summary>
                 <p className="text-sm leading-relaxed">{place.years.map(([y, n]) => `${y}: ${n}`).join(', ')}.</p>

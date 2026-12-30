@@ -434,12 +434,16 @@ Byggt efter en jämförelse med Trade Union Ancestors, University of Washingtons
 
 Tre andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" för födelseåret (Födelseår 2026-12-29), nu enkel att bygga med samma funktion som förbunden, karta (Arbetsåret 2026-12-29) och strejkdagar per år (Rita kurvan 2026-12-29).
 
-## Strejkkartan 2026-12-30 (parkerad, inte publicerad)
+## Strejkkartan 2026-12-30
 
-Vald efter en jämförelse med University of Washingtons strejkkartor, Labor Action Tracker (Cornell), WISERD UnionMaps och TimeMapper. Koden ligger på den lokala grenen `forska15-karta/2026-12-30`, inte på `main`.
+Vald efter en jämförelse med University of Washingtons strejkkartor, Labor Action Tracker (Cornell), WISERD UnionMaps och TimeMapper. Parkerades först utan webbläsarkontroll, granskad och publicerad samma dag.
 
-- [ ] `[P2]` Vyn "Karta: strejkade de på din ort?": sök en ort eller tryck på Sverigekartan och se kända strejker och lockouter 1859 till 1938, år för år. Byggd: datan, sökning, karta, årsreglage, uppspelning, ortens diagram och "Om siffrorna". `npm test` och bygget går igenom, skärmbilder sedda vid 393 och 1280 px, första laddningen växer med 1,3 KB. **Kvar före publicering:** webbläsarkontrollen (tangentbord, tryck, bakåt, uppspelning, axe, 320 px, 200 % text, tvingade färger, WebKit och Firefox) nekades i sessionen och är inte körd. Två kända fel: namn på orter precis utanför kartans kant kapas ("Karlsk"), och "kända arbetsnedläggelser i landet" ska ha versal.
-- [x] Datan granskad 2026-12-30: DataverseNL, doi 10.34894/49KG6B, CC0 enligt deras API. 4 686 rader, 8 546 arbetsnedläggelser, varav 93 utan plats. Filen saknar län, Stockholm är märkt oprecist från 1903 och samma stad står under flera stavningar (Helsingborg 111, Hälsingborg 77). Hur det är löst står i `scripts/build_strikes.py` på grenen.
+- [x] `[P2]` Vyn "Karta: strejkade de på din ort?": sök en ort eller tryck på Sverigekartan och se kända strejker och lockouter 1859 till 1938, år för år. Byggd: datan, sökning, karta, årsreglage, uppspelning, ortens diagram och "Om siffrorna". `npm test` och bygget går igenom, skärmbilder sedda vid 393 och 1280 px, första laddningen växer med 1,3 KB. Använd i Chromium och WebKit vid 393 och 1280 px och i Firefox vid 1280 px: tangentbord, tryck, udda sökord, uppspelning, omladdning, bakåt och framåt, axe 0 fel, 320 px, 200 % text och tvingade färger (Chromium).
+- [x] `[P2]` (granskning samma dag, kontroll i `test_strikes.js` som föll före) Ett tryck på Malmös stora prick valde Rönneholm, en liten ort under den. Avståndet räknas nu från prickens kant, och namnen på kartan går att trycka på.
+- [x] `[P2]` (granskning samma dag, kontroll i `test_strikes.js` som föll före) Namn på orter utanför kartans kant kapades ("Karlsk"), i nästan varje närbild: 12 av 18 provade orter vid 393 px, nu 0.
+- [x] `[P3]` (granskning samma dag) På telefon rullade den valda orten ut ur bild när svaret kom; nu syns pricken, namnet och början av diagrammet. Med 200 % text gick 1920 och 1938 ihop under diagrammet. "Kända arbetsnedläggelser i landet" har versal.
+- [x] Datafilen byggd om från källan vid granskningen: samma innehåll.
+- [x] Datan granskad 2026-12-30: DataverseNL, doi 10.34894/49KG6B, CC0 enligt deras API. 4 686 rader, 8 546 arbetsnedläggelser, varav 93 utan plats. Filen saknar län, Stockholm är märkt oprecist från 1903 och samma stad står under flera stavningar (Helsingborg 111, Hälsingborg 77). Hur det är löst står i `scripts/build_strikes.py`.
 - [ ] `[P3]` `needs-triage` Karta med bara tidslinjens egna händelser. Enklare, men få av de 77 har en tydlig plats.
 - [ ] `[P3]` `needs-triage` Spel där gruppen förhandlar: välj väg 1906, 1909 eller 1938 och se vad som hände. Bra på kurs, kräver mycket text med källor.
 - [ ] `[P3]` `needs-triage` "På dagen": händelsen som hände i dag. Datafilen saknar datum, och de flesta dagar blir tomma.

@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import events from '../data/events.json'
+import unions from '../data/unions.json'
 import { filterEvents, ALL_COUNTRIES } from '../search'
 import { eventFromHash } from '../link'
 import { parseBorn } from '../born'
+import { placeMarks } from '../unions'
 import { EPOCHS } from '../epochs'
 import { kept, keep } from '../keep'
 import Born from './Born'
+import Union from './Union'
 import EpochGroup from './EpochGroup'
 import Modal from './Modal'
 
@@ -32,12 +35,16 @@ export default function Timeline() {
   const [country, setCountry] = useState(kept.country ?? ALL_COUNTRIES)
   const [bornText, setBornText] = useState(kept.born ?? '')
   useEffect(() => keep({ query, country, born: bornText }), [query, country, bornText])
+  // Förbundet ligger med flit bara här, inte i `keep`, adressen eller någon lagring:
+  // facktillhörighet är en känslig personuppgift (GDPR artikel 9) och kursdatorer delas.
+  // Valet är därför borta efter en omladdning eller ett besök i en annan vy.
+  const [unionId, setUnionId] = useState('')
 
   const sorted = [...events].sort((a, b) => a.year - b.year)
   const visible = filterEvents(sorted, { query, country })
   const born = parseBorn(bornText, events)
-  // Märket "här föds du" står före den första synliga händelsen efter födelseåret.
-  const markerId = born === null ? undefined : visible.find((e) => e.year > born)?.id
+  const union = unions.find((u) => u.id === unionId)
+  const marks = placeMarks(visible, born, union)
   const filtering = query.trim() !== '' || country !== ALL_COUNTRIES
 
   // Bakåt och framåt i webbläsaren (och en hash som skrivs in för hand) ger
@@ -138,6 +145,7 @@ export default function Timeline() {
       </p>
 
       <Born value={bornText} onChange={setBornText} events={sorted} onOpen={openEvent} />
+      <Union union={union} onChange={setUnionId} events={sorted} marked={marks.some((m) => m.union)} onOpen={openEvent} />
 
       {EPOCHS.map((epoch) => (
         <EpochGroup
@@ -146,7 +154,7 @@ export default function Timeline() {
           events={visible.filter((e) => e.epoch === epoch.id)}
           query={query}
           born={born}
-          markerId={markerId}
+          marks={marks}
           onOpen={openEvent}
         />
       ))}

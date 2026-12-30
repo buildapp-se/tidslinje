@@ -3,6 +3,7 @@
 // Vite läser JSX-filerna åt node, så inget testramverk och ingen webbläsare
 // behövs. Det som kräver en riktig sida (fokus, rullning) prövas inte här.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
@@ -208,6 +209,45 @@ try {
   assert.ok(!marks().includes('märke'), 'inget märke när ingen synlig händelse är senare')
   keep({ query: '', born: '1899' })
   assert.ok(!marks().includes('märke'), 'inget märke för ett år utanför gränserna')
+  keep({ query: 'strejk 1909', country: 'sverige', born: '' })
+
+  // Förbundet: valet får aldrig hamna i historiken eller adressen (känslig personuppgift).
+  const { default: Union } = await vite.ssrLoadModule('/src/components/Union.jsx')
+  const { default: unions } = await vite.ssrLoadModule('/src/data/unions.json')
+  history.state = null
+  keep({ query: '', country: 'alla', born: '' })
+  calls = []
+  const before = JSON.stringify(history.state)
+  let chosen
+  renderToStaticMarkup(createElement(() => {
+    chosen = walk(Timeline({}))
+    const { union, onChange } = chosen.find((n) => n.type === Union).props
+    if (!union) onChange('if-metall') // React ritar om med valet, som när besökaren väljer
+    return null
+  }))
+  const { union: picked, marked } = chosen.find((n) => n.type === Union).props
+  assert.equal(picked.name, 'IF Metall')
+  assert.equal(marked, true)
+  const drawn = renderToStaticMarkup(createElement('div', null, chosen.filter((n) => n.type === EpochGroup)))
+  assert.deepEqual([...drawn.matchAll(/data-union-mark[^>]*>(\d+)/g)].map((m) => m[1]), ['1888', '1891', '1993', '1994', '2006'])
+  assert.deepEqual([calls, JSON.stringify(history.state)], [[], before], 'valet lämnar inga spår')
+  // Effekter körs inte här, så det som Timeline sparar läses ur källkoden.
+  const saved = readFileSync(new URL('../src/components/Timeline.jsx', import.meta.url), 'utf-8').match(/keep\(.*?\)/g)
+  assert.deepEqual(saved, ['keep({ query, country, born: bornText })'], 'förbundet får inte sparas')
+  // Rutan som öppnas med ett förbund valt lägger ett steg: inte heller där.
+  opener(chosen)(events[0])
+  assert.ok(!/metall|union|forbund/i.test(JSON.stringify([history.state, calls])), 'inget om förbundet i steget')
+  assert.equal(render(Timeline).find((n) => n.type === Union).props.union, undefined, 'valet är borta när sidan laddas om')
+  const panel2 = (props) => renderToStaticMarkup(createElement(Union, { events, onChange() {}, onOpen() {}, ...props }))
+  assert.ok(panel2({ union: undefined }).includes('autoComplete="off"'))
+  assert.ok(!panel2({ union: undefined }).includes('<h2'), 'ingen panel utan val')
+  for (const u of unions) {
+    const html = panel2({ union: u, marked: true })
+    assert.equal(html.includes('Händelser i tidslinjen'), u.events.length > 0, u.id)
+    assert.equal(html.split('rel="noopener noreferrer"').length - 1, u.sources.length, u.id)
+    assert.ok(!html.includes('disabled=""'), u.id)
+  }
+  assert.ok(panel2({ union: unions[0], marked: false }).includes('disabled=""'), 'inget att visa när sökningen inte ger något')
   keep({ query: 'strejk 1909', country: 'sverige', born: '' })
 
   const { newGame, place, rightIndex } = await vite.ssrLoadModule('/src/game.js')

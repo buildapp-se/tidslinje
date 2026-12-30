@@ -2,7 +2,28 @@ import { Fragment } from 'react'
 import EventCard from './EventCard'
 import { isLandmark } from '../shared'
 
-export default function EpochGroup({ epoch, events, query, born, markerId, onOpen }) {
+// Årtal mellan korten: "här föds du" fyllt, förbundets steg med bara kontur.
+// Flera i rad hålls ihop. tabIndex: "Visa i tidslinjen" flyttar fokus till det första.
+function Marks({ marks }) {
+  return marks.map((mark, i) => (
+    <div key={mark.text} className={`relative z-10 flex items-center md:justify-center ${i < marks.length - 1 ? 'mb-3' : 'mb-8'}`}>
+      <span className="flex w-6 flex-none justify-center md:hidden">
+        <span className={`h-4 w-4 rounded-full border-2 ${mark.union ? 'border-accent bg-white' : 'border-white bg-accent'}`} />
+      </span>
+      {/* Kanten syns i tvingade färger, där bakgrunden försvinner. */}
+      <p
+        {...(mark.union && { tabIndex: -1, 'data-union-mark': true })}
+        className={`ml-3 border border-accent px-4 py-1.5 text-sm font-semibold [overflow-wrap:anywhere] md:ml-0 ${mark.union
+          ? 'rounded-2xl bg-white text-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent'
+          : 'rounded-full bg-accent text-white'}`}
+      >
+        {mark.text}
+      </p>
+    </div>
+  ))
+}
+
+export default function EpochGroup({ epoch, events, query, born, marks = [], onOpen }) {
   if (events.length === 0) return null
   let narrow = 0 // korten med stor bild går över hela bredden och räknas inte i vänster/höger
 
@@ -35,17 +56,7 @@ export default function EpochGroup({ epoch, events, query, born, markerId, onOpe
 
           return (
             <Fragment key={event.id}>
-              {event.id === markerId && (
-                <div className="relative z-10 mb-8 flex items-center md:justify-center">
-                  <span className="flex w-6 flex-none justify-center md:hidden">
-                    <span className="h-4 w-4 rounded-full border-2 border-white bg-accent" />
-                  </span>
-                  {/* Kanten syns i tvingade färger, där bakgrunden försvinner. */}
-                  <p className="ml-3 rounded-full border border-accent bg-accent px-4 py-1.5 text-sm font-semibold text-white [overflow-wrap:anywhere] md:ml-0">
-                    {born}: här föds du
-                  </p>
-                </div>
-              )}
+              <Marks marks={marks.filter((m) => m.at === event.id && !m.after)} />
               <div
                 /*
                   Grid på mobil:  [1.5rem dot-kolumn | 1fr kort-kolumn]
@@ -67,6 +78,7 @@ export default function EpochGroup({ epoch, events, query, born, markerId, onOpe
                   <EventCard event={event} query={query} born={born} onOpen={onOpen} />
                 </div>
               </div>
+              <Marks marks={marks.filter((m) => m.at === event.id && m.after)} />
             </Fragment>
           )
         })}

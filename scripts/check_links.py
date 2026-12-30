@@ -1,4 +1,4 @@
-"""Går igenom alla länkar och bildkällor i events.json.  Kör:  npm run check:links
+"""Går igenom alla länkar och bildkällor i events.json och källorna i unions.json.  Kör:  npm run check:links
 
 Bara Pythons standardbibliotek. Ligger utanför `npm test`, som ska gå utan nät.
 Skiljer på tre utfall, eftersom de kräver olika saker av den som läser:
@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 EVENTS = Path(__file__).parent.parent / "src/data/events.json"
+UNIONS = EVENTS.with_name("unions.json")
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; tidslinje-lankkontroll/1.0)", "Accept-Language": "sv"}
 DEAD, BLOCKED, UNSURE, OK = "död", "spärrad", "osäker", "ok"
 
@@ -30,13 +31,15 @@ def verdict(status):
     return OK
 
 
-def targets(events):
-    """(händelsens id, vad länken är, url) för varje länk och bildkälla."""
+def targets(events, unions=()):
+    """(id, vad länken är, url) för varje länk, bildkälla och förbundskälla."""
     out = []
     for ev in events:
         out += [(ev["id"], link["type"], link["url"]) for link in ev.get("links", [])]
         if ev.get("imageCredit", {}).get("source"):
             out.append((ev["id"], "bildkälla", ev["imageCredit"]["source"]))
+    for union in unions:
+        out += [(union["id"], "förbund", source["url"]) for source in union["sources"]]
     return out
 
 
@@ -62,7 +65,7 @@ def fetch(url, retry=True):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    todo = targets(json.loads(EVENTS.read_text("utf-8")))
+    todo = targets(json.loads(EVENTS.read_text("utf-8")), json.loads(UNIONS.read_text("utf-8")))
     # ponytail: fyra trådar utan paus per värd. Börjar Wikimedia svara 429 på
     # bildkällorna: sänk till en tråd, de är hälften av alla adresser.
     with ThreadPoolExecutor(4) as pool:

@@ -189,5 +189,6 @@ assert cl.ascii_url("https://x.se/a%C3%B6_(b)") == "https://x.se/a%C3%B6_(b)"
 found = cl.targets(events)
 assert len(found) == sum(len(ev["links"]) for ev in events) + sum(1 for ev in events if ev.get("imageCredit"))
 assert cl.targets([{"id": "a", "links": [{"type": "wiki", "url": "u"}], "imageCredit": {"source": "s"}}]) ==     [("a", "wiki", "u"), ("a", "bildkälla", "s")]
+assert cl.targets([], [{"id": "f", "sources": [{"label": "l", "url": "u"}]}]) == [("f", "förbund", "u")]
 
 print(f"alla kontroller OK ({len(events)} händelser)")

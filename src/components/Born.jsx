@@ -9,9 +9,9 @@ export default function Born({ value, onChange, events, onOpen }) {
   const invalid = born === null && value.trim() !== '' && (left || value.trim().length === 4)
 
   return (
-    <div className="mb-10">
+    <div className="mb-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <label htmlFor="fodelsear" className="text-sm font-semibold text-ink">Vilket år är du född?</label>
+        <label htmlFor="fodelsear" className="text-sm font-semibold text-ink sm:w-40">Vilket år är du född?</label>
         <input
           ref={field}
           id="fodelsear"

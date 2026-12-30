@@ -4,13 +4,25 @@ status: active
 currentGoal: "Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 70 med bild, alla med källa."
 nextAction: "Bildfrågan är avgjord 2026-12-29 och väntar inte på Patrik. En agent kan söka fri bild till de sju händelser som saknar en, skälen står i NO_AUTO_IMAGE."
 blockers: []
-reviewedAt: 2026-12-29
+reviewedAt: 2026-12-30
 ---
 **2026-11-17:** uppdateringsrundan: `npm update` inom intervallen (vite 8.3.8, plugin-react 6.3, tailwind 4.3.5), pushat till main, sajten omdeployad. `npm audit` 9 high före och efter: alla är picomatch <=4.0.7 (ingen fixad version finns) bakom vite och gh-pages, se BACKLOG. Inga majors utestående.
 
 **2026-11-02:** kontaktadressen är nu `kontakt@buildapp.se` (förut `kontakt@orgutveckling.se`). Integritetstexten version 1.2.
 
 # Handoff: tidslinje
+
+## 2026-12-30: välj ett förbund, grenen `forska13/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230d`)
+
+Klar. En lista under födelseåret: välj ett av 21 förbund och se när det bildades,
+vad det växte fram ur och var i tidslinjen det hände. Detaljer under "Välj ett
+förbund 2026-12-30" i BACKLOG, reglerna i CONTEXT (läs integritetsregeln innan du
+rör valet). Inte provad på riktig telefon eller skärmläsare.
+
+**Val tagna åt Patrik:** (1) urvalet på 21 förbund, utan ST. (2) Valet glöms vid
+omladdning och när man öppnar spelet, kurvan eller arbetsåret, eftersom
+facktillhörighet är en känslig uppgift. (3) Namnbyten står i panelen men får
+oftast inget märke i tidslinjen.
 
 ## 2026-12-29: granskning av stora bilder, grenen `forska9-prov/2026-12-29` (worktree `C:/dev/_wt/tidslinje-1229kr`)
 

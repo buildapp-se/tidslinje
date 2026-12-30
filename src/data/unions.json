@@ -1,0 +1,830 @@
+[
+  {
+    "id": "byggnads",
+    "name": "Byggnads",
+    "group": "LO",
+    "formed": 1949,
+    "steps": [
+      {
+        "year": 1889,
+        "text": "Svenska träarbetareförbundet bildades. När det delades 1924 blev den ena delen Svenska byggnadsträarbetareförbundet.",
+        "label": "här börjar Byggnads historia"
+      },
+      {
+        "year": 1949,
+        "text": "Byggnads bildades av byggnadsträarbetarna, väg- och vattenbyggnadsarbetarna samt grovarbetare och rörarbetare från två andra förbund.",
+        "label": "Byggnads bildas"
+      },
+      {
+        "year": 1961,
+        "text": "Svenska murareförbundet gick upp i Byggnads.",
+        "label": "murarna går upp i Byggnads"
+      },
+      {
+        "year": 2000,
+        "text": "Svenska bleck- och plåtslagareförbundet gick upp i Byggnads.",
+        "label": "plåtslagarna går upp i Byggnads"
+      },
+      {
+        "year": 2024,
+        "text": "Svenska målareförbundet gick upp i Byggnads.",
+        "label": "målarna går upp i Byggnads"
+      }
+    ],
+    "events": [
+      "1889-traarbetare",
+      "2007-lex-laval",
+      "2015-huvudentreprenad"
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia: Svenska byggnadsarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_byggnadsarbetaref%C3%B6rbundet"
+      },
+      {
+        "label": "Wikipedia: Svenska träarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_tr%C3%A4arbetaref%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "elektrikerna",
+    "name": "Elektrikerna",
+    "group": "LO",
+    "formed": 1906,
+    "steps": [
+      {
+        "year": 1895,
+        "text": "Stockholms Elektriska Montörförening bildades, elektrikernas första fackförening.",
+        "label": "elektrikernas första fackförening bildas"
+      },
+      {
+        "year": 1902,
+        "text": "Montörföreningen gick med i Svenska järn- och metallarbetareförbundet."
+      },
+      {
+        "year": 1906,
+        "text": "Elektrikerna bildade ett eget förbund, Svenska elektriska arbetareförbundet. Sedan 1940-talet heter det Svenska elektrikerförbundet.",
+        "label": "Elektrikerna bildas"
+      },
+      {
+        "year": 1970,
+        "text": "De statligt anställda kraftverkselektrikerna fördes över till Statsanställdas förbund, i dag Seko."
+      }
+    ],
+    "events": [
+      "2023-tesla"
+    ],
+    "sources": [
+      {
+        "label": "Elektrikerna: Elektrikernas historia",
+        "url": "https://www.sef.se/om-elektrikerna/det-har-ar-elektrikerna/elektrikernas-historia/"
+      },
+      {
+        "label": "Wikipedia: Svenska elektrikerförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_elektrikerf%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "fastighets",
+    "name": "Fastighets",
+    "group": "LO",
+    "formed": 1936,
+    "steps": [
+      {
+        "year": 1918,
+        "text": "Malmö värmeskötare- och gårdskarlsförening bildades, den första fackföreningen i yrket.",
+        "label": "fastighetsskötarnas första fackförening bildas"
+      },
+      {
+        "year": 1936,
+        "text": "Svenska fastighetsarbetareförbundet bildades på en kongress i Stockholm.",
+        "label": "Fastighets bildas"
+      },
+      {
+        "year": 1966,
+        "text": "Förbundet bytte namn till Fastighetsanställdas förbund."
+      }
+    ],
+    "events": [
+      "2023-tesla"
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia: Fastighetsanställdas förbund",
+        "url": "https://sv.wikipedia.org/wiki/Fastighetsanst%C3%A4lldas_f%C3%B6rbund"
+      }
+    ]
+  },
+  {
+    "id": "gs",
+    "name": "GS",
+    "group": "LO",
+    "formed": 2009,
+    "steps": [
+      {
+        "year": 1889,
+        "text": "Svenska träarbetareförbundet bildades.",
+        "label": "här börjar historien om GS"
+      },
+      {
+        "year": 1924,
+        "text": "Träarbetareförbundet delades. Den ena delen blev Svenska träindustriarbetareförbundet.",
+        "label": "Träindustriarbetareförbundet bildas"
+      },
+      {
+        "year": 1973,
+        "text": "Typograferna, litograferna och bokbindarna gick samman i Grafiska Fackförbundet.",
+        "label": "Grafiska Fackförbundet bildas"
+      },
+      {
+        "year": 1998,
+        "text": "Skogsarbetareförbundet och Träindustriarbetareförbundet gick samman i Skogs- och Träfacket.",
+        "label": "Skogs- och Träfacket bildas"
+      },
+      {
+        "year": 2009,
+        "text": "Grafiska Fackförbundet och Skogs- och Träfacket gick samman i GS, facket för skogs-, trä- och grafisk bransch.",
+        "label": "GS bildas"
+      }
+    ],
+    "events": [
+      "1889-traarbetare"
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia: GS",
+        "url": "https://sv.wikipedia.org/wiki/GS_%E2%80%93_Facket_f%C3%B6r_skogs-,_tr%C3%A4-,_och_grafisk_bransch"
+      },
+      {
+        "label": "Wikipedia: Grafiska Fackförbundet Mediafacket",
+        "url": "https://sv.wikipedia.org/wiki/Grafiska_Fackf%C3%B6rbundet_Mediafacket"
+      },
+      {
+        "label": "Wikipedia: Skogs- och Träfacket",
+        "url": "https://sv.wikipedia.org/wiki/Skogs-_och_Tr%C3%A4facket"
+      },
+      {
+        "label": "Wikipedia: Svenska träindustriarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_tr%C3%A4industriarbetaref%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "handels",
+    "name": "Handels",
+    "group": "LO",
+    "formed": 1906,
+    "steps": [
+      {
+        "year": 1906,
+        "text": "Svenska varuutkörareförbundet bildades av fackföreningar i Malmö, Lund och Stockholm.",
+        "label": "Handels bildas, då som Varuutkörareförbundet"
+      },
+      {
+        "year": 1910,
+        "text": "Förbundet fick gå med i LO."
+      },
+      {
+        "year": 1916,
+        "text": "Förbundet bytte namn till Svenska handelsarbetareförbundet, eftersom allt fler medlemmar arbetade på kontor och i handel."
+      },
+      {
+        "year": 1957,
+        "text": "Förbundet bytte namn till Handelsanställdas förbund."
+      },
+      {
+        "year": 1989,
+        "text": "Frisöranställdas förbund gick upp i Handels.",
+        "label": "frisörerna går upp i Handels"
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Wikipedia: Handelsanställdas förbund",
+        "url": "https://sv.wikipedia.org/wiki/Handelsanst%C3%A4lldas_f%C3%B6rbund"
+      }
+    ]
+  },
+  {
+    "id": "hrf",
+    "name": "Hotell- och restaurangfacket",
+    "group": "LO",
+    "formed": 1918,
+    "steps": [
+      {
+        "year": 1918,
+        "text": "Sveriges hotell- och restaurangpersonals förbund bildades av föreningar i Göteborg, Stockholm och Helsingborg.",
+        "label": "Hotell- och restaurangfacket bildas"
+      },
+      {
+        "year": 1932,
+        "text": "Förbundet gick med i LO."
+      },
+      {
+        "year": 1961,
+        "text": "Förbundet bytte namn till Hotell- och restauranganställdas förbund."
+      },
+      {
+        "year": 1996,
+        "text": "Förbundet bytte namn till Hotell- och restaurangfacket."
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Wikipedia: Hotell- och restaurangfacket",
+        "url": "https://sv.wikipedia.org/wiki/Hotell-_och_restaurangfacket"
+      }
+    ]
+  },
+  {
+    "id": "if-metall",
+    "name": "IF Metall",
+    "group": "LO",
+    "formed": 2006,
+    "steps": [
+      {
+        "year": 1888,
+        "text": "Svenska järn- och metallarbetareförbundet, Metall, bildades.",
+        "label": "Metall bildas"
+      },
+      {
+        "year": 1891,
+        "text": "Södra distriktets grovarbetareförbund bildades. Det blev senare Svenska fabriksarbetareförbundet.",
+        "label": "Fabriksarbetareförbundets föregångare bildas"
+      },
+      {
+        "year": 1914,
+        "text": "Metall bytte namn till Svenska metallindustriarbetareförbundet."
+      },
+      {
+        "year": 1993,
+        "text": "Beklädnadsarbetarnas förbund och Fabriksarbetareförbundet gick samman i Industrifacket.",
+        "label": "Industrifacket bildas"
+      },
+      {
+        "year": 1994,
+        "text": "Svenska gruvindustriarbetareförbundet gick upp i Metall.",
+        "label": "gruvarbetarna går upp i Metall"
+      },
+      {
+        "year": 2006,
+        "text": "Metall och Industrifacket gick samman i IF Metall.",
+        "label": "IF Metall bildas"
+      }
+    ],
+    "events": [
+      "1945-metallstrejken",
+      "1969-gruvstrejk",
+      "1997-industriavtalet",
+      "2023-tesla"
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia: Industrifacket Metall",
+        "url": "https://sv.wikipedia.org/wiki/Industrifacket_Metall"
+      },
+      {
+        "label": "Wikipedia: Svenska metallindustriarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_metallindustriarbetaref%C3%B6rbundet"
+      },
+      {
+        "label": "Wikipedia: Industrifacket",
+        "url": "https://sv.wikipedia.org/wiki/Industrifacket"
+      },
+      {
+        "label": "Wikipedia: Svenska fabriksarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_fabriksarbetaref%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "kommunal",
+    "name": "Kommunal",
+    "group": "LO",
+    "formed": 1910,
+    "steps": [
+      {
+        "year": 1884,
+        "text": "Hamn- och stadsarbetarefackföreningen i Malmö bildades, den första fackföreningen för kommunalanställda.",
+        "label": "kommunalarnas första fackförening bildas"
+      },
+      {
+        "year": 1910,
+        "text": "Svenska kommunalarbetareförbundet bildades på en kongress i Stockholm.",
+        "label": "Kommunal bildas"
+      },
+      {
+        "year": 1919,
+        "text": "Svenska brandmannaförbundet gick med i Kommunal.",
+        "label": "brandmännen går med i Kommunal"
+      },
+      {
+        "year": 2001,
+        "text": "Svenska lantarbetareförbundet gick upp i Kommunal.",
+        "label": "lantarbetarna går upp i Kommunal"
+      }
+    ],
+    "events": [
+      "1945-statare",
+      "2003-kommunalstrejken"
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia: Svenska kommunalarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_kommunalarbetaref%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "livs",
+    "name": "Livs",
+    "group": "LO",
+    "formed": 1922,
+    "steps": [
+      {
+        "year": 1896,
+        "text": "Svenska bageriarbetareförbundet bildades av tio fackföreningar i Göteborg.",
+        "label": "Bageriarbetareförbundet bildas"
+      },
+      {
+        "year": 1903,
+        "text": "Svenska slakteri- och charkuteriarbetareförbundet bildades i Malmö.",
+        "label": "Slakteriarbetareförbundet bildas"
+      },
+      {
+        "year": 1922,
+        "text": "Bagarnas och slakteriarbetarnas förbund gick samman i Svenska livsmedelsarbetareförbundet.",
+        "label": "Livs bildas"
+      },
+      {
+        "year": 1964,
+        "text": "Svenska tobaksindustriarbetareförbundet gick upp i Livs.",
+        "label": "tobaksarbetarna går upp i Livs"
+      },
+      {
+        "year": 1965,
+        "text": "Svenska bryggeriindustriarbetareförbundet gick upp i Livs.",
+        "label": "bryggeriarbetarna går upp i Livs"
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Livs: Om Livs",
+        "url": "https://www.livs.se/om-livs/"
+      },
+      {
+        "label": "Wikipedia: Livsmedelsarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Livsmedelsarbetaref%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "musikerforbundet",
+    "name": "Musikerförbundet",
+    "group": "LO",
+    "formed": 1907,
+    "steps": [
+      {
+        "year": 1899,
+        "text": "Den första fackföreningen för musiker bildades i Göteborg.",
+        "label": "musikernas första fackförening bildas"
+      },
+      {
+        "year": 1907,
+        "text": "Svenska musikerförbundet bildades på initiativ av Stockholms orkesterförening.",
+        "label": "Musikerförbundet bildas"
+      },
+      {
+        "year": 2006,
+        "text": "Förbundet, som då hette Svenska musikerförbundet - Kulturarbetareförbundet, bytte namn till Musikerförbundet."
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Wikipedia: Musikerförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Musikerf%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "pappers",
+    "name": "Pappers",
+    "group": "LO",
+    "formed": 1920,
+    "steps": [
+      {
+        "year": 1920,
+        "text": "Pappersindustrins arbetare lämnade Svenska grov- och fabriksarbetareförbundet och bildade Svenska pappersindustriarbetareförbundet.",
+        "label": "Pappers bildas"
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Wikipedia: Svenska pappersindustriarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_pappersindustriarbetaref%C3%B6rbundet"
+      },
+      {
+        "label": "Wikipedia: Svenska fabriksarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_fabriksarbetaref%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "seko",
+    "name": "Seko",
+    "group": "LO",
+    "formed": 1970,
+    "steps": [
+      {
+        "year": 1970,
+        "text": "Åtta förbund, bland dem Järnvägsmannaförbundet och Postförbundet, gick samman i Statsanställdas förbund.",
+        "label": "Seko bildas, då som Statsanställdas förbund"
+      },
+      {
+        "year": 1995,
+        "text": "Statsanställdas förbund bytte namn till Seko.",
+        "label": "Statsanställdas förbund blir Seko"
+      },
+      {
+        "year": 1996,
+        "text": "Svenska sjöfolksförbundet gick upp i Seko.",
+        "label": "sjöfolket går upp i Seko"
+      }
+    ],
+    "events": [
+      "2023-tesla"
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia: Seko",
+        "url": "https://sv.wikipedia.org/wiki/Seko"
+      }
+    ]
+  },
+  {
+    "id": "transport",
+    "name": "Transport",
+    "group": "LO",
+    "formed": 1897,
+    "steps": [
+      {
+        "year": 1897,
+        "text": "Svenska transportarbetareförbundet bildades i Stockholm på initiativ av Charles Lindley.",
+        "label": "Transport bildas"
+      },
+      {
+        "year": 1972,
+        "text": "18 avdelningar lämnade Transport och bildade Svenska hamnarbetarförbundet.",
+        "label": "Hamnarbetarförbundet bildas ur Transport"
+      }
+    ],
+    "events": [
+      "2016-hamnkonflikten",
+      "2023-tesla"
+    ],
+    "sources": [
+      {
+        "label": "Transport: Transports historia",
+        "url": "https://www.transport.se/om-oss/transports-historia"
+      },
+      {
+        "label": "Wikipedia: Svenska transportarbetareförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Svenska_Transportarbetaref%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "finansforbundet",
+    "name": "Finansförbundet",
+    "group": "TCO",
+    "formed": 1887,
+    "steps": [
+      {
+        "year": 1887,
+        "text": "Svenska bankmannaföreningen bildades.",
+        "label": "Finansförbundet bildas, då som Bankmannaföreningen"
+      },
+      {
+        "year": 1919,
+        "text": "Föreningen ombildades från yrkessammanslutning till facklig organisation.",
+        "label": "Bankmannaföreningen blir en facklig organisation"
+      },
+      {
+        "year": 1943,
+        "text": "Föreningen bytte namn till Svenska bankmannaförbundet."
+      },
+      {
+        "year": 1994,
+        "text": "Förbundet bytte namn till Finansförbundet."
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Finansförbundet: Finansförbundets historia",
+        "url": "https://www.finansforbundet.se/om-finansforbundet/organisation-och-uppdrag/finansforbundets-historia/"
+      },
+      {
+        "label": "Wikipedia: Finansförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Finansf%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "polisforbundet",
+    "name": "Polisförbundet",
+    "group": "TCO",
+    "formed": 1903,
+    "steps": [
+      {
+        "year": 1898,
+        "text": "Polisföreningen Kamraterna bildades i Göteborg. En av grundarna ville ha ett förbund för hela landet.",
+        "label": "Polisföreningen Kamraterna bildas i Göteborg"
+      },
+      {
+        "year": 1903,
+        "text": "Svenska polisförbundet bildades vid ett möte i Stockholm.",
+        "label": "Polisförbundet bildas"
+      },
+      {
+        "year": 1965,
+        "text": "Förbundet fick förhandlings- och konflikträtt, tillsammans med övriga offentligt anställda."
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Polisförbundet: Vår historia",
+        "url": "https://www.polisforbundet.se/om-oss/sa-gor-vi-skillnad/var-historia"
+      },
+      {
+        "label": "Wikipedia: Polisförbundet",
+        "url": "https://sv.wikipedia.org/wiki/Polisf%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "unionen",
+    "name": "Unionen",
+    "group": "TCO",
+    "formed": 2008,
+    "steps": [
+      {
+        "year": 1920,
+        "text": "Sveriges verkstäders tjänstemannaförening bildades i Jönköping. Den blev senare Sif.",
+        "label": "Sif bildas, då som Verkstädernas tjänstemannaförening"
+      },
+      {
+        "year": 1937,
+        "text": "Handelstjänstemannaförbundet, HTF, bildades.",
+        "label": "HTF bildas"
+      },
+      {
+        "year": 2008,
+        "text": "Sif och HTF gick samman i Unionen.",
+        "label": "Unionen bildas"
+      },
+      {
+        "year": 2014,
+        "text": "Farmaciförbundet gick samman med Unionen.",
+        "label": "Farmaciförbundet går samman med Unionen"
+      },
+      {
+        "year": 2019,
+        "text": "Skogs- och lantbrukstjänstemannaförbundet gick samman med Unionen.",
+        "label": "skogs- och lantbrukstjänstemännen går samman med Unionen"
+      }
+    ],
+    "events": [
+      "1997-industriavtalet"
+    ],
+    "sources": [
+      {
+        "label": "Unionen: Fackets historia",
+        "url": "https://www.unionen.se/om-unionen/fackets-historia"
+      },
+      {
+        "label": "Wikipedia: Unionen",
+        "url": "https://sv.wikipedia.org/wiki/Unionen"
+      },
+      {
+        "label": "Wikipedia: Sif",
+        "url": "https://sv.wikipedia.org/wiki/Sif_(fackf%C3%B6rbund)"
+      },
+      {
+        "label": "Wikipedia: Tjänstemannaförbundet HTF",
+        "url": "https://sv.wikipedia.org/wiki/Tj%C3%A4nstemannaf%C3%B6rbundet_HTF"
+      }
+    ]
+  },
+  {
+    "id": "vision",
+    "name": "Vision",
+    "group": "TCO",
+    "formed": 1936,
+    "steps": [
+      {
+        "year": 1936,
+        "text": "Sveriges kommunaltjänstemannaförbund, SKTF, bildades i Stockholms stadshus.",
+        "label": "Vision bildas, då som SKTF"
+      },
+      {
+        "year": 2011,
+        "text": "SKTF bytte namn till Vision.",
+        "label": "SKTF blir Vision"
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Vision: Om Vision",
+        "url": "https://vision.se/om-vision"
+      },
+      {
+        "label": "Wikipedia: Vision",
+        "url": "https://sv.wikipedia.org/wiki/Vision_(fackf%C3%B6rbund)"
+      }
+    ]
+  },
+  {
+    "id": "vardforbundet",
+    "name": "Vårdförbundet",
+    "group": "TCO",
+    "formed": 1976,
+    "steps": [
+      {
+        "year": 1886,
+        "text": "Svenska barnmorskeförbundet bildades.",
+        "label": "Barnmorskeförbundet bildas"
+      },
+      {
+        "year": 1910,
+        "text": "Svensk sjuksköterskeförening bildades.",
+        "label": "Sjuksköterskeföreningen bildas"
+      },
+      {
+        "year": 1976,
+        "text": "Barnmorskornas och sjuksköterskornas föreningar och två föreningar för laboratoriepersonal gick samman i SHSTF. Förbundets egen historik anger 1977.",
+        "label": "Vårdförbundet bildas, då som SHSTF"
+      },
+      {
+        "year": 1993,
+        "text": "SHSTF bytte namn till Vårdförbundet SHSTF. Fyra år senare blev det bara Vårdförbundet."
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Vårdförbundet: Historik",
+        "url": "https://www.vardforbundet.se/om-vardforbundet/vilka-vi-ar-och-vart-uppdrag/historik/"
+      },
+      {
+        "label": "Wikipedia: Vårdförbundet",
+        "url": "https://sv.wikipedia.org/wiki/V%C3%A5rdf%C3%B6rbundet"
+      }
+    ]
+  },
+  {
+    "id": "akavia",
+    "name": "Akavia",
+    "group": "Saco",
+    "formed": 2020,
+    "steps": [
+      {
+        "year": 1937,
+        "text": "Föreningen Sveriges Taxeringsrevisorer bildades. Ur den växte Civilekonomerna fram.",
+        "label": "Civilekonomernas föregångare bildas"
+      },
+      {
+        "year": 1942,
+        "text": "Statsvetenskapliga intresseförbundet bildades. Det bytte senare namn till Sveriges samhällsvetarförbund.",
+        "label": "Samhällsvetarförbundets föregångare bildas"
+      },
+      {
+        "year": 1947,
+        "text": "Sveriges juristförbund bildades.",
+        "label": "Juristförbundet bildas"
+      },
+      {
+        "year": 1969,
+        "text": "Juristförbundet och Samhällsvetarförbundet gick samman. Det nya förbundet fick senare namnet Jusek.",
+        "label": "jurister och samhällsvetare går samman"
+      },
+      {
+        "year": 2020,
+        "text": "Jusek och Civilekonomerna gick samman i Akavia.",
+        "label": "Akavia bildas"
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Akavia: Vår historia",
+        "url": "https://www.akavia.se/om-akavia/var-historia/"
+      },
+      {
+        "label": "Akavia: Juseks historia",
+        "url": "https://www.akavia.se/om-akavia/var-historia/historia-jusek/"
+      },
+      {
+        "label": "Akavia: Civilekonomernas historia",
+        "url": "https://www.akavia.se/om-akavia/var-historia/historia-civilekonomerna/"
+      }
+    ]
+  },
+  {
+    "id": "sveriges-ingenjorer",
+    "name": "Sveriges Ingenjörer",
+    "group": "Saco",
+    "formed": 2007,
+    "steps": [
+      {
+        "year": 1941,
+        "text": "Tekniska Läroverkens Ingenjörsförbund, TLI, bildades.",
+        "label": "Ingenjörsförbundet bildas, då som TLI"
+      },
+      {
+        "year": 1954,
+        "text": "Civilingenjörsförbundet bildades.",
+        "label": "Civilingenjörsförbundet bildas"
+      },
+      {
+        "year": 1974,
+        "text": "Civilingenjörsförbundet gick samman med Svenska Teknologföreningen."
+      },
+      {
+        "year": 1989,
+        "text": "TLI bytte namn till Ingenjörsförbundet."
+      },
+      {
+        "year": 2007,
+        "text": "Civilingenjörsförbundet och Ingenjörsförbundet gick samman i Sveriges Ingenjörer.",
+        "label": "Sveriges Ingenjörer bildas"
+      }
+    ],
+    "events": [
+      "1997-industriavtalet"
+    ],
+    "sources": [
+      {
+        "label": "Wikipedia: Sveriges Ingenjörer",
+        "url": "https://sv.wikipedia.org/wiki/Sveriges_Ingenj%C3%B6rer"
+      }
+    ]
+  },
+  {
+    "id": "sveriges-larare",
+    "name": "Sveriges Lärare",
+    "group": "Saco",
+    "formed": 2023,
+    "steps": [
+      {
+        "year": 1884,
+        "text": "Svenska lärarsällskapet bildades för lärare vid läroverken.",
+        "label": "Lärarsällskapet bildas"
+      },
+      {
+        "year": 1913,
+        "text": "Lärarsällskapet ombildades till Läroverkslärarnas riksförbund. Sedan 1964 hette det Lärarnas Riksförbund.",
+        "label": "Läroverkslärarnas riksförbund bildas"
+      },
+      {
+        "year": 1963,
+        "text": "Folkskolans lärare gick samman i Sveriges lärarförbund.",
+        "label": "Sveriges lärarförbund bildas"
+      },
+      {
+        "year": 1991,
+        "text": "Sveriges lärarförbund och Svenska facklärarförbundet gick samman i Lärarförbundet.",
+        "label": "Lärarförbundet bildas"
+      },
+      {
+        "year": 2023,
+        "text": "Lärarförbundet och Lärarnas Riksförbund gick samman i Sveriges Lärare.",
+        "label": "Sveriges Lärare bildas"
+      }
+    ],
+    "events": [],
+    "sources": [
+      {
+        "label": "Sveriges Lärare: Lärarförbundets historia",
+        "url": "https://www.sverigeslarare.se/om-oss/var-historia/lararforbundets-historia/"
+      },
+      {
+        "label": "Sveriges Lärare: Lärarnas Riksförbunds historia",
+        "url": "https://www.sverigeslarare.se/om-oss/var-historia/historia-lararnas-riksforbund/"
+      },
+      {
+        "label": "Wikipedia: Sveriges Lärare",
+        "url": "https://sv.wikipedia.org/wiki/Sveriges_L%C3%A4rare"
+      }
+    ]
+  }
+]

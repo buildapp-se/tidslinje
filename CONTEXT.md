@@ -53,6 +53,18 @@ en artikel.
   före den sista händelsen. Panelen räknar alltid på alla händelser, märket
   följer sökning och filter. Skriv aldrig "du var N år" (födelsedagen är okänd)
   eller att en rättighet "gällde": en del händelser är daterade efter beslutet.
+- `src/data/unions.json`, `src/unions.js` och `src/components/Union.jsx` är
+  förbundsvalet: 21 förbund i LO, TCO och Saco, när de bildades och vad de växte
+  fram ur, som panel och som märken i tidslinjen. Ett steg med `label` får ett
+  märke, namnbyten får oftast inget. `placeMarks()` sätter både förbundens märken
+  (före första synliga händelsen samma år eller senare, annars sist) och "här föds
+  du". Varje steg ska ha stöd i en av förbundets `sources`. Säger källorna olika
+  årtal skrivs det ut eller utelämnas.
+  **Integritetsregel:** facktillhörighet är en känslig personuppgift (GDPR artikel
+  9) och kursdatorer delas. Valet ligger bara i `Timeline`s state: aldrig i
+  `keep.js`, `history.state`, adressen, lagring eller statistik. Skriv aldrig "ditt
+  förbund" och fråga aldrig vilket besökaren tillhör. Därför är valet borta efter
+  omladdning, och `integritet.html` stämmer utan ny version.
 - `src/curve.js` och `src/components/Curve.jsx` är "Rita kurvan": besökaren ritar
   hur stor andel av löntagarna som var med i facket efter 1920, och sedan ritas
   den riktiga kurvan över gissningen. Elva år (`KNOTS`) gissas, med pekare i
@@ -283,20 +295,21 @@ Driftsättning är två separata steg, och `git push` är inte ett av dem:
    (`scripts/prerender.js`) och pushar `dist/` till grenen `gh-pages`, som är
    den GitHub Pages faktiskt serverar.
 
-`npm test` kör tio kontroller: `node scripts/test_search.js` för sökningen,
+`npm test` kör elva kontroller: `node scripts/test_search.js` för sökningen,
 `node scripts/test_game.js` för spelets regler, `node scripts/test_schema.js`
 för schemat, `node scripts/test_link.js` för direktlänkarna,
 `node scripts/test_born.js` för födelseåret,
+`node scripts/test_unions.js` för förbunden och märkenas plats,
 `node scripts/test_curve.js` för kurvans siffror och poäng,
 `node scripts/test_worktime.js` för arbetsårets steg, summor och jämförelse,
 `node scripts/test_prerender.js` för händelsesidorna,
 `node scripts/test_components.js` för rutan, kortet, spelets tryck och
 tidslinjens historik (JSX läst via Vite, ingen webbläsare) och
 `python scripts/test_helpers.py` för datafilen och skripten. Inget
-testramverk är installerat, och behövs inte för tio filer med `assert`.
+testramverk är installerat, och behövs inte för elva filer med `assert`.
 
 `npm run check:links` (`scripts/check_links.py`) provar alla länkar och
-bildkällor i `events.json` mot nätet och står därför utanför `npm test`. Den
+bildkällor i `events.json` och källorna i `unions.json` mot nätet och står därför utanför `npm test`. Den
 skiljer på död (404), spärrad för skript (403, öppna i webbläsare) och osäker
 (5xx, prova igen), och avslutar med fel bara när något är dött.
 

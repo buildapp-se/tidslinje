@@ -12,6 +12,13 @@ reviewedAt: 2026-12-30
 
 # Handoff: tidslinje
 
+## 2026-12-30: Teslastrejken rättad, strejkkartan parkerad, grenen `forska15/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230f`)
+
+`2023-tesla` säger nu att strejken avslutades 19 augusti 2026 utan kollektivavtal.
+Strejkkartan är byggd men inte publicerad: webbläsarkontrollen nekades i sessionen.
+Den ligger på den lokala grenen `forska15-karta/2026-12-30`. Vad som återstår står
+under "Strejkkartan 2026-12-30" i BACKLOG.
+
 ## 2026-12-30: granskning av förbundsvalet, grenen `forska13-prov/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230dr`)
 
 Klar. Använt i Chromium och WebKit vid 393 och 1280 px, hela diffen läst (inget

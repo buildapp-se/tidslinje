@@ -433,3 +433,15 @@ Byggt efter en jämförelse med Trade Union Ancestors, University of Washingtons
 - [ ] `[P3]` `needs-triage` Länkar till originaldokument, som partiprogram och kongressprotokoll. Trovärdigt, men få märker det.
 
 Tre andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" för födelseåret (Födelseår 2026-12-29), nu enkel att bygga med samma funktion som förbunden, karta (Arbetsåret 2026-12-29) och strejkdagar per år (Rita kurvan 2026-12-29).
+
+## Strejkkartan 2026-12-30 (parkerad, inte publicerad)
+
+Vald efter en jämförelse med University of Washingtons strejkkartor, Labor Action Tracker (Cornell), WISERD UnionMaps och TimeMapper. Koden ligger på den lokala grenen `forska15-karta/2026-12-30`, inte på `main`.
+
+- [ ] `[P2]` Vyn "Karta: strejkade de på din ort?": sök en ort eller tryck på Sverigekartan och se kända strejker och lockouter 1859 till 1938, år för år. Byggd: datan, sökning, karta, årsreglage, uppspelning, ortens diagram och "Om siffrorna". `npm test` och bygget går igenom, skärmbilder sedda vid 393 och 1280 px, första laddningen växer med 1,3 KB. **Kvar före publicering:** webbläsarkontrollen (tangentbord, tryck, bakåt, uppspelning, axe, 320 px, 200 % text, tvingade färger, WebKit och Firefox) nekades i sessionen och är inte körd. Två kända fel: namn på orter precis utanför kartans kant kapas ("Karlsk"), och "kända arbetsnedläggelser i landet" ska ha versal.
+- [x] Datan granskad 2026-12-30: DataverseNL, doi 10.34894/49KG6B, CC0 enligt deras API. 4 686 rader, 8 546 arbetsnedläggelser, varav 93 utan plats. Filen saknar län, Stockholm är märkt oprecist från 1903 och samma stad står under flera stavningar (Helsingborg 111, Hälsingborg 77). Hur det är löst står i `scripts/build_strikes.py` på grenen.
+- [ ] `[P3]` `needs-triage` Karta med bara tidslinjens egna händelser. Enklare, men få av de 77 har en tydlig plats.
+- [ ] `[P3]` `needs-triage` Spel där gruppen förhandlar: välj väg 1906, 1909 eller 1938 och se vad som hände. Bra på kurs, kräver mycket text med källor.
+- [ ] `[P3]` `needs-triage` "På dagen": händelsen som hände i dag. Datafilen saknar datum, och de flesta dagar blir tomma.
+
+Förlorade arbetsdagar per år står redan som `needs-triage` (Rita kurvan 2026-12-29). Nytt: Medlingsinstitutets tabell uppges täcka 1965 till 2025.

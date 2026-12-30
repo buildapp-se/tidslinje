@@ -171,26 +171,41 @@ try {
   assert.equal(render(Timeline).find((n) => n.type === 'input').props.value, 'strejk 1909')
 
   // Platsen på sidan sparas när rullningen stannat och kommer tillbaka vid omladdning.
-  const { keepPlace } = await vite.ssrLoadModule('/src/keep.js')
+  const { keepPlace, restorePlace, pushView } = await vite.ssrLoadModule('/src/keep.js')
   const moved = {}
   const jumps = []
   globalThis.addEventListener = (type, fn) => { moved[type] = fn }
   globalThis.scrollTo = (_, y) => jumps.push(y)
   globalThis.scrollY = 14708
+  let cards = {} // id och avstånd till skärmens överkant
+  const el = (id) => ({ id, getBoundingClientRect: () => ({ top: cards[id] }) })
+  globalThis.document = { querySelectorAll: () => Object.keys(cards).map(el), getElementById: (id) => (id in cards ? el(id) : null) }
   history.state = { game: true }
   keepPlace()
+  restorePlace()
   assert.deepEqual(jumps, [], 'ett första besök rullar inte')
   for (const type of ['scroll', 'popstate']) {
     history.state = { game: true }
     moved[type]?.()
     await new Promise((done) => setTimeout(done, 400))
-    assert.deepEqual(history.state, { game: true, y: 14708 }, type)
+    assert.deepEqual(history.state, { game: true, y: 14708, card: undefined }, type)
   }
-  keepPlace()
+  restorePlace()
   location.hash = '#1898-lo'
-  keepPlace()
+  restorePlace()
   location.hash = ''
   assert.deepEqual(jumps, [14708], 'omladdning rullar tillbaka, men inte förbi en direktlänk')
+  // Förbundets panel och märken är borta efter omladdning: samma kort ska stå på samma ställe ändå.
+  cards = { a: -900, b: -200, c: 300 }
+  pushView('game')
+  assert.deepEqual(history.state, { game: true, y: 14708, card: { id: 'b', top: -200 } })
+  cards = { a: -2100, b: -1400, c: -900 }
+  restorePlace()
+  assert.equal(jumps.pop(), 14708 - 1200, 'panelen på 1200 px är borta')
+  cards = {}
+  restorePlace()
+  assert.equal(jumps.pop(), 14708, 'kortet finns inte i vyn: platsen i pixlar gäller, som i en flik från före ändringen')
+  delete globalThis.document
 
   // Födelseåret följer med på samma sätt, och märket står en gång, på rätt plats.
   const { default: Born } = await vite.ssrLoadModule('/src/components/Born.jsx')

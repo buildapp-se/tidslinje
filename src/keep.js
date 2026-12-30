@@ -18,23 +18,47 @@ export function keep(part) {
   }
 }
 
-// Läget på sidan vid omladdning, eller när man kommer tillbaka från en annan sida.
-// Webbläsaren försöker själv, men oftast innan React har ritat tidslinjen, och då
-// hamnade besökaren överst. Med #id i adressen rullar Timeline till kortet i stället.
+// Läget på sidan vid omladdning, när man kommer tillbaka från en annan sida och när en
+// vy stängs. Webbläsaren försöker själv, men oftast innan React har ritat tidslinjen, och
+// då hamnade besökaren överst. Med #id i adressen rullar Timeline till kortet i stället.
+// Kortet sparas också: förbundets panel och märken är borta när man kommer tillbaka, så
+// samma antal pixlar ner är då ett annat ställe.
+function savePlace() {
+  // Det sista kortet som börjar ovanför skärmens överkant, annars det första.
+  let card
+  for (const el of document.querySelectorAll('main button[id]')) {
+    const top = el.getBoundingClientRect().top
+    if (card && top > 0) break
+    card = { id: el.id, top }
+  }
+  try {
+    history.replaceState({ ...history.state, y: scrollY, card }, '')
+  } catch {
+    // Se keep(): platsen är inte värd ett fel.
+  }
+}
+
+export function restorePlace() {
+  const { y, card } = history.state ?? {}
+  if (location.hash || y === undefined) return
+  const el = card && document.getElementById(card.id)
+  scrollTo(0, el ? scrollY + el.getBoundingClientRect().top - card.top : y)
+}
+
+// En vy öppnas som ett eget steg. Platsen sparas först: stegets kopia gäller när vyn stängs.
+export function pushView(id) {
+  savePlace()
+  history.pushState({ ...history.state, [id]: true }, '')
+}
+
 // Sparas när rullningen stannat, inte i pagehide: Chromium kastar det som skrivs där vid
 // omladdning, och en telefon som slänger en flik i bakgrunden skickar ingen.
 export function keepPlace() {
-  if (!location.hash && history.state?.y) scrollTo(0, history.state.y)
+  history.scrollRestoration = 'manual' // annars rullar webbläsaren efter restorePlace()
   let timer
   const save = () => {
     clearTimeout(timer)
-    timer = setTimeout(() => {
-      try {
-        history.replaceState({ ...history.state, y: scrollY }, '')
-      } catch {
-        // Se keep(): platsen är inte värd ett fel.
-      }
-    }, 300)
+    timer = setTimeout(savePlace, 300)
   }
   addEventListener('scroll', save)
   // Öppnades en ruta inom 300 ms hamnade platsen i rutans steg, inte i det man kommer tillbaka till.

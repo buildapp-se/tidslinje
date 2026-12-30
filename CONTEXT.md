@@ -89,8 +89,10 @@ en artikel.
   överlever ett besök i spelet eller tidslinjen och en omladdning. Varje
   historiksteg bär en kopia och minnet är facit.
   `keepPlace()` i samma fil sparar hur långt ner på sidan besökaren är
-  (`history.state.y`), eftersom webbläsarens egen återställning oftast kommer
-  innan React har ritat tidslinjen.
+  (`history.state.y`) och vilket kort som stod där (`card`), eftersom webbläsarens
+  egen återställning (avstängd, `scrollRestoration`) oftast kommer innan React har
+  ritat tidslinjen. `restorePlace()` går på kortet: förbundets panel och märken är
+  borta efter omladdning och efter en annan vy. Nya vyer öppnas med `pushView()`.
 - `scripts/prerender.js` körs sist i `npm run build:gh` och skriver en ren
   HTML-sida per händelse till `dist/h/{id}/index.html` samt `dist/sitemap.xml`,
   eftersom appen ritar all text med JavaScript och sökmotorer och

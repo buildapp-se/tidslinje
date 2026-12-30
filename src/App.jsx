@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { kept, keep, keepPlace, back } from './keep'
+import { kept, keep, keepPlace, restorePlace, pushView, back } from './keep'
 import Timeline from './components/Timeline'
 import Game from './components/Game'
 import Curve from './components/Curve'
@@ -22,6 +22,7 @@ export default function App() {
   const lastView = useRef(view)
 
   useLayoutEffect(keepPlace, [])
+  useLayoutEffect(restorePlace, [view])
 
   useEffect(() => {
     const sync = () => {
@@ -39,7 +40,7 @@ export default function App() {
   }, [view])
 
   const open = (next) => {
-    history.pushState({ ...history.state, [next.id]: true }, '')
+    pushView(next.id)
     setView(next)
   }
 

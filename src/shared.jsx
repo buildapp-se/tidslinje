@@ -53,3 +53,10 @@ export function hideBroken(e) {
     img.src = img.src
   }, { once: true })
 }
+
+// min-h 44 px: tryckytan på telefon (Fitts, granskningen 2026-09-16)
+export const CHIP = 'px-3 min-h-[44px] rounded-full text-sm border transition-colors'
+// Tvingade färger tar bort bakgrunden, och då såg valt och ovalt filter likadana
+// ut. Systemfärgen Highlight är det läget har för valt.
+export const CHIP_ON = 'bg-accent text-white border-accent forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:border-[Highlight]'
+export const CHIP_OFF = 'bg-white text-ink/70 border-ink/15 hover:border-accent/50'

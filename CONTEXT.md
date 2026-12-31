@@ -84,15 +84,15 @@ en artikel.
   värden efter 1920 stå i sidan (`test_components.js`). `App.jsx` öppnar den som
   spelet (`history.state.curve`), och `src/reading.js` delas av alla tre vyerna: händelsens
   ruta som ett steg i historiken.
-- `src/worktime.js` och `src/components/Worktime.jsx` är "Arbetsåret": ett helt
-  arbetsår som 52 staplar, i nio steg från omkring 1915 till 1978 (`STEPS`), och
-  besökarens egna timmar och semesterdagar ovanpå. Stegen är lästa i SOU 2001:91;
-  årssumman räknas alltid ut, timmar gånger 52 minus semesterveckorna. Källan säger
-  "omkring 57 timmar i mitten på 1910-talet", så det steget (`approx`) visas alltid
-  med "omkring" och avrundat till tiotal. Reglaget och de egna talen sparas med
-  flit inte i `keep.js`: då stämmer `integritet.html` utan ny version. Vyn ligger
-  i historiken som de andra (`history.state.worktime`). `src/chartSize.js` mäter
-  diagramytan åt den och åt kurvan.
+- `src/worktime.js` och `src/components/Worktime.jsx` är "Arbetsåret": besökaren fyller
+  först i sina timmar och semesterdagar, väljer ett av nio år från omkring 1915 till 1978
+  (`STEPS`) och ser två staplar, "Du" och "Arbetaren", med skillnaden i en mening. Skalan
+  är densamma för alla år. Stegen är lästa i SOU 2001:91; årssumman räknas alltid ut,
+  timmar gånger 52 minus semesterveckorna. Källan säger "omkring 57 timmar i mitten på
+  1910-talet", så det steget (`approx`) visas alltid med "omkring" och avrundat till tiotal.
+  Året och de egna talen sparas med flit inte i `keep.js`: då stämmer `integritet.html`
+  utan ny version. Vyn ligger i historiken som de andra (`history.state.worktime`).
+  `src/chartSize.js` mäter diagramytan åt kurvan och strejkkartan.
 - `src/strikes.js`, `src/components/StrikeMap.jsx` och `StrikeMapView.jsx` är
   "Strejkkartan": kända strejker och lockouter per ort 1859 till 1938, med sökning,
   karta, årsreglage och uppspelning. `src/data/strikes.json` görs av

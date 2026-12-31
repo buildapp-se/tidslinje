@@ -4,13 +4,19 @@ status: active
 currentGoal: "Tidslinjen är komplett nog att användas i kurs, 77 händelser varav 70 med bild, alla med källa."
 nextAction: "Bildfrågan är avgjord 2026-12-29 och väntar inte på Patrik. En agent kan söka fri bild till de sju händelser som saknar en, skälen står i NO_AUTO_IMAGE."
 blockers: []
-reviewedAt: 2026-12-30
+reviewedAt: 2026-12-31
 ---
 **2026-11-17:** uppdateringsrundan: `npm update` inom intervallen (vite 8.3.8, plugin-react 6.3, tailwind 4.3.5), pushat till main, sajten omdeployad. `npm audit` 9 high före och efter: alla är picomatch <=4.0.7 (ingen fixad version finns) bakom vite och gh-pages, se BACKLOG. Inga majors utestående.
 
 **2026-11-02:** kontaktadressen är nu `kontakt@buildapp.se` (förut `kontakt@orgutveckling.se`). Integritetstexten version 1.2.
 
 # Handoff: tidslinje
+
+## 2026-12-31: Arbetsåret ombyggt, och en granskning utan bakgrund (klart, på main)
+
+Patrik tyckte att vyn var för svart och svår att jämföra i. Det egna året fylls i först, och
+två staplar jämför "Du" med "Arbetaren". Se "Arbetsåret 2026-12-29" i BACKLOG. Fynden från
+granskningen av hela sajten står i "Granskning utan bakgrund 2026-12-31", inget av dem är byggt.
 
 ## 2026-12-30: granskning av "I dag", grenen `forska18-prov/2026-12-30` (worktree `C:/dev/_wt/tidslinje-1230ir`)
 

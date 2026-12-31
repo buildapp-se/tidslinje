@@ -23,14 +23,8 @@ export const SOURCES = [
 ]
 
 const WEEKS = 52
-// Ledigheten ritas i ett stycke från vecka 27.
-const FIRST_FREE = 26
 
 export const yearHours = (hours, weeks) => hours * (WEEKS - weeks)
-
-// Timmarna vecka för vecka. En påbörjad ledig vecka (28 dagar är 5,6 veckor) blir en lägre stapel.
-export const weekHours = (hours, weeks) =>
-  Array.from({ length: WEEKS }, (_, i) => hours * (1 - Math.min(1, Math.max(0, i < FIRST_FREE ? 0 : weeks - (i - FIRST_FREE)))))
 
 export const comma = (value) => String(value).replace('.', ',')
 export const thousands = (value) => String(Math.round(value)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
@@ -41,8 +35,7 @@ export const stepYear = (step) => `${about(step)}${step.year}`
 const tens = (step, value) => (step.approx ? Math.round(value / 10) * 10 : value)
 export const stepTotal = (step) => thousands(tens(step, yearHours(step.hours, step.weeks)))
 export const stepHoliday = (step) => (step.weeks ? `${step.weeks} veckors semester` : 'ingen lagstadgad semester')
-export const describe = (step) =>
-  `${stepYear(step)}: ${about(step)}${comma(step.hours)} timmar i veckan, ${stepHoliday(step)}, ${about(step)}${stepTotal(step)} timmar på ett år`
+export const describe = (step) => `${step.approx ? 'Omkring ' : ''}${comma(step.hours)} timmar i veckan, ${stepHoliday(step)}.`
 
 // null betyder: inget användbart tal (ännu).
 export function parseHours(text) {
@@ -70,14 +63,15 @@ export function difference(own, step) {
   return { hours, weeks: Math.abs(hours) / own.hours }
 }
 
+// Meningen under staplarna, med arbetaren som den man jämför sig med.
 export function compare(own, step) {
   const { hours, weeks } = difference(own, step)
   const shown = tens(step, Math.abs(hours))
   const roughly = step.approx ? 'ungefär ' : ''
-  const total = `Ditt år är ${thousands(yearHours(own.hours, own.weeks))} timmar.`
-  if (shown === 0) return `${total} Det är ${roughly}lika många som ${stepYear(step)}.`
-  const relation = `${total} Det är ${roughly}${thousands(shown)} ${hours < 0 ? 'färre' : 'fler'} än ${stepYear(step)}.`
-  if (weeks < 1) return relation
+  if (shown === 0) return `Du har ${roughly}lika många timmar som arbetaren ${stepYear(step)}.`
+  const relation = hours < 0
+    ? `Arbetaren ${stepYear(step)} hade ${roughly}${thousands(shown)} timmar mer än du.`
+    : `Du har ${roughly}${thousands(shown)} timmar mer än arbetaren ${stepYear(step)}.`
   const count = Math.round(weeks)
-  return `${relation} Skillnaden motsvarar ungefär ${count === 1 ? 'en' : thousands(count)} av dina arbetsveckor.`
+  return weeks < 1 ? relation : `${relation} Skillnaden är ungefär ${count === 1 ? 'en' : thousands(count)} av dina arbetsveckor.`
 }

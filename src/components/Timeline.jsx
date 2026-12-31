@@ -8,6 +8,7 @@ import { todayFor } from '../today'
 import { placeMarks } from '../unions'
 import { EPOCHS } from '../epochs'
 import { kept, keep } from '../keep'
+import { CHIP, CHIP_OFF, CHIP_ON } from '../shared'
 import Born from './Born'
 import Union from './Union'
 import EpochGroup from './EpochGroup'
@@ -20,13 +21,6 @@ const COUNTRIES = [
   { id: 'sverige', label: 'Sverige' },
   { id: 'världen', label: 'Världen' },
 ]
-
-// min-h 44 px: tryckytan på telefon (Fitts, granskningen 2026-09-16)
-const CHIP = 'px-3 min-h-[44px] rounded-full text-sm border transition-colors'
-// Tvingade färger tar bort bakgrunden, och då såg valt och ovalt filter likadana
-// ut. Systemfärgen Highlight är det läget har för valt.
-const CHIP_ON = 'bg-accent text-white border-accent forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:border-[Highlight]'
-const CHIP_OFF = 'bg-white text-ink/70 border-ink/15 hover:border-accent/50'
 
 export default function Timeline() {
   // Den öppna händelsen står som `#id` i adressen, så att den går att länka

@@ -338,12 +338,12 @@ try {
   const { default: Worktime } = await vite.ssrLoadModule('/src/components/Worktime.jsx')
   const { SOURCES: hourSources, STEPS } = await vite.ssrLoadModule('/src/worktime.js')
   const opened = renderToStaticMarkup(createElement(Worktime))
-  assert.equal(opened.split('data-week=').length - 1, 52)
-  assert.ok(opened.includes('aria-valuetext="omkring 1915: omkring 57 timmar i veckan'))
+  assert.deepEqual([...opened.matchAll(/data-bar="(\d+)"/g)].map((m) => m[1]), ['1880', '2964'], 'besökarens stapel först, sedan arbetarens')
+  assert.ok(opened.indexOf('id="egna-timmar"') < opened.indexOf('data-bar='), 'det egna året fylls i först')
   for (const { url } of hourSources) assert.ok(opened.includes(`href="${url}"`), url)
   assert.equal(opened.split('<th scope="row"').length - 1, STEPS.length, 'tabellen har alla steg')
   assert.ok(!opened.includes('2\u00a0964'), 'ett ungefärligt år visas inte som exakt')
-  assert.ok(opened.includes('ungefär 1\u00a0080 färre'))
+  assert.ok(opened.includes('ungefär 1\u00a0080 timmar mer än du'))
   // Utan reserverad plats flyttade felet sidan mitt i ett klick, och klicket gick förlorat.
   for (const id of ['egna-timmar', 'egna-dagar']) assert.match(opened, new RegExp(`<p id="${id}-fel"[^>]*min-h-10`), id)
 

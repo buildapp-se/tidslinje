@@ -384,6 +384,7 @@ Byggt efter en jämförelse med Our World in Data, 4dayweek.io, University of Wa
 - [x] Varje steg läst i SOU 2001:91 (tabellen i kapitel 2 och avsnitt 2.1) och 25 dagar i semesterlagen 4 §, 2026-12-29.
 - [x] `[P2]` (granskning samma dag, kontroll i `test_components.js` som föll före) Stod det ett ogiltigt tal i "Timmar i veckan" eller "Semesterdagar" och man klickade på något längre ner, till exempel "Om siffrorna", hände ingenting: felmeddelandet dök upp och flyttade sidan 40 px mitt i klicket. Nu är platsen reserverad. Flytt 40 px före, 0 efter, och klicket går fram, i Chromium och WebKit vid 320, 393 och 1280 px.
 - [x] `[P3]` (granskning samma dag, kontroll i `test_worktime.js` som föll före) Vid mycket få timmar stod det "1868 av dina arbetsveckor", nu "1 868".
+- [x] `[P2]` (Patriks önskemål 2026-12-31) Vyn var nästan helsvart, 52 svarta staplar, och det egna året stod sist. Nu fylls det egna året i först, och två liggande staplar jämför "Du" med "Arbetaren" det valda året. Årsknappar i stället för reglage. Mätt i Chromium och WebKit vid 320, 393 och 1280 px: alla nio åren, 80 timmar utan semester, ogiltigt tal, omladdning, ingen vågrät rullning. Tvingade färger sedda i Chromium. Riktig telefon och skärmläsare inte provade.
 - [ ] `[P3]` `needs-triage` De egna talen och steget börjar om efter ett besök i tidslinjen och efter omladdning, till skillnad från spelet, kurvan och sökningen. Medvetet val av byggaren: ska de sparas behöver integritetstexten en ny version.
 - [ ] `[P2]` `needs-triage` Visa en händelse i taget i helskärm, för projektor. Ligger nära bläddringen mellan händelser som Patrik sagt nej till, så fråga honom först.
 - [ ] `[P3]` `needs-triage` Karta över var strejker och bildanden skedde. Kräver en belagd plats per händelse, och många lagar har ingen.
@@ -465,3 +466,15 @@ Vald efter en jämförelse med Lagen.nu, Full Fact, BLS Monthly Labor Review, US
 - [ ] `[P3]` Med 200 % text vid 320 px är titeln på `2023-tesla` 21 px bredare än kortet. Samma sak live före ändringen.
 
 Fyra andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" för födelseåret och kort text eller antal år fel i spelets svar (Födelseår 2026-12-29), förlorade arbetsdagar per år (Rita kurvan 2026-12-29) och förhandlingsspelet (Strejkkartan 2026-12-30).
+
+## Granskning utan bakgrund 2026-12-31
+
+En agent använde sajten live som förstagångsbesökare i Chromium vid 393 och 1280 px, utan att läsa repot. Fynden är agentens och inte omprövade, utom Arbetsåret som byggdes om samma dag.
+
+- [ ] `[P2]` `needs-triage` Första skärmen har fyra lika starka knappar, sökning, tre filter, födelseår och förbund. På telefon börjar första händelsen omkring 740 px ner. Förslag: en huvudknapp, och födelseår och förbund hopfällda.
+- [ ] `[P2]` `needs-triage` Tidslinjen är omkring 25 300 px hög på telefon och 19 300 px på dator, utan genväg till en epok. Förslag: länkar till de tre epokerna.
+- [ ] `[P2]` `needs-triage` Några kort visar bara rubrik fast rutan har en förklaring, till exempel Åkarpslagen, Seskaröupproret, ILO och Komvux.
+- [ ] `[P3]` `needs-triage` Födelseåret 1975 säger att 26 händelser kom efter födelsen och listar sedan sex rättigheter, varav fem kom före.
+- [ ] `[P3]` `needs-triage` Rösträttskortet 1919 visar en lång engelsk licenstext som klipps mitt i en mening. Förslag: fotouppgifter i rutan, inte på kortet.
+- [ ] `[P3]` `needs-triage` Porträttet i rutan om Åkarpslagen är beskuret så att huvudets överkant saknas.
+- [ ] `[P3]` `needs-triage` Ikonerna för länk, film och podd på korten går inte att förstå utan rutan. Epokrubriken "Förvaltande" är oklar. "Kort med I dag" behövs inte, korten förklarar sig själva.

@@ -1,15 +1,14 @@
 @import 'tailwindcss';
 
-/* Loggans typsnitt, självhostade i public/fonts (OFL). Appen använder dem
-   bara i loggan, så filerna är skurna till loggans bokstäver (2 KB styck) och
-   förladdas i index.html. Ny text i loggan kräver ny delmängd, se
-   CONTEXT.md. Förut hämtades de från Google Fonts: två extra värdar och en
-   renderingsblockerande CSS före första text, och besökarens IP till Google. */
+/* Typsnitten ligger på sajten själv (public/fonts, OFL), aldrig hos Google. Archivo är
+   loggans grotesk och bär all text, i en variabel fil. Fraunces finns bara i loggan och är
+   skuren till dess bokstäver: ny text där kräver ny delmängd, se CONTEXT.md. Båda
+   förladdas i index.html. */
 @font-face {
   font-family: Archivo;
-  font-weight: 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/logo-archivo.woff2') format('woff2');
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
 }
 @font-face {
   font-family: Fraunces;
@@ -19,9 +18,11 @@
 }
 
 @theme {
+  --font-sans: Archivo, system-ui, sans-serif;
   --color-accent: #b0342b;
   --color-cream: #efebe4;
   --color-ink: #1a1a1a;
+  --color-mat: #e2ddd4; /* bakom bilder som inte fyller sin yta */
 
   /* Spelets återkoppling. Bara bakom motion-safe:, så reducerad rörelse får
      färg och text men inget som hoppar. */
@@ -70,6 +71,14 @@
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* Epokraden är klistrad överst (Epochs.jsx): det som får fokus eller rullas fram ska inte
+   hamna under den. Samma gräns som radens, 36em. */
+@media (min-height: 36em) {
+  html {
+    scroll-padding-top: 2.75rem;
   }
 }
 

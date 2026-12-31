@@ -21,7 +21,7 @@ export default function StrikeMap() {
       {failed ? 'Kartan kunde inte laddas. Ladda om sidan.' : 'Hämtar kartan …'}
       {failed && (
         <p className="mt-3">
-          <button type="button" onClick={() => location.reload()} className="min-h-[44px] rounded-full border border-accent px-4 text-sm text-accent hover:bg-accent hover:text-white">
+          <button type="button" onClick={() => location.reload()} className="min-h-[44px] rounded-lg border border-accent px-4 text-sm text-accent hover:bg-accent hover:text-white">
             Ladda om sidan
           </button>
         </p>

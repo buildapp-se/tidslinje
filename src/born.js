@@ -18,6 +18,13 @@ export function lastBorn(events) {
   return Math.max(...events.map((e) => e.year)) - 1
 }
 
+// Panelens första mening. Listan är till största delen äldre än besökaren, och det
+// ska stå där: förut stod bara hur många händelser som kommit efter.
+export function olderText(events, born) {
+  const older = MILESTONES.filter((id) => events.find((e) => e.id === id).year < born).length
+  return `${older === MILESTONES.length ? 'Alla' : `${older} av de`} ${MILESTONES.length} rättigheterna i listan är äldre än du.`
+}
+
 // null betyder: inget användbart år (ännu).
 export function parseBorn(text, events) {
   const digits = text.trim()

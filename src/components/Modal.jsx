@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { imgSrc, linkIcon, LINK_LABEL } from '../shared'
+import { imgSrc, linkIcon, linkLabel } from '../shared'
 import { eventUrl } from '../link'
 import { dateText, todayFor } from '../today'
 
@@ -87,7 +87,7 @@ export default function Modal({ event, onClose }) {
     >
       <div
         ref={panelRef}
-        className="bg-white max-w-xl w-full rounded-xl shadow-2xl max-h-[85vh] overflow-y-auto [overflow-wrap:anywhere]"
+        className="bg-white max-w-xl w-full rounded-lg shadow-2xl max-h-[85vh] overflow-y-auto [overflow-wrap:anywhere]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Långa sammansatta ord bryts: vid förstorad text på en
@@ -97,18 +97,18 @@ export default function Modal({ event, onClose }) {
             Commons och licenserna kräver att upphovsmannen namnges. Flera av
             bilderna är dessutom tidstypiska illustrationer snarare än foton
             av själva händelsen, och då behöver läsaren veta vad hen ser.
-            Högre på bred skärm: 208 px på 576 px bredd skar av huvudet på porträtten.
-            Aldrig lägre än så, även på en telefon på tvären. */}
+            Hela bilden visas, som på korten: beskuren tappade porträtten hjässa eller haka.
+            Ytan har fast mått, så texten står still när bilden kommer. */}
         {imgUrl && !imgFailed && (
           <figure className="m-0">
             <img
               src={imgUrl}
               alt={credit?.caption || event.title}
               onError={() => setImgFailed(true)}
-              className="w-full h-52 sm:h-[clamp(13rem,40vh,20rem)] object-cover rounded-t-xl"
+              className="block w-full aspect-[3/2] max-h-[max(13rem,40vh)] object-contain bg-mat rounded-t-lg"
             />
             {credit && (
-              <figcaption className="px-6 pt-2 text-[0.6875rem] text-gray-600 leading-snug">
+              <figcaption className="px-6 pt-2 text-sm text-ink/70 leading-snug">
                 {credit.caption && <span>{credit.caption}. </span>}
                 <a
                   href={credit.source}
@@ -127,10 +127,10 @@ export default function Modal({ event, onClose }) {
           {/* Huvud: år + titel + stängknapp */}
           <div className="flex justify-between items-start mb-5">
             <div className="min-w-0">
-              <span className="text-accent font-bold text-sm tracking-wide">
+              <span className="text-accent text-2xl leading-tight font-extrabold tabular-nums">
                 {event.year}
               </span>
-              <h2 className="text-xl font-bold text-gray-900 mt-1 leading-tight">
+              <h2 className="text-2xl font-bold text-ink mt-1 leading-tight hyphens-auto">
                 {event.title}
               </h2>
             </div>
@@ -138,51 +138,50 @@ export default function Modal({ event, onClose }) {
               ref={closeRef}
               onClick={onClose}
               aria-label="Stäng"
-              className="flex-none inline-flex items-center justify-center w-11 h-11 -mr-3 -mt-2 ml-1 rounded-full text-gray-600 hover:text-gray-900 hover:bg-gray-100 text-xl leading-none"
+              className="flex-none inline-flex items-center justify-center w-11 h-11 -mr-3 -mt-2 ml-1 rounded-full text-ink/70 hover:text-ink hover:bg-ink/10 text-xl leading-none"
             >
               ✕
             </button>
           </div>
 
           {/* Lång beskrivning */}
-          <p className="text-gray-700 leading-relaxed text-sm">{event.long}</p>
+          <p className="text-ink/85 leading-relaxed">{event.long}</p>
 
           {/* Vad lagen säger nu, med paragrafen som källa. */}
           {today && (
             <section className="mt-5 rounded-lg bg-cream px-4 pt-3 pb-2 forced-colors:border">
-              <h3 className="font-bold text-accent">I dag</h3>
-              <p className="mt-1 text-sm leading-relaxed text-ink">{today.long}</p>
+              <h3 className="font-bold text-ink">I dag</h3>
+              <p className="mt-1 leading-relaxed text-ink">{today.long}</p>
               <a
                 href={today.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[44px] items-center text-sm font-semibold text-accent underline underline-offset-2 hover:no-underline"
+                className="flex min-h-[44px] items-center font-semibold text-accent underline underline-offset-2 hover:no-underline"
               >
                 {today.law}
               </a>
-              <p className="pb-1 text-xs text-ink/70">Kontrollerat {dateText(today.checked)}</p>
+              <p className="pb-1 text-sm text-ink/70">Kontrollerat {dateText(today.checked)}</p>
             </section>
           )}
 
-          {/* Länkikoner, och sist en knapp som kopierar adressen till just den
-              här händelsen. */}
-          <div className="flex flex-wrap gap-x-4 mt-6 pt-2 border-t border-gray-100">
+          {/* Källorna, och sist en knapp som kopierar adressen till just den här händelsen. */}
+          <div className="flex flex-wrap gap-x-5 mt-6 pt-2 border-t border-ink/15">
             {event.links?.map((link, i) => (
               <a
                 key={i}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 min-h-[44px] text-sm text-gray-600 hover:text-accent transition-colors"
+                className="flex items-center gap-1.5 min-h-[44px] text-ink underline decoration-ink/30 underline-offset-4 hover:text-accent transition-colors"
               >
-                {linkIcon(link.type, 'w-[18px] h-[18px]')}
-                <span>{LINK_LABEL[link.type] || link.type}</span>
+                {linkIcon(link, 'w-[18px] h-[18px] flex-none')}
+                <span>{linkLabel(link)}</span>
               </a>
             ))}
             <button
               type="button"
               onClick={copyLink}
-              className="ml-auto min-h-[44px] text-sm text-gray-600 underline underline-offset-2 hover:text-accent transition-colors"
+              className="ml-auto min-h-[44px] text-ink/70 underline underline-offset-2 hover:text-accent transition-colors"
             >
               <span aria-live="polite">{copied || 'Kopiera länk'}</span>
             </button>

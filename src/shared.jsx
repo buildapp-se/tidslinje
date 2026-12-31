@@ -30,16 +30,21 @@ export function isLandmark(event, query = '') {
   return event.size === 'large' && Boolean(event.image) && !query.trim()
 }
 
-// Ikon per länktyp. Storleken skickas in eftersom kortet vill ha mindre
-// ikoner än modalen, allt annat är gemensamt.
-const ICON = { wiki: WikiIcon, podcast: PodcastIcon, video: VideoIcon }
-
-export function linkIcon(type, className) {
-  const Icon = ICON[type]
-  return Icon ? <Icon className={className} /> : '🔗'
+// W:et bara när länken går till Wikipedia, andra källor har ingen ikon.
+export function linkIcon({ type, url }, className) {
+  const Icon = { podcast: PodcastIcon, video: VideoIcon }[type] ?? (url.includes('wikipedia.org') ? WikiIcon : null)
+  return Icon && <Icon className={className} />
 }
 
-export const LINK_LABEL = { podcast: 'Podcast', video: 'Video', wiki: 'Läs mer' }
+// Vart länken leder. `wiki` är all läsning, även riksdagen och tidningar: säg källan, och för
+// Wikipedia vilken artikel, eftersom flera händelser har två.
+export function linkLabel({ type, url }) {
+  if (type === 'podcast') return 'Podcast'
+  if (type === 'video') return 'Video'
+  const { hostname, pathname } = new URL(url)
+  if (!hostname.endsWith('wikipedia.org')) return hostname.replace(/^www\./, '')
+  return `Wikipedia: ${decodeURIComponent(pathname.split('/').pop()).replaceAll('_', ' ')}`
+}
 
 // onError på kortens och spelets miniatyrer: en bild som inte kan laddas (till
 // exempel när nätet gått under besöket) döljs, i stället för en tom ram med

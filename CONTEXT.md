@@ -14,7 +14,7 @@ en artikel.
   tre epoker.
 - Fyra komponenter: `Timeline` hämtar och sorterar, `EventCard` visar kortet i tre
   storlekar, `Modal` visar lång text och stor bild, `EpochGroup` grupperar per epok.
-- Händelser med `size: large` och bild visas med stor bild och synlig bildtext:
+- Alla kort visar årtal, rubrik och hela den korta texten. Händelser med `size: large` och bild visas med stor bild och en rad om vad bilden föreställer (fotograf och licens står i rutan):
   över hela bredden från 768 px, överst i kortet på mobil. Regeln är
   `isLandmark()` i `src/shared.jsx`, som `EventCard` och `EpochGroup` delar. Med
   sökord blir de vanliga små kort, så att träffarna går att överblicka.
@@ -25,6 +25,12 @@ en artikel.
 - `src/shared.jsx` håller det som kort och modal måste vara överens om: `imgSrc()`
   som hanterar Vite base-URL, och länkikonerna. Låg tidigare som dubbletter i båda
   komponenterna.
+- `src/components/Epochs.jsx` är genvägarna till epokerna, en rad som ligger klistrad
+  överst och markerar epoken man är i. Knappar, inte `#`-länkar: adressens `#` är
+  händelsens direktlänk. Raden visar bara epoker med synliga händelser.
+  `scroll-padding-top` i `index.css` är radens höjd.
+- Sidhuvudet har en huvudknapp, spelet. De andra vyerna är länkar, och födelseår och
+  förbund ligger hopfällda i `Timeline` (öppna när ett födelseår följt med i `keep`).
 - `src/search.js` innehåller `filterEvents()`, alltså fritextsökningen och
   områdesfiltret. Filen är ren JavaScript utan JSX och utan Vite-beroenden, just
   för att `node scripts/test_search.js` ska kunna köra den utan testramverk.
@@ -45,8 +51,8 @@ en artikel.
   Reglerna är ren JavaScript som `search.js` och körs av `node scripts/test_game.js`.
   `App.jsx` växlar mellan tidslinje och spel. Spelet är ett eget steg i
   historiken utan egen adress, så bakåtknappen stänger det.
-- `src/born.js` och `src/components/Born.jsx` är födelseåret: fältet under
-  sökningen öppnar en panel med sex rättigheter (`MILESTONES`) och hur de
+- `src/born.js` och `src/components/Born.jsx` är födelseåret: fältet i det
+  hopfällda blocket öppnar en panel med sex rättigheter (`MILESTONES`) och hur de
   förhåller sig till besökarens födelseår. `EpochGroup` sätter märket "här föds
   du" före den första synliga händelsen efter året, och `EventCard` skriver
   "året du fyllde N" från födelseåret och framåt. Tillåtna år är 1920 till året
@@ -255,15 +261,19 @@ tidstypiska illustrationer, inte foton av själva händelsen.
 - Accentfärg dämpad tegelröd `#B0342B`, definierad som `--color-accent` i `@theme` i `src/index.css` (Tailwind 4, ingen `tailwind.config.js`).
 - Bakgrund varm krämvit `#EFEBE4` (`cream`), kort i vitt (`paper`).
 - Loggan är inline SVG i `src/components/Logo.jsx`, horisontell variant.
-- Typografi i loggan: Fraunces serif 500 och Archivo versal grotesk 800,
-  självhostade i `public/fonts/` (OFL, latin-delmängden från Google Fonts,
-  sedan 2026-11-25). Appen laddar bara `logo-*.woff2`, skurna till loggans
-  bokstäver och förladdade i `index.html`; `integritet.html` använder hela
-  latin-filerna. Ändras loggans text måste delmängden göras om, i
-  `public/fonts`:
+- Typografi: Archivo i all text (variabel, `public/fonts/archivo-latin.woff2`), Fraunces 500
+  bara i loggan. Båda är loggans egna, självhostade (OFL, latin-delmängden från Google
+  Fonts) och förladdade i `index.html`. `logo-fraunces.woff2` är skuren till loggans
+  bokstäver. Ändras loggans text, gör om den i `public/fonts`:
   `uvx --from fonttools[woff] pyftsubset fraunces-500-latin.woff2 --text="Arbetarrörelsens" --flavor=woff2 --output-file=logo-fraunces.woff2`
-  och samma med `archivo-latin.woff2`, `--text="TIDSLINJE"` och
-  `logo-archivo.woff2`.
+- Det som ska synas mest är årtalen: Archivo 800 i rött, sidans enda stora färg. Rött
+  betyder årtal eller något att trycka på. Rubriker är svarta.
+- En ytreceptur: vitt, 8 px hörn, tunn kant, ingen skugga. Skugga har bara det som ligger
+  ovanpå något (rutan, spelets klistrade panel, kortet man drar). Helrunt är val och märken.
+- Brödtext 16 px, hjälptext lägst 14 px, diagramtext 12 px. Dämpad text är `ink` med lägre
+  alfa, inte en egen grå. Vänsterställt; på dator står epokrubriken mitt på linjen.
+- Inte tillbaka utan skäl: röd kant på ena sidan av korten, streck under rubriker, versal
+  spärrad text, pilar i knappar, ikoner på korten (`RULEBOOK.md` i webbverkstad, avsnitt 11).
 - Tre kortstorlekar styrda per händelse i JSON. Modal öppnas vid klick på kort.
 
 ## Målgrupp

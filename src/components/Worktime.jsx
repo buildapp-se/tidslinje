@@ -91,10 +91,10 @@ export default function Worktime() {
 
   return (
     <section aria-labelledby="arbetsaret" className="mx-auto max-w-2xl [overflow-wrap:anywhere]">
-      <h2 id="arbetsaret" className="text-center text-xl font-bold text-accent sm:text-2xl">Arbetsåret</h2>
-      <p className="mt-1 mb-4 text-center text-sm text-ink/70">Hur många timmar jobbar du på ett år, och hur många var det förr?</p>
+      <h2 id="arbetsaret" className="text-center text-2xl font-extrabold text-ink sm:text-3xl">Arbetsåret</h2>
+      <p className="mt-1 mb-4 text-center text-ink/70">Hur många timmar jobbar du på ett år, och hur många var det förr?</p>
 
-      <div className="rounded-2xl bg-white p-4 text-ink shadow-lg ring-1 ring-black/5 sm:p-6 forced-colors:border">
+      <div className="rounded-lg bg-white p-4 text-ink ring-1 ring-ink/10 sm:p-6 forced-colors:border">
         <h3 className="text-lg font-bold">Ditt arbetsår</h3>
         <div className="mt-2 flex flex-wrap gap-x-6">
           <Field id="egna-timmar" label="Timmar i veckan" value={hoursText} onChange={setHours} valid={parseHours(hoursText) !== null} inputMode="decimal" error="Skriv timmar mellan 1 och 80." />

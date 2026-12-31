@@ -403,7 +403,7 @@ Byggt efter en jämförelse med Tiki-Toki, TimelineJS, Marxists.org, National Ir
 - [x] `[P2]` (granskning samma dag, kontroll i `test_components.js` som föll före) Omladdning mitt i tidslinjen hamnade oftast överst: 19 av 24 försök i Chromium och WebKit vid 393 och 1280 px, både före och efter de stora bilderna, men sidan är nu 24 000 px lång på mobil. Efter: samma plats i 24 av 24, även efter ett besök på integritetssidan. Integritetstexten version 1.7 nämner platsen på sidan; Patrik bör läsa stycket "Cookies och lagring på din enhet".
 - [x] Granskat utan fel, Chromium och WebKit vid 393x852 och 1280x800: 35 stora bilder, 0 trasiga, inga externa anrop, 0 konsolfel; ruta, bakåt, Escape, tangentbord, omladdning med öppen ruta, sökning med skräptecken, områdesfilter, sparat läge från före ändringen och bild som inte laddas. Ingen vågrät rullning vid 320, 768 och 844 px. axe 0 fel (Chromium, 393 px). Diffen rör inga beroenden, skript, CSP eller CI.
 - [ ] `[P3]` Vid 768 px bredd blir texten i några stora kort högre än bilden, och bilden får då grå fält över och under (`1977-arbetsmiljolagen`: 29 px på var sida).
-- [ ] `[P3]` Krediten på `1919-rostratt` syns nu direkt på kortet, tre rader engelsk licenstext som kapas mitt i. Samma punkt som "Tre bildkrediter" i Språk- och inställningspass 2026-11-25: Patrik godkänner en kortare text.
+- [x] `[P3]` (löst 2026-12-31, se Granskning utan bakgrund) Krediten på `1919-rostratt` syns nu direkt på kortet, tre rader engelsk licenstext som kapas mitt i. Samma punkt som "Tre bildkrediter" i Språk- och inställningspass 2026-11-25: Patrik godkänner en kortare text.
 
 De fyra andra förslagen ur jämförelsen står redan som `needs-triage`: "Visa i tidslinjen" (nu mer värd, sidan är längre) och kort text eller antal år fel i spelets svar (Födelseår 2026-12-29), strejkdagar per år (Rita kurvan 2026-12-29) och en händelse i taget i helskärm (Arbetsåret 2026-12-29).
 
@@ -417,7 +417,7 @@ Frågan: får ändringarna från 2026-09-08 ligga kvar, och de elva bilderna fr�
 - [x] `[P2]` `1995-eu` bytt: EU:s stats- och regeringschefer i Madrid i december 1995, Sveriges första år som medlem, i stället för Ingvar Carlsson på ett möte 2009. CC BY 4.0, licens och namnlista lästa på Commons.
 - [x] Övriga bilder i de två omgångarna ligger kvar oförändrade.
 - [x] Provat och förkastat: att flytta utsnittet uppåt för alla bilder på en gång. Det räddade porträtten men förstörde bland annat `1898-lo`, `1900-barnsbord` och `1902-storstrejken`.
-- [ ] `[P3]` Porträtt där rutan fortfarande skär av hår eller haka: `1906-december`, `1889-sap`, `1889-traarbetare`, `1932-sap-makten`, `1983-lontagarfonder` och `2007-ava`. Beskär dem i `MANUAL`, eller låt rutan visa höga bilder hela. Wikimedia svarade 429 på små originalfiler 2026-12-29, så `1951-3veckor` och `1997-industriavtalet` gjordes ur 960 px-versionen med samma beskärning.
+- [x] `[P3]` (löst 2026-12-31, se Granskning utan bakgrund) Porträtt där rutan fortfarande skär av hår eller haka: `1906-december`, `1889-sap`, `1889-traarbetare`, `1932-sap-makten`, `1983-lontagarfonder` och `2007-ava`. Beskär dem i `MANUAL`, eller låt rutan visa höga bilder hela. Wikimedia svarade 429 på små originalfiler 2026-12-29, så `1951-3veckor` och `1997-industriavtalet` gjordes ur 960 px-versionen med samma beskärning.
 
 ## Välj ett förbund 2026-12-30
 
@@ -471,10 +471,25 @@ Fyra andra förslag ur jämförelsen står redan som `needs-triage`: "Visa i tid
 
 En agent använde sajten live som förstagångsbesökare i Chromium vid 393 och 1280 px, utan att läsa repot. Fynden är agentens och inte omprövade, utom Arbetsåret som byggdes om samma dag.
 
-- [ ] `[P2]` `needs-triage` Första skärmen har fyra lika starka knappar, sökning, tre filter, födelseår och förbund. På telefon börjar första händelsen omkring 740 px ner. Förslag: en huvudknapp, och födelseår och förbund hopfällda.
-- [ ] `[P2]` `needs-triage` Tidslinjen är omkring 25 300 px hög på telefon och 19 300 px på dator, utan genväg till en epok. Förslag: länkar till de tre epokerna.
-- [ ] `[P2]` `needs-triage` Några kort visar bara rubrik fast rutan har en förklaring, till exempel Åkarpslagen, Seskaröupproret, ILO och Komvux.
-- [ ] `[P3]` `needs-triage` Födelseåret 1975 säger att 26 händelser kom efter födelsen och listar sedan sex rättigheter, varav fem kom före.
-- [ ] `[P3]` `needs-triage` Rösträttskortet 1919 visar en lång engelsk licenstext som klipps mitt i en mening. Förslag: fotouppgifter i rutan, inte på kortet.
-- [ ] `[P3]` `needs-triage` Porträttet i rutan om Åkarpslagen är beskuret så att huvudets överkant saknas.
-- [ ] `[P3]` `needs-triage` Ikonerna för länk, film och podd på korten går inte att förstå utan rutan. Epokrubriken "Förvaltande" är oklar. "Kort med I dag" behövs inte, korten förklarar sig själva.
+- [x] `[P2]` (2026-12-31) Första skärmen: en huvudknapp (spelet), de andra tre som länkar, födelseår och förbund hopfällda. Första händelsen börjar 586 px ner på telefon (742 före) och 498 px på dator (630 före).
+- [x] `[P2]` (2026-12-31) Genvägar till de tre epokerna, klistrade överst. Sidan är 26 700 px på telefon (25 300 före) och 20 800 på dator (19 300): texten är större och alla kort har förklaring.
+- [x] `[P2]` (2026-12-31) Stämde: 17 små kort visade bara rubrik. Alla kort visar nu hela den korta texten, även de 25 mellanstora som kapades vid två rader.
+- [x] `[P3]` (2026-12-31) Födelseåret säger först hur många av rättigheterna i listan som är äldre än besökaren, och under listan hur många händelser som kommit efter.
+- [x] `[P3]` (2026-12-31) Fotograf och licens står i rutan, kortet säger bara vad bilden visar. Den långa engelska texten på `1919-rostratt` finns kvar i rutan, se "Tre bildkrediter" i Språk- och inställningspass 2026-11-25.
+- [x] `[P3]` (2026-12-31) Rutan visar hela bilden, så inget porträtt är beskuret.
+- [x] `[P3]` (2026-12-31) Ikonerna på korten och raden om "I dag" är borta. Länkarna i rutan säger vart de går i stället för "Läs mer".
+- [ ] `[P3]` `needs-triage` Epokrubriken "Förvaltande" är oklar. Namnet är Patriks.
+
+## Designgenomgång 2026-12-31
+
+Mot `RULEBOOK.md` i webbverkstad (regel inom parentes). Före och efter: `C:\dev\tidslinje-granskning-2026-12-31\`.
+
+- [x] Röd kant till vänster på varje kort med runda hörn (11.7).
+- [x] Datorns systemtypsnitt i allt utom loggan, Georgia på händelsesidorna och Fraunces på integritetssidan (T1, 11.3). Nu Archivo överallt.
+- [x] Text på 11 till 12 px i korten (T4), sökfält under 16 px som får iPhone att zooma (K8).
+- [x] Fyra hörnradier och fem skuggor utan ordning (K1, 11.4).
+- [x] Centrerat sidhuvud, dekorstreck och spärrade versaler vid epokrubrikerna (L1, 11.6, 11.8), pilar i knappar och mittpunkt mellan uppgifter (11.13).
+- [x] Wikipedias W stod framför länkar till riksdagen och tidningar.
+- [ ] `[P3]` `needs-triage` Grindens kvarvarande fynd: ingen `schema.org`-data (X2), och utan JavaScript syns bara en laddningstext (M7). Händelsesidorna under `h/` läses utan JavaScript.
+- [ ] `[P3]` `needs-triage` Större riktning, inte byggt: låt första skärmen ledas av en bild ur tidslinjen (I17), till exempel LO-skylten eller 1909. Kräver att Patrik väljer bild.
+- [ ] `[P3]` `needs-triage` De fyra vyernas rubriker är fortfarande centrerade: Arbetsårets utseende är godkänt, och de ska vara lika.

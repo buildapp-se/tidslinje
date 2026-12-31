@@ -12,6 +12,16 @@ reviewedAt: 2026-12-31
 
 # Handoff: tidslinje
 
+## 2026-12-31: designgenomgång, grenen `design/2026-12-31` (worktree `C:/dev/_wt/tidslinje-1231`)
+
+Klar. Hela sajten jämförd med regelboken i webbverkstad, och fynden i "Granskning utan
+bakgrund 2026-12-31" kontrollerade och rättade. Reglerna för utseendet står under "Design" i
+CONTEXT, fynden i BACKLOG. Arbetsårets upplägg är orört, men har fått det nya typsnittet. Inte
+provat på riktig telefon eller skärmläsare.
+
+**Val tagna åt Patrik:** (1) spelet är huvudknappen. (2) Kortare namn på de andra: "Rita
+medlemskurvan", "Jämför arbetsåret", "Se strejkkartan". (3) Archivo ur loggan i all text.
+
 ## 2026-12-31: Arbetsåret ombyggt, och en granskning utan bakgrund (klart, på main)
 
 Patrik tyckte att vyn var för svart och svår att jämföra i. Det egna året fylls i först, och

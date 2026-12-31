@@ -43,13 +43,20 @@ try {
   assert.equal(press({}, 1), 0, 'text som markeras i rutan och släpps utanför stänger inte')
   assert.equal(press(outside, 2), 0, 'andra klicket i ett dubbelklick på kortet stänger inte')
 
-  // Kortet: vid sökning visas hela texten, annars kunde ordet som gav träffen
-  // ligga på en bortkapad rad. Utan sökning hålls korten nere vid två rader.
+  // Kortet: alla storlekar säger vad som hände, hela meningen, med och utan sökord.
   const { default: EventCard } = await vite.ssrLoadModule('/src/components/EventCard.jsx')
+  const escape = (text) => renderToStaticMarkup(text)
   const card = (event, query) => renderToStaticMarkup(createElement(EventCard, { event, query }))
   for (const event of events) {
-    assert.ok(!card(event, 'lagen').includes('line-clamp'), `${event.id}: kapad text vid sökning`)
-    assert.equal(card(event, ' ').includes('line-clamp-'), event.size !== 'small', event.id)
+    for (const query of ['lagen', ' ']) {
+      const html = card(event, query)
+      assert.ok(html.includes(`>${escape(event.short)}<`) && !html.includes('line-clamp'), `${event.id}: kort text`)
+    }
+    // Licensen kräver namn: det står i rutan, inte i kortets text.
+    if (event.imageCredit) {
+      assert.ok(renderToStaticMarkup(createElement(Modal, { event, onClose() {} })).includes(`>${escape(event.imageCredit.by)}</a>`), `${event.id}: kredit i rutan`)
+      assert.ok(!card(event, '').includes(`${escape(event.imageCredit.by)}<`), `${event.id}: kredit på kortet`)
+    }
   }
 
   // De viktigaste händelserna har stor bild med synlig bildtext, men inte vid
@@ -62,7 +69,7 @@ try {
     assert.ok(!card(event, 'lagen').includes('images/cards/'), `${event.id}: stor bild vid sökning`)
     if (big) assert.ok(card(event, 'lagen').includes('images/thumbs/'), `${event.id}: miniatyr vid sökning`)
   }
-  assert.ok(card(events.find((e) => e.id === '1931-adalen'), '').includes('>Demonstrationståg med fackliga fanor på väg genom Ådalen. Sten Sjöberg/IBL, Public domain<'))
+  assert.ok(card(events.find((e) => e.id === '1931-adalen'), '').includes('Demonstrationståg med fackliga fanor på väg genom Ådalen<'))
   const { default: EpochGroup } = await vite.ssrLoadModule('/src/components/EpochGroup.jsx')
   const layout = (query) => [...renderToStaticMarkup(createElement(EpochGroup, {
     epoch: {}, query, born: null, events: ['medium', 'large', 'medium', 'large', 'large', 'small'].map((size, i) => ({ id: `e${i}`, year: 1900 + i, title: 't', short: 's', size, image: 'images/a.webp' })),
@@ -86,10 +93,19 @@ try {
   assert.ok(box('1938-semesterlagen').includes(`Kontrollerat ${dateText(todayFor('1938-semesterlagen').checked)}<`))
   assert.ok(!box('1898-lo').includes('Kontrollerat'))
 
+  // Länkarna i rutan säger vart de går. Två "Läs mer" bredvid varandra gick inte att skilja åt.
+  const { linkLabel } = await vite.ssrLoadModule('/src/shared.jsx')
+  assert.equal(linkLabel({ type: 'wiki', url: 'https://sv.wikipedia.org/wiki/Arbetsdomstolen_(Sverige)' }), 'Wikipedia: Arbetsdomstolen (Sverige)')
+  assert.equal(linkLabel({ type: 'wiki', url: 'https://www.riksdagen.se/sv/' }), 'riksdagen.se')
+  for (const { id, links } of events) {
+    const names = links.map(linkLabel).filter((name) => name.startsWith('Wikipedia'))
+    assert.equal(new Set(names).size, names.length, id)
+  }
+
   // Födelseåret: åldern står på korten från födelseåret och framåt.
-  const bornCard = (id, born) => renderToStaticMarkup(createElement(EventCard, { event: events.find((e) => e.id === id), born }))
-  assert.ok(bornCard('1976-mbl', 1975).includes('1976, året du fyllde 1<'))
-  assert.ok(bornCard('1974-las-fml', 1974).includes('1974, året du föddes<'))
+  const bornCard = (id, born) => renderToStaticMarkup(createElement(EventCard, { event: events.find((e) => e.id === id), born })).replace(/<[^>]*>/g, '<').replace(/<+/g, '')
+  assert.ok(bornCard('1976-mbl', 1975).includes('1976, året du fyllde 1Medbestämmandelagen'))
+  assert.ok(bornCard('1974-las-fml', 1974).includes('1974, året du föddesLAS'))
   assert.equal(bornCard('1974-las-fml', 1975), bornCard('1974-las-fml'), 'kort före födelseåret är oförändrade')
   assert.ok(!/fyllde|föddes/.test(bornCard('1976-mbl')), 'utan födelseår står bara årtalet')
 
@@ -238,10 +254,15 @@ try {
   assert.equal(at.filter((m) => m === 'märke').length, 1)
   assert.equal(at[at.indexOf('märke') + 1], '1976-mbl')
   assert.ok(at[at.indexOf('märke') - 1].startsWith('1974-'))
-  const explained = () => renderToStaticMarkup(createElement(Timeline)).includes('Kort med ”I dag” visar')
-  assert.ok(explained())
+  // Födelseår och förbund är hopfällda, men öppna när ett år följt med.
+  const folded = () => !renderToStaticMarkup(createElement(Timeline)).includes('<details open=""')
+  assert.ok(!folded())
+  // Genvägarna till epokerna: bara de som har synliga händelser, och ingen rad för en enda.
+  const shortcuts = () => (renderToStaticMarkup(createElement(Timeline)).match(/<nav.*?<\/nav>/)?.[0].split('<button').length ?? 1) - 1
+  assert.equal(shortcuts(), 3)
   keep({ query: 'teslastrejken', born: '' })
-  assert.ok(!explained(), 'förklaringen är borta när inget synligt kort har raden')
+  assert.ok(folded())
+  assert.equal(shortcuts(), 0)
   keep({ query: '1909', born: '2022' })
   assert.ok(!marks().includes('märke'), 'inget märke när ingen synlig händelse är senare')
   keep({ query: '', born: '1899' })

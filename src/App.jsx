@@ -10,10 +10,14 @@ import Logo from './components/Logo'
 // Vyerna utöver tidslinjen. Id är nyckeln i history.state.
 const VIEWS = [
   { id: 'game', View: Game, label: () => (kept.round?.game.results.length ? 'Tillbaka till spelet' : 'Spela: lägg korten i ordning') },
-  { id: 'curve', View: Curve, label: () => 'Rita: hur många var med i facket?' },
-  { id: 'worktime', View: Worktime, label: () => 'Jämför: ditt arbetsår och 1915 års' },
-  { id: 'map', View: StrikeMap, label: () => 'Karta: strejkade de på din ort?' },
+  { id: 'curve', View: Curve, label: () => 'Rita medlemskurvan' },
+  { id: 'worktime', View: Worktime, label: () => 'Jämför arbetsåret' },
+  { id: 'map', View: StrikeMap, label: () => 'Se strejkkartan' },
 ]
+// En huvudknapp, spelet. De andra är länkar, så att första skärmen har ett tydligt val.
+const MAIN = 'rounded-lg bg-accent px-5 font-semibold text-white hover:bg-accent/90 active:scale-[0.97] forced-colors:border'
+const OTHER = 'text-left text-accent underline underline-offset-4 hover:no-underline'
+const BACK = 'rounded-lg border border-accent px-4 text-accent hover:bg-accent hover:text-white'
 const viewNow = () => VIEWS.find((v) => history.state?.[v.id])
 
 export default function App() {
@@ -48,18 +52,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cream">
-      {/* I de andra vyerna krymper luften runt rubriken, så att innehållet
-          syns direkt på en mobilskärm. */}
-      <header className={`px-4 text-center ${view ? 'pt-6 pb-2 sm:py-10' : 'pt-10 pb-6 sm:pb-10'}`}>
+      {/* I de andra vyerna är huvudet en rad, så att innehållet syns direkt på en mobilskärm. */}
+      <header className={`mx-auto max-w-4xl px-4 pt-6 sm:pt-10 ${view ? 'flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-2' : ''}`}>
         {/* Loggan är sidans namn och därför dess h1: utan den saknade sidan
             huvudrubrik, och epokernas h2 hängde i luften för skärmläsare. */}
         <h1 className="m-0">
-          <Logo className="h-7 sm:h-9 w-auto max-w-full mx-auto" />
+          <Logo className="h-7 sm:h-9 w-auto max-w-full" />
         </h1>
-        <p className="mt-3 text-ink/70 text-sm">Klass, kamp och kompromiss: från 1846 till i dag</p>
+        {!view && <p className="mt-2 text-ink/70">Klass, kamp och kompromiss: från 1846 till i dag</p>}
         {/* Knappen som öppnade vyn är samma element som stänger den, så fokus står kvar. */}
-        {/* Två kolumner på telefon, så att fyra knappar inte tar mer höjd än tre gjorde. Med förstorad text blir det en. */}
-        <div className={`mt-4 gap-2 sm:flex sm:flex-wrap sm:justify-center ${view ? 'flex justify-center' : 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))]'}`}>
+        <div className={`flex flex-wrap items-center gap-x-6 ${view ? '' : 'mt-4'}`}>
           {VIEWS.filter((v) => !view || v === view).map((v) => (
             <button
               key={v.id}
@@ -67,14 +69,14 @@ export default function App() {
               type="button"
               // detail: andra klicket i ett dubbelklick skulle öppna vyn igen.
               onClick={(e) => { if (e.detail < 2) (view ? back() : open(v)) }}
-              className="min-h-[44px] rounded-full border border-accent px-4 text-sm text-accent hover:bg-accent hover:text-white transition-colors"
+              className={`min-h-[44px] transition-[color,background-color,scale] duration-150 ${view ? BACK : v.id === 'game' ? MAIN : OTHER}`}
             >
               {view ? 'Tillbaka till tidslinjen' : v.label()}
             </button>
           ))}
         </div>
       </header>
-      <main className={`max-w-4xl mx-auto px-4 ${view ? 'py-4 sm:py-8' : 'pt-8 pb-12 sm:pt-12'}`}>
+      <main className={`max-w-4xl mx-auto px-4 ${view ? 'py-4 sm:py-8' : 'pt-6 pb-12 sm:pt-8'}`}>
         {view ? <view.View /> : <Timeline />}
       </main>
       <footer className="max-w-4xl mx-auto px-4 pb-10 text-sm text-ink/70">

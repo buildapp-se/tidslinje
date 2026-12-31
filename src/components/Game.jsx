@@ -36,19 +36,19 @@ function Pips({ results, onColor = false }) {
 function Card({ event, year, tone = 'plain', className = '' }) {
   const thumb = thumbSrc(event.image)
   const TONE = {
-    plain: 'border-gray-100 bg-white',
+    plain: 'border-ink/10 bg-white',
     right: 'border-green-600 bg-green-50 ring-2 ring-green-600 motion-safe:animate-pop',
     wrong: 'border-accent bg-red-50 ring-2 ring-accent motion-safe:animate-shake',
   }
   return (
-    <div className={`flex flex-wrap items-center gap-3 rounded-xl border px-3 py-2.5 shadow-xs ${TONE[tone]} ${className}`}>
+    <div className={`flex flex-wrap items-center gap-3 rounded-lg border px-3 py-2.5 ${TONE[tone]} ${className}`}>
       <span
         className={`w-12 flex-none text-center text-sm font-bold tabular-nums ${tone === 'right' ? 'text-green-800' : 'text-accent'}`}
       >
         {year}
       </span>
-      <span className="min-w-[min(8rem,100%)] flex-1 text-sm leading-snug text-gray-900 hyphens-auto [overflow-wrap:anywhere]">{event.title}</span>
-      {thumb && <img src={thumb} width="40" height="40" alt="" className="h-10 w-10 flex-none rounded-md object-cover" loading="lazy" onError={hideBroken} />}
+      <span className="min-w-[min(8rem,100%)] flex-1 text-sm leading-snug text-ink hyphens-auto [overflow-wrap:anywhere]">{event.title}</span>
+      {thumb && <img src={thumb} width="40" height="40" alt="" className="h-10 w-10 flex-none rounded-sm object-cover" loading="lazy" onError={hideBroken} />}
     </div>
   )
 }
@@ -61,7 +61,7 @@ function Card({ event, year, tone = 'plain', className = '' }) {
 function HandCard({ event, titleRef, className = '' }) {
   const thumb = thumbSrc(event.image)
   return (
-    <div className={`flex flex-wrap items-center gap-3 rounded-xl border-2 border-accent bg-white p-2.5 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-3 rounded-lg border-2 border-accent bg-white p-2.5 ${className}`}>
       <span aria-hidden="true" className="grid flex-none grid-cols-2 gap-0.5 text-accent/60">
         {Array.from({ length: 6 }, (_, i) => (
           <span key={i} className="h-1 w-1 rounded-full bg-current" />
@@ -73,7 +73,7 @@ function HandCard({ event, titleRef, className = '' }) {
       >
         ?
       </span>
-      <h3 ref={titleRef} tabIndex={-1} className="min-w-[min(8rem,100%)] flex-1 font-semibold leading-snug text-gray-900 outline-none hyphens-auto [overflow-wrap:anywhere]">
+      <h3 ref={titleRef} tabIndex={-1} className="min-w-[min(8rem,100%)] flex-1 font-semibold leading-snug text-ink outline-none hyphens-auto [overflow-wrap:anywhere]">
         {event.title}
       </h3>
       {thumb && (
@@ -84,7 +84,7 @@ function HandCard({ event, titleRef, className = '' }) {
           alt=""
           draggable="false"
           onError={hideBroken}
-          className="h-12 w-12 flex-none rounded-lg object-cover sm:h-16 sm:w-16"
+          className="h-12 w-12 flex-none rounded-sm object-cover sm:h-16 sm:w-16"
         />
       )}
     </div>
@@ -251,7 +251,7 @@ export default function Game() {
     if (dragging) {
       return drag.slot === i ? (
         <li key={`drop-${i}`} aria-hidden="true">
-          <div className="flex min-h-[56px] items-center justify-center rounded-xl border-2 border-dashed border-accent bg-accent/10 text-sm font-semibold text-accent motion-safe:animate-pop">
+          <div className="flex min-h-[56px] items-center justify-center rounded-lg border-2 border-dashed border-accent bg-accent/10 text-sm font-semibold text-accent motion-safe:animate-pop">
             Släpp här
           </div>
         </li>
@@ -265,7 +265,7 @@ export default function Game() {
             // detail: andra klicket i ett dubbelklick på "Nästa kort" kan träffa en plats
             // som just hamnat under pekaren, och kortet lades då utan att spelaren valt.
             onClick={(e) => { if (e.detail < 2) commit(i) }}
-            className="group flex min-h-[44px] w-full items-center gap-2 rounded-xl text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-accent"
+            className="group flex min-h-[44px] w-full items-center gap-2 rounded-lg text-sm font-medium text-accent focus-visible:outline-2 focus-visible:outline-accent"
           >
             <span className="h-px flex-1 border-t border-dashed border-accent/40 group-hover:border-accent" />
             <span className="rounded-full border border-dashed border-accent/50 bg-white px-3 py-1 group-hover:border-solid group-hover:border-accent group-hover:bg-accent group-hover:text-white">
@@ -284,14 +284,14 @@ export default function Game() {
         out.push(
           <li key={`wrong-${i}`} data-mark>
             <Card event={last.card} year="✕" tone="wrong" />
-            <p className="mt-1 text-center text-xs font-semibold text-accent">Du lade den här</p>
+            <p className="mt-1 text-center text-sm font-semibold text-accent">Du lade den här</p>
           </li>,
         )
       if (last.right === i)
         out.push(
           <li key={`right-${i}`} data-mark="answer">
             <Card event={last.card} year={last.card.year} tone="right" className="border-dashed" />
-            <p className="mt-1 text-center text-xs font-semibold text-green-800">Hit hörde den</p>
+            <p className="mt-1 text-center text-sm font-semibold text-green-800">Hit hörde den</p>
           </li>,
         )
       return out
@@ -301,8 +301,8 @@ export default function Game() {
 
   return (
     <section aria-label="Spel: lägg korten i ordning" className="mx-auto max-w-md">
-      <h2 className="text-center text-xl font-bold text-accent sm:text-2xl">Lägg kortet rätt</h2>
-      <p className="mt-1 mb-4 text-center text-sm text-ink/70 sm:mt-2 sm:mb-6">
+      <h2 className="text-center text-2xl font-extrabold text-ink sm:text-3xl">Lägg kortet rätt</h2>
+      <p className="mt-1 mb-4 text-center text-ink/70 sm:mt-2 sm:mb-6">
         Dra kortet till rätt år i tidslinjen, eller tryck på en plats.
       </p>
 
@@ -315,7 +315,7 @@ export default function Game() {
             name="epok"
             value={epoch}
             onChange={(e) => restart(e.target.value)}
-            className="min-h-[44px] max-w-full rounded-lg border border-ink/15 bg-white px-2 text-sm text-ink focus:border-accent focus:outline-hidden focus:ring-1 focus:ring-accent"
+            className="min-h-[44px] max-w-full rounded-lg border border-ink/15 bg-white px-2 text-base text-ink focus:border-accent focus:outline-hidden focus:ring-1 focus:ring-accent"
           >
             <option value="">Alla epoker</option>
             {EPOCHS.map((e) => (
@@ -352,11 +352,9 @@ export default function Game() {
         </div>
 
         {current && (
-          <div className="rounded-2xl bg-white p-3 shadow-lg ring-1 ring-black/5 sm:p-4">
-            <div className="mb-2 flex items-center justify-between text-xs text-ink/70">
-              <span>
-                Kort {played + 1} av {ROUNDS} · {score} rätt
-              </span>
+          <div className="rounded-lg bg-white p-3 shadow-lg ring-1 ring-black/5 sm:p-4">
+            <div className="mb-2 flex items-center justify-between text-sm text-ink/70">
+              <span>Kort {played + 1} av {ROUNDS}, {score} rätt</span>
               <Pips results={results} />
             </div>
             <div
@@ -365,7 +363,7 @@ export default function Game() {
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={onPointerCancel}
-              className={`cursor-grab touch-none select-none rounded-xl transition duration-150 active:cursor-grabbing motion-safe:hover:-translate-y-0.5 hover:shadow-md ${
+              className={`cursor-grab touch-none select-none rounded-lg transition duration-150 active:cursor-grabbing motion-safe:hover:-translate-y-0.5 hover:shadow-md ${
                 dragging ? 'opacity-30' : ''
               }`}
             >
@@ -380,7 +378,7 @@ export default function Game() {
               className={`mt-2 text-center text-sm ${dragging && drag.slot != null ? 'font-semibold text-accent' : 'text-ink/70'}`}
             >
               {!dragging
-                ? 'Håll i kortet och dra det ner i tidslinjen ↓'
+                ? 'Håll i kortet och dra det ner i tidslinjen'
                 : drag.slot == null
                   ? 'Släpp här för att ångra'
                   : `Släpp: ${slotLabel(timeline, drag.slot).toLowerCase()}`}
@@ -390,7 +388,7 @@ export default function Game() {
 
         {revealing && (
           <div
-            className={`rounded-2xl p-4 text-white shadow-lg ring-1 motion-safe:animate-pop ${
+            className={`rounded-lg p-4 text-white shadow-lg ring-1 motion-safe:animate-pop ${
               last.ok ? 'bg-green-700 ring-green-800' : 'bg-accent ring-black/10'
             }`}
           >
@@ -409,7 +407,7 @@ export default function Game() {
                   {last.card.title} var <strong>{last.card.year}</strong>
                   {last.ok ? '.' : `, alltså ${slotLabel(timeline, last.right).toLowerCase()}.`}
                 </p>
-                <p className="text-xs text-white/90">
+                <p className="text-sm text-white/90">
                   {last.ok ? 'Kortet stannar i tidslinjen.' : 'Kortet läggs åt sidan.'}
                 </p>
               </div>
@@ -429,34 +427,34 @@ export default function Game() {
                 onClick={() => setRevealing(false)}
                 // Hålls Enter nere på en plats upprepas tangenten här, och svaret hann inte synas.
                 onKeyDown={(e) => { if (e.repeat) e.preventDefault() }}
-                className="min-h-[44px] flex-none whitespace-nowrap rounded-full bg-white px-4 text-sm font-semibold text-gray-900 shadow-sm hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="min-h-[44px] flex-none whitespace-nowrap rounded-lg bg-white px-4 text-sm font-semibold text-ink shadow-sm hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                {deck.length ? 'Nästa kort →' : 'Se resultatet →'}
+                {deck.length ? 'Nästa kort' : 'Se resultatet'}
               </button>
             </div>
           </div>
         )}
 
         {finished && (
-          <div ref={result} tabIndex={-1} className="rounded-2xl bg-white p-6 text-center shadow-lg ring-1 ring-black/5 outline-none motion-safe:animate-pop">
+          <div ref={result} tabIndex={-1} className="rounded-lg bg-white p-6 text-center ring-1 ring-ink/10 outline-none motion-safe:animate-pop">
             <p className="text-4xl font-bold text-accent tabular-nums">
               {score}/{ROUNDS}
             </p>
-            <p className="mt-1 font-semibold text-gray-900 [overflow-wrap:anywhere]">{verdict(score)}</p>
+            <p className="mt-1 font-semibold text-ink [overflow-wrap:anywhere]">{verdict(score)}</p>
             <div className="mt-3 flex justify-center">
               <Pips results={results} />
             </div>
             {/* Ett fel svar blir en väg in: varje missat kort öppnar händelsens ruta. */}
             {missed.length > 0 && (
               <div className="mt-4 text-left">
-                <h3 className="text-sm font-semibold text-gray-900">Korten du missade</h3>
+                <h3 className="text-sm font-semibold text-ink">Korten du missade</h3>
                 <ul className="mt-1">
                   {missed.map((event) => (
                     <li key={event.id}>
                       <button
                         type="button"
                         onClick={() => read(event)}
-                        className="flex min-h-[44px] w-full items-center gap-3 text-left text-sm text-gray-900 hover:text-accent [overflow-wrap:anywhere]"
+                        className="flex min-h-[44px] w-full items-center gap-3 text-left text-sm text-ink hover:text-accent [overflow-wrap:anywhere]"
                       >
                         <span className="w-10 flex-none font-bold text-accent tabular-nums">{event.year}</span>
                         <span className="flex-1 underline underline-offset-2">{event.title}</span>
@@ -469,7 +467,7 @@ export default function Game() {
             <button
               type="button"
               onClick={() => restart()}
-              className="mt-4 min-h-[44px] rounded-full bg-accent px-6 text-sm font-semibold text-white hover:bg-accent/90"
+              className="mt-4 min-h-[44px] rounded-lg bg-accent px-6 text-sm font-semibold text-white hover:bg-accent/90"
             >
               Spela igen
             </button>

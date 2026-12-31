@@ -133,12 +133,12 @@ export default function Curve() {
       className="mx-auto max-w-2xl [overflow-wrap:anywhere]"
       onClickCapture={(e) => { if (e.detail > 1) e.stopPropagation() }}
     >
-      <h2 ref={title} id="kurvan" tabIndex={-1} className="text-center text-xl font-bold text-accent outline-none sm:text-2xl">Rita kurvan</h2>
-      <p className="mx-auto mt-1 mb-4 max-w-md text-center text-sm text-ink/70 sm:mt-2 sm:mb-6">
+      <h2 ref={title} id="kurvan" tabIndex={-1} className="text-center text-2xl font-extrabold text-ink outline-none sm:text-3xl">Rita kurvan</h2>
+      <p className="mx-auto mt-1 mb-4 max-w-md text-center text-ink/70 sm:mt-2 sm:mb-6">
         Så stor andel av löntagarna var med i facket till och med 1920. Dra i diagrammet och rita hur du tror att det gick sedan.
       </p>
 
-      <div className="rounded-2xl bg-white p-3 text-ink shadow-lg ring-1 ring-black/5 sm:p-5 forced-colors:border">
+      <div className="rounded-lg bg-white p-3 text-ink ring-1 ring-ink/10 sm:p-5 forced-colors:border">
         {revealed && (
           <ul className="mb-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
             <li className="flex items-center gap-2"><Swatch />Så var det</li>
@@ -292,7 +292,7 @@ export default function Curve() {
                     asked.current = true
                     setState({ guess, revealed: true })
                   }}
-                  className="min-h-[44px] rounded-full bg-accent px-6 text-sm font-semibold text-white hover:bg-accent/90 forced-colors:border"
+                  className="min-h-[44px] rounded-lg bg-accent px-6 text-sm font-semibold text-white hover:bg-accent/90 forced-colors:border"
                 >
                   Visa hur det gick
                 </button>
@@ -321,7 +321,7 @@ export default function Curve() {
                 </li>
               ))}
             </ol>
-            <button type="button" onClick={clear} className="mt-4 min-h-[44px] rounded-full bg-accent px-6 text-sm font-semibold text-white hover:bg-accent/90 forced-colors:border">
+            <button type="button" onClick={clear} className="mt-4 min-h-[44px] rounded-lg bg-accent px-6 text-sm font-semibold text-white hover:bg-accent/90 forced-colors:border">
               Rita igen
             </button>
           </>

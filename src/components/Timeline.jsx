@@ -4,12 +4,12 @@ import unions from '../data/unions.json'
 import { filterEvents, ALL_COUNTRIES } from '../search'
 import { eventFromHash } from '../link'
 import { parseBorn } from '../born'
-import { todayFor } from '../today'
 import { placeMarks } from '../unions'
 import { EPOCHS } from '../epochs'
 import { kept, keep } from '../keep'
 import { CHIP, CHIP_OFF, CHIP_ON } from '../shared'
 import Born from './Born'
+import Epochs from './Epochs'
 import Union from './Union'
 import EpochGroup from './EpochGroup'
 import Modal from './Modal'
@@ -39,7 +39,11 @@ export default function Timeline() {
   const visible = filterEvents(sorted, { query, country })
   const born = parseBorn(bornText, events)
   const union = unions.find((u) => u.id === unionId)
+  // Hopfällt från början, utom när ett födelseår följt med från förra besöket i vyn.
+  // Bara startläget: därefter öppnar och stänger besökaren.
+  const [startOpen] = useState(born !== null)
   const marks = placeMarks(visible, born, union)
+  const epochs = EPOCHS.map((epoch) => ({ ...epoch, events: visible.filter((e) => e.epoch === epoch.id) })).filter((e) => e.events.length > 0)
   const filtering = query.trim() !== '' || country !== ALL_COUNTRIES
 
   // Bakåt och framåt i webbläsaren (och en hash som skrivs in för hand) ger
@@ -113,7 +117,7 @@ export default function Timeline() {
           onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
           placeholder="Sök på ord, årtal eller ämne"
           aria-label="Sök i tidslinjen"
-          className="w-full min-h-[44px] rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/70 focus:border-accent focus:outline-hidden focus:ring-1 focus:ring-accent sm:max-w-xs"
+          className="w-full min-h-[44px] rounded-lg border border-ink/15 bg-white px-3 py-2 text-ink placeholder:text-ink/70 focus:border-accent focus:outline-hidden focus:ring-1 focus:ring-accent sm:max-w-xs"
         />
 
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrera på område">
@@ -135,22 +139,27 @@ export default function Timeline() {
           Regionen finns alltid och bara texten byts: en status-region som läggs
           in med texten redan i sig läses ofta inte upp, så första träffantalet
           gick förlorat för skärmläsare. */}
-      <p className={filtering ? 'mb-3 text-sm text-ink/70' : undefined} role="status">
+      <p className={filtering ? 'mb-1 text-ink/70' : undefined} role="status">
         {filtering && `${visible.length} av ${events.length} händelser`}
       </p>
 
-      <Born value={bornText} onChange={setBornText} events={sorted} onOpen={openEvent} />
-      <Union union={union} onChange={setUnionId} events={sorted} marked={marks.some((m) => m.union)} onOpen={openEvent} />
+      <details open={startOpen} className="mb-2">
+        <summary className="min-h-[44px] w-fit cursor-pointer py-2.5 text-accent underline underline-offset-4 hover:no-underline">
+          Utgå från ett födelseår eller ett förbund
+        </summary>
+        <div className="pt-1 pb-4">
+          <Born value={bornText} onChange={setBornText} events={sorted} onOpen={openEvent} />
+          <Union union={union} onChange={setUnionId} events={sorted} marked={marks.some((m) => m.union)} onOpen={openEvent} />
+        </div>
+      </details>
 
-      {visible.some((e) => todayFor(e.id)) && (
-        <p className="mb-10 text-sm text-ink/70">Kort med ”I dag” visar vad lagen säger nu.</p>
-      )}
+      <Epochs epochs={epochs} />
 
-      {EPOCHS.map((epoch) => (
+      {epochs.map((epoch) => (
         <EpochGroup
           key={epoch.id}
           epoch={epoch}
-          events={visible.filter((e) => e.epoch === epoch.id)}
+          events={epoch.events}
           query={query}
           born={born}
           marks={marks}
@@ -164,7 +173,7 @@ export default function Timeline() {
           <button
             type="button"
             onClick={clear}
-            className="mt-3 min-h-[44px] px-2 text-sm text-accent underline hover:no-underline"
+            className="mt-3 min-h-[44px] px-2 text-accent underline hover:no-underline"
           >
             Rensa sökning och filter
           </button>

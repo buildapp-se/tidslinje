@@ -12,7 +12,7 @@ import Modal from './Modal'
 
 const LINK = 'text-accent underline underline-offset-2 hover:no-underline'
 const DETAILS = 'min-h-[44px] cursor-pointer py-3 text-sm text-accent underline underline-offset-2 hover:no-underline'
-const PILL = 'min-h-[44px] rounded-full border border-accent px-4 text-sm text-accent hover:bg-accent hover:text-white aria-disabled:cursor-default aria-disabled:border-ink/20 aria-disabled:bg-transparent aria-disabled:text-ink/60 forced-colors:aria-disabled:text-[GrayText]'
+const PILL = 'min-h-[44px] rounded-lg border border-accent px-4 text-sm text-accent hover:bg-accent hover:text-white aria-disabled:cursor-default aria-disabled:border-ink/20 aria-disabled:bg-transparent aria-disabled:text-ink/60 forced-colors:aria-disabled:text-[GrayText]'
 // Som i Curve: allt ritas med currentColor, som följer tvingade färger.
 const DOT = 'text-accent forced-colors:text-[LinkText]'
 
@@ -168,12 +168,12 @@ export default function StrikeMapView() {
 
   return (
     <section aria-labelledby="strejkkartan" className="[overflow-wrap:anywhere]">
-      <h2 id="strejkkartan" className="text-center text-xl font-bold text-accent sm:text-2xl">Strejkkartan</h2>
-      <p className="mx-auto mt-1 mb-4 max-w-md text-center text-sm text-ink/70 sm:max-w-none">
+      <h2 id="strejkkartan" className="text-center text-2xl font-extrabold text-ink sm:text-3xl">Strejkkartan</h2>
+      <p className="mx-auto mt-1 mb-4 max-w-md text-center text-ink/70 sm:max-w-none">
         Kända strejker och lockouter i Sverige {FIRST} till {LAST}. Sök din ort eller tryck på kartan.
       </p>
 
-      <div className="grid gap-x-8 rounded-2xl bg-white p-3 text-ink shadow-lg ring-1 ring-black/5 sm:grid-cols-2 sm:grid-rows-[auto_auto_1fr] sm:px-6 sm:py-5 forced-colors:border">
+      <div className="grid gap-x-8 rounded-lg bg-white p-3 text-ink ring-1 ring-ink/10 sm:grid-cols-2 sm:grid-rows-[auto_auto_1fr] sm:px-6 sm:py-5 forced-colors:border">
         <div className="sm:col-start-2">
           <label htmlFor="ort" className="block text-sm font-semibold">Sök din ort</label>
           <input

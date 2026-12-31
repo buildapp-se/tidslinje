@@ -6,16 +6,16 @@ import { isLandmark } from '../shared'
 // Flera i rad hålls ihop. tabIndex: "Visa i tidslinjen" flyttar fokus till det första.
 function Marks({ marks }) {
   return marks.map((mark, i) => (
-    <div key={mark.text} className={`relative z-10 flex items-center md:justify-center ${i < marks.length - 1 ? 'mb-3' : 'mb-8'}`}>
+    <div key={mark.text} className={`relative z-10 flex items-center md:justify-center ${i < marks.length - 1 ? 'mb-3' : 'mb-5 md:mb-8'}`}>
       <span className="flex w-6 flex-none justify-center md:hidden">
         <span className={`h-4 w-4 rounded-full border-2 ${mark.union ? 'border-accent bg-white' : 'border-white bg-accent'}`} />
       </span>
       {/* Kanten syns i tvingade färger, där bakgrunden försvinner. */}
       <p
         {...(mark.union && { tabIndex: -1, 'data-union-mark': true })}
-        className={`ml-3 border border-accent px-4 py-1.5 text-sm font-semibold [overflow-wrap:anywhere] md:ml-0 ${mark.union
-          ? 'rounded-2xl bg-white text-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent'
-          : 'rounded-full bg-accent text-white'}`}
+        className={`ml-3 border border-accent px-4 py-1.5 font-semibold [overflow-wrap:anywhere] md:ml-0 ${mark.union
+          ? 'rounded-lg bg-white text-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent'
+          : 'rounded-lg bg-accent text-white'}`}
       >
         {mark.text}
       </p>
@@ -28,14 +28,12 @@ export default function EpochGroup({ epoch, events, query, born, marks = [], onO
   let narrow = 0 // korten med stor bild går över hela bredden och räknas inte i vänster/höger
 
   return (
-    <section className="mb-20">
-      {/* Epokrubrik */}
-      <div className="text-center mb-12">
-        <h2 className="text-2xl font-bold text-accent [overflow-wrap:anywhere]">{epoch.title}</h2>
-        <p className="text-gray-600 text-sm mt-1 tracking-widest uppercase">
-          {epoch.years}
-        </p>
-        <div className="mx-auto mt-3 w-12 h-0.5 bg-accent opacity-40" />
+    <section id={epoch.id} className="pt-8 pb-10">
+      {/* Mitt på linjen: till vänster på mobil, centrerad på desktop. Epokraden
+          (Epochs.jsx) flyttar fokus till rubriken. */}
+      <div className="mb-8 md:mb-12 md:text-center">
+        <h2 tabIndex={-1} className="text-2xl font-extrabold leading-tight text-ink focus:outline-hidden [overflow-wrap:anywhere] sm:text-3xl">{epoch.title}</h2>
+        <p className="mt-1 text-ink/70">{epoch.years}</p>
       </div>
 
       {/* Tidslinje-container med vertikal linje */}
@@ -66,11 +64,11 @@ export default function EpochGroup({ epoch, events, query, born, marks = [], onO
                   vreds telefonen med modalen öppen gick fokus tillbaka till den
                   kopia som just gömts, alltså till body.
                 */
-                className="grid grid-cols-[1.5rem_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] mb-8 items-start"
+                className="grid grid-cols-[1.5rem_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] mb-5 items-start md:mb-8"
               >
                 {/* Dot, centrerad i sin kolumn. Ett brett kort täcker linjen, så där behövs ingen. */}
-                <div className={`col-start-1 md:col-start-2 row-start-1 flex flex-col items-center pt-4 ${landmark ? 'md:hidden' : ''}`}>
-                  <div className="w-3 h-3 rounded-full bg-accent border-2 border-white shadow-sm relative z-10" />
+                <div className={`col-start-1 md:col-start-2 row-start-1 flex flex-col items-center pt-5 ${landmark ? 'md:hidden' : ''}`}>
+                  <div className="w-3 h-3 rounded-full bg-accent border-2 border-white relative z-10" />
                 </div>
 
                 {/* Mobil: alltid höger. Desktop: varannan till vänster, stor bild över hela bredden */}

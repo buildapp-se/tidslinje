@@ -30,38 +30,35 @@
 
 <style>
 /* Typsnitten ligger på sajten själv (public/fonts), inte hos Google Fonts. */
-@font-face{font-family:Archivo;font-weight:600 800;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
-@font-face{font-family:Fraunces;font-weight:500;font-display:swap;src:url(fonts/fraunces-500-latin.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:100 900;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:500;font-display:swap;src:url(fonts/logo-fraunces.woff2) format('woff2')}
 :root{--accent:#B0342B;--cream:#EFEBE4;--ink:#1A1A1A}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--ink);
-  font-family:Archivo,system-ui,sans-serif;font-weight:600;line-height:1.65;-webkit-font-smoothing:antialiased}
+  font-family:Archivo,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 
-header{padding:2.5rem 1rem 0;text-align:center}
+header{max-width:42rem;margin:0 auto;padding:1.5rem 1rem 0}
 /* Loggan blir 31 px hög vid 390 px bredd; länken får ändå 44 px tryckyta. */
 header>a{display:flex;align-items:center;min-height:44px}
-.logo{display:block;height:auto;width:min(100%,420px);margin:0 auto}
-.tagline{margin-top:.75rem;font-size:.875rem;color:rgba(26,26,26,.7)}
+.logo{display:block;height:auto;width:min(100%,420px)}
+.tagline{margin-top:.5rem;color:rgba(26,26,26,.7)}
 
-main{max-width:42rem;margin:0 auto;padding:3rem 1rem;overflow-wrap:anywhere}
-h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(2rem,5.5vw,2.75rem);line-height:1.1}
-.meta{margin-top:.75rem;font-size:.8125rem;color:rgba(26,26,26,.7);letter-spacing:.04em;text-transform:uppercase}
-.lede{margin-top:1.25rem;font-size:1.0625rem}
+main{max-width:42rem;margin:0 auto;padding:2.5rem 1rem 3rem;overflow-wrap:anywhere}
+h1{font-weight:800;font-size:clamp(1.75rem,5.5vw,2.5rem);line-height:1.1}
+.meta{margin-top:.75rem;color:rgba(26,26,26,.7)}
+.lede{margin-top:1.25rem;color:var(--ink);font-size:1.125rem}
 
-/* Rubrikerna får samma röda markör som tidslinjens noder. */
-h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.4rem;line-height:1.2;
-  margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(26,26,26,.14);position:relative}
-h2::before{content:'';position:absolute;top:-5px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-p{margin-top:.85rem;color:rgba(26,26,26,.75);font-size:.9688rem}
+h2{font-weight:700;font-size:1.375rem;line-height:1.25;margin-top:2.5rem}
+p{margin-top:.75rem;color:rgba(26,26,26,.85)}
 ul{margin-top:.85rem;list-style:none}
-li{position:relative;padding:.5rem 0 .5rem 1.3rem;border-bottom:1px solid rgba(26,26,26,.12);color:rgba(26,26,26,.75);font-size:.9688rem}
+li{position:relative;padding:.5rem 0 .5rem 1.3rem;border-bottom:1px solid rgba(26,26,26,.12);color:rgba(26,26,26,.85)}
 li::before{content:'';position:absolute;left:.15rem;top:1.15em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-strong{color:var(--ink);font-weight:800}
+strong{color:var(--ink);font-weight:700}
 main a{color:var(--accent);text-underline-offset:.2em}
 
 footer{max-width:42rem;margin:0 auto;padding:1.5rem 1rem 3rem;border-top:1px solid rgba(26,26,26,.14);
-  font-size:.8125rem;color:rgba(26,26,26,.7);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+  font-size:.875rem;color:rgba(26,26,26,.7);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 /* 44 px tryckyta, som sidfotslänken i appen. */
 footer a{display:inline-flex;align-items:center;min-height:44px}
 /* SVG-fyllning tvingas inte om; i mörkt högkontrastläge försvann loggans text. */
@@ -84,7 +81,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <main>
   <h1>Integritetspolicy</h1>
-  <p class="meta">Senast uppdaterad 29 december 2026 &middot; Version 1.7</p>
+  <p class="meta">Senast uppdaterad 29 december 2026, version 1.7</p>
 
   <p class="lede">Tidslinjen är en statisk sajt. Den har inga konton, inga formulär, ingen databas och sparar ingenting om dig. Det finns inga annonser, ingen beteendespårning och inga personuppgifter att sälja.</p>
 
